@@ -30,7 +30,8 @@ Always write the finished essay in the user's language while preserving this spo
    - Interrogate the user's raw topic to locate the real tension: what conventional wisdom expects versus what actually happens in practice.
    - Reject vague essay topics ("The future of AI in business") and narrow down to a sharp, curious question ("Why do the most dangerous competitors usually look like toys at first?").
 
-2. **Load Craft References**:
+2. **Lock Structural Reference & Load Craft Guides**:
+   - **MANDATORY REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before drafting. Match its exact 5-Beat Discovery Arc curve (highlighting Beat 4 honest mid-essay self-interrogation `"Wait - ... Not quite."`), spoken sentence-rhythm waveform (`>= 15%` crisp `<= 8`-word punches, avg `<= 20` words), and Plain-English anti-slop swap list.
    - Read `references/essay-architecture.md` for the 5-Beat Discovery Arc, spoken sentence-rhythm rules, footnote craft, and the Plain English Swap Table.
    - Read `references/annotated-examples.md` to calibrate voice, anti-jargon compression, and honest counter-arguments before drafting.
 

@@ -35,8 +35,9 @@ Before drafting slides, establish four inputs from the user's brief (infer respo
 - **The Twitter-Length Positioning Line**: One sentence under 140 characters defining the breakthrough.
 - **The Visual Proof & Hero Number**: One anchor metric translated into human scale plus the concrete system flow, architecture boundary, or product view you will draw as a bespoke SVG centerpiece.
 
-### Step 2: Storyboard with Keynote Archetypes and Stage Lighting
-Load `references/slide-archetypes.md` and map each beat of the story to one of the 8 proven slide archetypes (Title Reveal, Villain Tension, Giant Number Stat, Three-Pillar Comparison, Bento Architecture Showcase, Dramatic Contrast, Live Demo / Product Hero, One More Thing Climax).
+### Step 2: Lock Visual Reference & Storyboard with Stage Lighting
+- **MANDATORY VISUAL REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before drafting. Replicate its exact 5-slide Dark Obsidian (`#0B0C10`) / Light Editorial (`#F5F6F8`) alternation, 60:30:10 color ratio, Big/Medium/Small typographic scale (`88-140px` / `48-64px` / `<= 20px`), and 65%+ bespoke SVG centerpiece density (never tiny-icon filler cards).
+- Load `references/slide-archetypes.md` and map each beat of the story to one of the 8 proven slide archetypes (Title Reveal, Villain Tension, Giant Number Stat, Three-Pillar Comparison, Bento Architecture Showcase, Dramatic Contrast, Live Demo / Product Hero, One More Thing Climax).
 - Write a sequential slide list first: `[Slide #] [Stage: Dark/Light] [Archetype] - [Single Takeaway] - [55%+ Bespoke Visual Centerpiece]`.
 - Alternate **Dark Obsidian Stage (`#0B0C10`)** and **Light Editorial Canvas (`#F5F6F8`)** across key emotional beats so no two consecutive slides share identical density or flat lighting.
 

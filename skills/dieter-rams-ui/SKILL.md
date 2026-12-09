@@ -35,8 +35,9 @@ Before proposing layout or code, define four concrete facts from the user's requ
 - **Secondary Information & Controls**: What supporting data or settings must remain visible versus collapsed or removed?
 - **Platform & Density Constraints**: Desktop web, mobile viewport, dense tool workspace, or modal dialog?
 
-### Stage 2: Load Domain References
-Read both reference files before drafting specifications or markup:
+### Stage 2: Lock Visual Reference & Load Domain Guides
+- **MANDATORY VISUAL REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before designing or coding. Replicate its exact single-sheet flat `#FFFFFF` plane on `#F7F7F5` paper, `8px` spatial grid, `1px #E2E2DE` hairlines, `tabular-nums` alignment rail, `:focus-visible` focus rings, `90/9/1` color economy (`#D9480F` strictly for the single primary action), and Subtraction Rule (zero fake sidebars, zero KPI card strips, zero neon pills).
+- Read both reference files before drafting specifications or markup:
 - Read `references/ten-principles-ui-audit.md` for the operational mapping of all 10 Principles to digital UI rules, token budgets, 8px spacing rhythm, state checklists, and the Audit Scorecard template.
 - Read `references/annotated-examples.md` to calibrate subtraction rigor against real Before (AI SaaS Slop) vs After (Dieter Rams Functional Minimalism) transformations.
 

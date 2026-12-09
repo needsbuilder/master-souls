@@ -37,8 +37,9 @@ Gather the raw market evidence before filling the canvas:
 
 If the user has not provided real customer or deal context, ask 3 to 5 targeted discovery questions (drawn from `references/five-component-canvas.md`) or, if they request a working draft immediately, explicitly label unvalidated hypotheses as `[VALIDATE WITH BEST-FIT CUSTOMERS: ...]`.
 
-### Step 2: Load Positioning References
-Read both reference files before building the canvas:
+### Step 2: Lock Structural Reference & Load Positioning Guides
+- **MANDATORY REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before building the canvas. Follow its exact 5-component directional dependency chain (`1. Competitive Alternatives -> 2. Differentiated Capabilities -> 3. Provable Value -> 4. Best-Fit Buyer -> 5. Market Category`), 3-style category decision matrix (`Big Fish in a Small Pond` default), and 5-beat sales narrative arc (zero 1990s Mad-Libs slogans).
+- Read both reference files before building the canvas:
 - `references/five-component-canvas.md` - Complete 5-Component Positioning Canvas template, the 3-Style Market Category Decision Tree, Trend Layering Test, and Customer Switching-Trigger Interview Guide.
 - `references/annotated-examples.md` - Two end-to-end Before vs. After B2B case studies showing the full canvas, category stress-test, and sales narrative translation.
 

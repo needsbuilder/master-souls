@@ -33,7 +33,8 @@ Always write the deliverable in the user's language while preserving these exact
      - **Combined Executive Package** (1-page Press Release + 6-Pager Narrative + Hard Internal FAQs).
    - Extract the target customer, baseline metrics, deadline, constraints, and exact decision being requested ("The Ask"). If concrete numbers are missing from the prompt, state explicit modeling assumptions in a compact Assumptions note rather than inserting vague qualifiers or unfinished placeholders.
 
-2. **Load Craft References**:
+2. **Lock Visual Reference & Load Craft Guides**:
+   - **MANDATORY VISUAL REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before writing. Match its exact Page 1 Executive Reading Masthead (4-column hairline metadata grid, uniform 1px `#F8F8F7` Decision Ask frame with zero thick left bar, non-wrapping 4-column `Before -> Target` strip), `0%`-bullet `15px / 1.65` editorial prose density, Controllable Input vs. Output table, and 8-part PR/FAQ sequence.
    - Read `references/six-pager-and-prfaq-guide.md` for exact section-by-section anatomy, word budgets, tenet tests, and the Weasel-Word Replacement Table.
    - Read `references/annotated-examples.md` to calibrate narrative density, customer-first PR tone, and brutal Internal FAQ rigor before drafting.
 

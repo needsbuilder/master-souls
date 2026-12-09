@@ -210,17 +210,26 @@ function validateSkill(skillDirName) {
     }
   }
 
-  // 8. Check visual/document skill requirements
+  // 8. Check required visual reference sheet and verifier script across ALL skills
+  const refSheetPath = path.join(skillPath, 'assets', 'reference-sheet.png');
+  if (!fs.existsSync(refSheetPath)) {
+    errors.push(`Missing required visual reference plate: "assets/reference-sheet.png"`);
+  }
+  if (!body.includes('assets/reference-sheet.png')) {
+    errors.push(`SKILL.md must explicitly reference "assets/reference-sheet.png"`);
+  }
+  const scriptsDir = path.join(skillPath, 'scripts');
+  const scriptFiles = walkFiles(scriptsDir).filter((f) => f.endsWith('.mjs') || f.endsWith('.js'));
+  if (scriptFiles.length === 0) {
+    errors.push(`Every skill requires at least one executable verifier script in "scripts/"`);
+  }
+
+  // 8b. Check visual/document skill HTML template requirements
   if (VISUAL_DOC_SKILLS.has(skillDirName)) {
     const assetsDir = path.join(skillPath, 'assets');
-    const scriptsDir = path.join(skillPath, 'scripts');
     const htmlFiles = walkFiles(assetsDir).filter((f) => f.endsWith('.html'));
-    const scriptFiles = walkFiles(scriptsDir).filter((f) => f.endsWith('.mjs') || f.endsWith('.js'));
     if (htmlFiles.length === 0) {
       errors.push(`Visual/document skill requires at least one HTML template in "assets/"`);
-    }
-    if (scriptFiles.length === 0) {
-      errors.push(`Visual/document skill requires at least one verification script in "scripts/"`);
     }
   }
 

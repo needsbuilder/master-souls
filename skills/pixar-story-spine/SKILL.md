@@ -35,9 +35,10 @@ Use this skill whenever the user needs a narrative that earns genuine emotion ra
      - **Target Deliverable**: Launch film (60-90s), founder keynote, pitch narrative, or short script.
    - If critical context is missing, ask at most 3 focused questions or state explicit assumptions before drafting. Match the user's language throughout.
 
-2. **Load Deep References**
+2. **Load Deep References & Visual Craft Blueprint**
    - Read `references/twenty-two-rules-applied.md` to apply idea filtering (discarding the first obvious cliché), character compression, ending-first design, and commercial/brand storytelling adaptations.
    - Read `references/annotated-examples.md` to inspect complete Before vs After transformations with causal beat sheets and setup-payoff tracking.
+   - **MANDATORY VISUAL REFERENCE LOCK (For Storyboards, HTML/SVG Shorts & Animations)**: Open and visually inspect `assets/reference-sheet.png` (and read `assets/pixar-short-reference.html`) BEFORE writing a single line of code. Do NOT invent backgrounds or lighting from vague memory - replicate the exact **4-Plane Atmospheric Depth** (Plane 1: layered city skyline + warm windows + mist + bokeh; Plane 2: window mullions + specular edges + diagonal moonlight rain; Plane 3: wet sill bevel + reflective puddles + contact shadows; Plane 4: articulated acting rig + dual cool/warm rim light) and **Pixar Color Script Value Contrast** shown in `assets/reference-sheet.png` (preserve deep `#0E0C16` dark corners in Act 4 so the localized golden bloom, crisp warm rim highlights, puddle mirror, and fireflies glow like jewels - NEVER flat empty skies or muddy full-frame yellow washouts).
 
 3. **Draft the 8-Beat Story Spine**
    - Write the complete story spine using all 8 structural beats:
@@ -79,6 +80,7 @@ Use this skill whenever the user needs a narrative that earns genuine emotion ra
 | Rushing past the "All Is Lost" low point straight into a neat win | Cheapens the victory; without real doubt, the payoff lands flat | Hold the low point long enough for the protagonist's old approach to visibly fail before the turning point |
 | Disguising a product feature list as a brand story | Makes the software the hero instead of the human struggling | Make the customer or founder the protagonist; keep the product as the catalyst or tool earned at the turn |
 | Keeping the first obvious cliché idea | Produces the exact same generic narrative every LLM outputs | Explicitly reject the first obvious angle (Rule #12) and anchor the story in one sharp, specific detail |
+| Flat empty backgrounds & washed-out lighting floods (in visual shorts) | Makes great character acting look amateurish and strips cinematic depth | Build 4-plane depth (skyline/world, weather/glass, reflective ground, character) and preserve deep edge shadows so warm key & rim lights pop (`assets/pixar-short-reference.html`) |
 
 ## 4. Self-Scoring Rubric
 

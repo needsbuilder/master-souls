@@ -39,7 +39,8 @@ Use this skill whenever the user wants to plan, write, or rewrite a YouTube vide
      - **Click Gap & Curiosity Tension** (the exact unanswered question pulling the click).
    - Recommend the strongest pair and explain why it wins on clarity and stakes.
 
-3. **Load Deep References**
+3. **Lock Visual Reference & Load Deep Playbooks**
+   - **MANDATORY REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before scripting. Match its exact 3-element thumbnail wireframe (`<= 2` micro-text words, zero title repetition, `<= 45` char mobile title), minute-by-minute retention curve (`0:00-0:05` lock, `<= 30s` pattern resets, `48%` mid-video twist, abrupt climax cut), and nested Macro/Meso/Micro open-loop pacing.
    - Read `references/pacing-and-hooks.md` for thumbnail composition rules, first-5-second hook templates, open-loop nesting, and the retention-drop diagnostic checklist.
    - Read `references/annotated-examples.md` to calibrate density, timestamp granularity, visual cues, and spoken-word compression before drafting.
 

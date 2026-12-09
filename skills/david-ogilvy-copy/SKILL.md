@@ -39,8 +39,9 @@ If critical facts are missing:
 - When the brief is severely under-specified, ask 3 to 5 crisp fact-mining questions before writing.
 - When the user wants an immediate draft anyway, write using every supplied fact and mark any unverified proof slot cleanly as `[INSERT VERIFIED METRIC: e.g., median setup time in minutes]` so zero fake claims slip into production.
 
-### Step 2: Load Craft References
-Read both reference files before generating candidates:
+### Step 2: Lock Visual Reference & Load Craft References
+- **MANDATORY REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before drafting. Match its exact 1958 print-ad-to-landing-page hierarchy (fact-packed headline -> hero proof visual + editorial caption -> short 3-line fact-dense paragraphs -> unit-economics proof table -> concrete risk-reversal CTA), 10-to-3 headline funnel, and zero-buzzword ratio.
+- Read both reference files before generating candidates:
 - `references/headline-formulas.md` - 12 proven Ogilvy-style headline architectures with modern B2B, SaaS, and consumer examples.
 - `references/annotated-examples.md` - Full Before vs. After transformations across landing pages, launch emails, and paid ads with line-by-line craft notes.
 

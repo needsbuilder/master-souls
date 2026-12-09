@@ -57,9 +57,9 @@ Every skill automatically responds in the user's language (English, Korean, Japa
 We ran independent Control vs. Treatment video renders using **HyperFrames** (`1920x1080`, `30fps`, `15s`) so you can see the difference in motion.
 
 ### 1. 2D Character Animation Short (`Claude Opus 5.5` Control vs. `Claude Opus 5.5` + `pixar-story-spine`)
-Same model, same 15-second prompt (*"The Last Spark"* - Milo the lantern-bot crossing a rainy windowsill to save a wilted seedling).
-- **Left (Baseline)**: Static egg-bot with blank dot eyes, opening title interruption, dark ending with a preachy subtitle (`"A LIGHT WORTH SHARING"`), and zero sacrifice.
-- **Right (`pixar-story-spine`)**: Determined furrowed brows wrapping arms around his chest flame -> exhausted rain low point -> opening his hinged glass chest to give away his last ember -> empty chest illuminated by a radiant golden bloom and fireflies.
+Same model, same 15-second prompt (*"The Last Spark"* - Milo the lantern-bot crossing a rainy windowsill to save a wilted seedling). Driven by our bundled [`assets/reference-sheet.png`](skills/pixar-story-spine/assets/reference-sheet.png) (4-panel Pixar Color Script + 4-plane atmospheric depth blueprint):
+- **Left (Baseline)**: Static egg-bot with blank dot eyes, opening title interruption, sparse flat buildings, and a preachy subtitle (`"A LIGHT WORTH SHARING"`).
+- **Right (`pixar-story-spine` + Visual Reference Sheet)**: 3-layer glowing city skyline with bokeh & moonlit rain, warm shelter glow, expressive eyebrows & protective posture -> exhausted storm low point -> opening his hinged glass chest to give his last ember -> deep `#0E0C16` dark corners preserved while a localized golden bloom casts crisp rim highlights on Milo, the clay pot, and wet puddles amid rising fireflies.
 
 ![Opus 5.5 Pixar Animation Comparison](showcase/animation-benchmark/preview.gif)
 

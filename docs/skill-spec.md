@@ -9,11 +9,13 @@ This standard exists to separate real domain craft from vague prompt wrappers.
 ```text
 skills/<skill-name>/
 ├── SKILL.md                  # Required: YAML frontmatter + 4-part operational guide
+├── assets/
+│   ├── reference-sheet.png   # Required: 1600x1000 Visual & Structural Reference Sheet
+│   └── <template>.html       # Required for visual/document skills: runnable HTML/SVG blueprint
 ├── references/               # Required: At least 1 deep reference file with annotated examples
 │   ├── <domain-guide>.md
 │   └── annotated-examples.md
-├── assets/                   # Required for visual/document skills: runnable HTML/SVG templates
-└── scripts/                  # Optional (required for visual/document skills): Node.js verifiers
+└── scripts/                  # Required: Zero-dependency Node.js craft verifier (`check-*.mjs`)
 ```
 
 ## 2. YAML Frontmatter Contract

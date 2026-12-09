@@ -28,8 +28,9 @@ Turn messy research, financial data, and strategic options into board-ready pres
 
 Match the user's language across all Action Titles, exhibits, takeaways, and footnotes. For Korean decks, always include `word-break: keep-all` and crisp tabular numbers (`font-variant-numeric: tabular-nums`) so tables and titles align cleanly.
 
-### Step 1: Synthesize the SCQA Spine and Governing Answer
-Before designing a single slide, read `references/scqa-and-mece.md` and lock down:
+### Step 1: Lock Visual Reference & Synthesize the SCQA Spine
+- **MANDATORY VISUAL REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before designing a single slide. Replicate its exact Partner 16:9 vertical zone proportions (`14%` Action Title, `10%` anchored Hero Callouts, `56%` dual MECE SVG exhibits with delta brackets, `12%` 3-column hairline So-What strip, `8%` source footer) and Consulting Navy (`#0B3D91`) vs neutral gray color discipline.
+- Read `references/scqa-and-mece.md` and lock down:
 - **Governing Answer**: One crisp sentence combining the recommendation, quantified target, and time horizon (e.g., "Consolidating three regional warehouses and repricing low-margin SKUs unlocks $14.2M in EBITDA within 12 months").
 - **SCQA Frame**: Confirm Situation, Complication, Question, and Answer with zero fluff.
 - **MECE Logic Tree**: Break the Governing Answer into 2 to 4 mutually exclusive, collectively exhaustive supporting arguments.

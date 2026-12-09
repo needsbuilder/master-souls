@@ -57,9 +57,9 @@ npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 문서·이미지뿐 아니라 **HyperFrames(`1920x1080`, `30fps`, `15초`)** 로 실제 애니메이션과 모션 그래픽 영상까지 독립 세션에서 비교 렌더링했습니다.
 
 ### 1. 2D 캐릭터 애니메이션 단편 (`Claude Opus 5.5` 순정 vs `Claude Opus 5.5` + `pixar-story-spine`)
-같은 모델, 같은 프롬프트(*"The Last Spark"* - 비 오는 밤 창턱을 건너 시든 새싹에 마지막 불씨를 전하는 작은 등불 로봇 Milo).
-- **왼쪽 (순정)**: 무표정한 알 로봇, 오프닝 타이틀 방해, 차가운 밤 배경 유지 + `"A LIGHT WORTH SHARING"` 설교체 부제.
-- **오른쪽 (`pixar-story-spine`)**: 결연한 눈썹과 팔로 불꽃 감싸기 -> 비바람 최저점 표정 -> 가슴 유리 뚜껑을 열어 마지막 불씨를 건네는 연기 -> 빈 가슴을 감싸는 호박빛 꽃과 반딧불, 웃는 눈(`^ ^`) 엔딩.
+같은 모델, 같은 프롬프트(*"The Last Spark"* - 비 오는 밤 창턱을 건너 시든 새싹에 마지막 불씨를 전하는 작은 등불 로봇 Milo). 스킬에 내장된 [`assets/reference-sheet.png`](skills/pixar-story-spine/assets/reference-sheet.png) (4막 픽사 컬러 스크립트 + 4단 깊이 레퍼런스 시트)를 직접 보고 제작했습니다.
+- **왼쪽 (순정)**: 무표정한 알 로봇, 오프닝 타이틀 방해, 단조로운 배경, `"A LIGHT WORTH SHARING"` 설교체 부제.
+- **오른쪽 (`pixar-story-spine` + 시각 레퍼런스 시트)**: 3겹 도시 야경·보케·달빛 빗줄기, 따뜻한 은신처, 결연한 눈썹과 팔로 불꽃 감싸기 -> 폭풍 최저점 -> 가슴 유리문을 열어 마지막 불씨를 건네는 연기 -> 모서리 어두운 밤(`#0E0C16`)을 살린 채 국소적인 금빛 꽃·반딧불·림라이트·물웅덩이 반사로 마무리.
 
 ![Opus 5.5 Pixar Animation Comparison](showcase/animation-benchmark/preview.gif)
 

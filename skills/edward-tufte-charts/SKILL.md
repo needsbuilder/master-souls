@@ -36,8 +36,9 @@ Before drawing any mark, establish four facts from the user's data:
 - **Scale & Baseline Integrity**: Verify units, zero-baseline requirements (mandatory for bars), and whether inflation-adjusted or per-capita normalization is required.
 - **Provenance**: Capture exact source name, date window, and unit definitions for the `<figcaption>`.
 
-### Stage 2: Load Domain References
-Read both reference files before selecting geometry or writing SVG:
+### Stage 2: Lock Visual Reference & Load Domain Guides
+- **MANDATORY VISUAL REFERENCE LOCK**: Open and visually inspect `assets/reference-sheet.png` before writing SVG or HTML. Replicate its exact `1180px` archival `#FAF9F6` Single-Spread Tufte Broadsheet layout (compact masthead + inline 3-stat strip -> 58/42 Direct-Labeled Range-Frame Line Chart & Zero-Baseline White-Cut Bar Chart -> Inline Sparkline Table + 4-Panel Small Multiples) and `<= 1` focal ink (`#B91C1C`) discipline.
+- Read both reference files before selecting geometry or writing SVG:
 - Read `references/data-ink-patterns.md` for exact SVG construction specs across the 5 core Tufte forms, the Lie Factor formula, and the Data-Ink Subtraction Checklist.
 - Read `references/annotated-examples.md` to review concrete Before (Chartjunk Dashboard) vs After (Tufte High Data-Ink SVG) transformations.
 
