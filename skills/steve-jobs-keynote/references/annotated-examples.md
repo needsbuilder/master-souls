@@ -26,31 +26,32 @@ Study these two full transformations before drafting slides. Every annotation ex
 
 ---
 
-### After: Jobs Keynote Rewrite (PASS - 14 words, Giant Number Stat Archetype)
+### After: Jobs Keynote Rewrite (PASS - 19 words, Obsidian Giant Number Stat Archetype)
 
 ```text
-[Slide Canvas: #F5F6F8 off-white, 75% open breathing room]
+[Slide Stage: Dark Obsidian #0B0C10 with subtle radial spotlight glow]
 
-Whisper label (14px, #6B7280):   WORKSPACE SYNC
-Giant Metric (156px, #0071E3):   16x faster.
-Human Anchor (32px, #141518):    Open a 200-page project before you finish blinking.
-Subtle Scale Bar (SVG):          Old workflow: 4.8s  [====================]
-                                 Sync 2.0:     0.3s  [=]
-Footnote (13px, #6B7280):        Median cold-start load across 1,000 real enterprise workspaces.
+Whisper label (14px, muted silver): BREAKTHROUGH SPEED
+Giant Metric (176px, #2997FF):      16x
+Human Anchor (36px, #FFFFFF):       Open a 200-page workspace before you finish blinking.
+Proportional Contrast Panel (SVG):  Time scale: 0s | 1s | 2s | 3s | 4s | 5s
+                                    Legacy Cloud Suite: [============================] 4.8s
+                                    Pulse 2.0 Engine:   [==] 0.3s  | Human blink (0.35s)
+Footnote (14px, muted silver):      Median cold-start load across 1,000 production workspaces.
 ```
 
 **Line-by-Line Annotations:**
-- **`WORKSPACE SYNC`** (2 words, muted gray): Quiet chapter marker; never screams in a colored pill badge.
-- **`16x faster.`** (2 words, `156px` accent blue): Converts `4.8s -> 0.3s` into a visceral multiplier the audience grasps in half a second.
-- **`Open a 200-page project before you finish blinking.`** (8 words): Translates `0.3 seconds` into physical human reality (a human blink takes ~0.3s).
-- **Minimal Comparative Bar (Inline SVG)**: Replaces a 35-word bullet explaining the benchmark with a two-bar visual ratio that proves the 16x gap instantly.
-- **What happened to the other 5 bullets?** RAM usage, CRDT reliability, and encryption move to a clean Bento Feature Grid on the next slide, or stay in speaker notes for Q&A. One slide, one knockout punch.
+- **`BREAKTHROUGH SPEED`** (2 words, quiet slate): Quiet chapter marker on a dark obsidian stage; never screams in a colored pill badge.
+- **`16x`** (`176px` luminous accent blue): Converts `4.8s -> 0.3s` into a visceral multiplier the audience grasps in half a second.
+- **`Open a 200-page workspace before you finish blinking.`** (8 words): Translates `0.3 seconds` into physical human reality, visually reinforced by the `0.35s` human blink marker right inside the SVG bar chart.
+- **Full-Width Proportional Bar SVG (55%+ visual focal weight)**: Replaces a 35-word bullet explaining the benchmark with a scaled two-bar visual ratio that proves the 16x gap instantly.
+- **What happened to the other 5 bullets?** CRDT reliability, data boundaries, and edge latency move to the Bento Architecture Showcase on the next slide, or stay in speaker notes for Q&A. One slide, one knockout punch.
 
 ---
 
-## Example 2: Feature Overview Slide (Bento Grid Rewrite)
+## Example 2: Architecture & Feature Showcase (Bento Blueprint Rewrite)
 
-### Before: Generic AI Slop Slide (FAIL - 88 words, thick left borders, rainbow badges)
+### Before: Generic AI Slop Slide (FAIL - 88 words, thick left borders, rainbow badges, or sparse tiny-icon cards)
 
 > **Title:** Platform Features Overview
 >
@@ -65,37 +66,40 @@ Footnote (13px, #6B7280):        Median cold-start load across 1,000 real enterp
 **Why This Fails (Slop Audit):**
 1. **Four Thick `border-left` Bars + Four Rainbow Pills**: Classic LLM card template clutter. Four different neon colors destroy visual hierarchy; nothing feels primary.
 2. **Equal Visual Weight Across Every Box**: A stacked 4-row card list forces linear reading just like a bullet list in disguise.
-3. **Wordy Generic Descriptions**: Every card contains 18 to 22 words of marketing filler ("seamlessly", "effortlessly", "built in from day one").
+3. **Trap to Avoid - Filler Tiny-Icon Bento Tiles**: Cutting the copy down to 3 sparse boxes ("SOC 2 Type II", "Offline first", "100+ tools") with tiny 24px icons passes the word limit but looks hollow and unconvincing. Replace sparse filler cards with one genuine architectural centerpiece diagram.
 
 ---
 
-### After: Jobs Keynote Rewrite (PASS - 36 words, 60:30:10 Bento Grid Archetype)
+### After: Jobs Keynote Rewrite (PASS - 40 words, 60:30:10 Bento Architecture Showcase)
 
 ```text
-[Slide Header: 36px, #141518]
-Built for teams that ship every day.
+[Slide Stage: Light Editorial Canvas #F5F6F8]
+[Slide Header: 40px, #141518]
+Built for teams that ship daily.
 
-[Asymmetric 12-Column Bento Grid on #F5F6F8 canvas]
+[Asymmetric 12-Column Bento Grid]
 
-+-----------------------------------+-----------------------+
-| DARK CHARCOAL ANCHOR (#141518)    | PURE WHITE TILE       |
-| 7 columns                         | 5 columns             |
-|                                   |                       |
-| 99.99%                            | 40 edge regions       |
-| Zero-downtime global sync         | [Clean inline SVG     |
-| [Subtle pulse wave SVG in #0071E3]|  dotted globe arc]    |
-+-------------------+---------------+-----------------------+
-| PURE WHITE TILE   | ACCENT TILE   | PURE WHITE TILE       |
-| 4 columns         | (#0071E3)     | 4 columns             |
-|                   | 4 columns     |                       |
-| SOC 2 Type II     | 100+          | 1-click triggers      |
-| SSO & audit logs  | Native tools  | Zero manual routing   |
-+-------------------+---------------+-----------------------+
++-----------------------------------------------+-----------------------+
+| PURE WHITE ARCHITECTURAL CENTERPIECE (#FFFFFF)| DARK OBSIDIAN ANCHOR  |
+| 8 columns x full height (62%+ visual area)    | (#0B0C10), 4 columns  |
+|                                               |                       |
+| Local-First Delta Boundary                    | 99.99%                |
+| [Bespoke Inline SVG Pipeline Diagram:]        | Zero-conflict sync    |
+|  Local Device (Input -> CRDT -> SQLite)       | CRDT auto-merge       |
+|       |--- <4ms local loop                    | [Subtle pulse SVG]    |
+|       ===> [E2E AES-256 Sync Gate] ===>       +-----------------------+
+|  40 Edge Regions (US / EU / AP -> Audit Log)  | ACCENT TILE (#0071E3) |
+|                                               | 4 columns             |
+| 0ms UI block | Offline auto-merge | SOC 2 II  |                       |
+|                                               | 28ms                  |
+|                                               | Global edge p95       |
+|                                               | 40 regions, native API|
++-----------------------------------------------+-----------------------+
 ```
 
 **Line-by-Line Annotations:**
-- **Active Headline ("Built for teams that ship every day.")**: Replaces the dead topic label ("Platform Features Overview") with a crisp positioning promise.
-- **Single Dark Anchor Tile (`#141518`)**: Gives the eye an immediate entry point on the top-left (`99.99%`) instead of four identical boxes competing for attention.
-- **Single Accent Tile (`#0071E3`)**: Holds the 10% color budget strictly to one spotlight stat (`100+ Native tools`), eliminating rainbow pill badges entirely.
-- **3-to-5-Word Tile Copy**: Every tile pairs one concrete noun or number with one 3-word caption. Total word count drops from 88 words to 36 words while communicating the exact same four capabilities more memorably.
-- **Clean Elevation Over Borders**: Pure white rounded tiles (`border-radius: 20px`) with subtle soft shadows replace thick colored `border-left` strips and 1px black wireframes.
+- **Active Headline ("Built for teams that ship daily.")**: Replaces the dead topic label ("Platform Features Overview") with a crisp positioning promise.
+- **62%+ Bespoke SVG Architecture Centerpiece (8 Columns, Full Height)**: Shows *how* local-first speed, E2E encryption, offline auto-merge, and 40 edge regions connect in one glanceable pipeline instead of scattering 2-word filler cards across the bottom row.
+- **Single Dark Obsidian Anchor Tile (`#0B0C10`)**: Gives the eye a high-contrast reliability proof anchor (`99.99%`) on the right column.
+- **Single Accent Proof Tile (`#0071E3`)**: Holds the 10% color budget strictly to one latency metric (`28ms Global edge p95`), eliminating rainbow pill badges entirely.
+- **Clean Elevation Over Borders**: Pure white rounded tiles (`border-radius: 24px`) with subtle soft shadows replace thick colored `border-left` strips and 1px black wireframes.

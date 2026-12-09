@@ -29,15 +29,28 @@ Run this deletion pass on every SVG before finalizing:
 4. **Minimize or invert horizontal gridlines**: Either omit gridlines when direct endpoint labels suffice, use at most 3-4 whisper-thin rules (`stroke="#E8E8E4"`, `stroke-width="1"`), or cut crisp white hairlines (`stroke="#FFFFFF"`) *across* dark bars (Tufte white grid).
 5. **Convert axes to Range-Frames**: Draw the axis line strictly from the minimum data coordinate to the maximum data coordinate (not from `0` to the edge of the SVG canvas when showing line trends), turning the axis itself into a data-encoding range indicator.
 6. **Delete the legend**: Move every series title to the right endpoint of its line (or left/right margins in a slopegraph), adjusting label Y coordinates by at least `14px` when endpoints cluster.
-7. **Cap colors to Monochrome + 1 Highlight**: Use `#111111` (primary data), `#666666` / `#888888` (context/secondary series), `#D8D8D4` (axes/ticks), and at most **one** muted editorial accent (`#B91C1C` crimson or `#1D4ED8` cobalt) to isolate the single series or point that carries the argument.
+7. **Cap colors to Monochrome + 1 Highlight**: Use `#111111` (primary data), `#57534E` / `#78716C` (neutral warm grays for context and secondary series), `#E5E3DC` (hairline axes/rules), and at most **one** muted editorial accent (`#B91C1C` crimson or `#0B3D91` cobalt) to isolate the single series or outlier that carries the argument.
 
-## 3. SVG Construction Specifications for 5 Core Tufte Forms
+## 3. High-Resolution Single-Spread Broadsheet Layout
+
+Tufte's *Envisioning Information* emphasizes parallel visual comparison within a single eye span rather than forcing readers to scroll back and forth between stacked narrow panels.
+
+- **Canvas & Viewport Target**: Use a wide `max-width: 1180px` editorial sheet (`#FFFFFF` surface resting on `#FAF9F6` warm archival paper) sized cleanly for a `1280px` desktop viewport (`~700px` first-fold vertical budget).
+- **Compact Masthead + Inline 3-Stat Synthesis Band**: Combine the title, period/context line, and 3 headline figures separated by `1px` vertical hairlines in one compact top band (`~72px` tall). Never wrap KPI figures in rounded cards, shaded boxes, or colored left accent bars.
+- **Above-the-Fold 58% / 42% Primary Spread**: Place two complementary primary graphics side-by-side in the upper half of the first viewport separated by a subtle `1px` vertical rule:
+  - **Left (58%)**: Direct-Labeled Range-Frame Multi-Series Line Chart showing longitudinal divergence and inflection points.
+  - **Right (42%)**: Zero-Baseline Horizontal Bar Chart with Tufte white grid cuts and a subtle dashed threshold/mean reference line (or a Slopegraph when before/after shift is the primary contrast).
+  - Match both SVGs to the exact same rendered height so horizontal eye scans stay effortless.
+- **Integrated Inline Sparkline Table in the Same Fold**: Place a compact 4-to-6-row Inline Sparkline Scorecard Table directly beneath the side-by-side charts with shared-scale sparklines, shaded normal/interquartile bands, dashed mean hairlines, and right-aligned `tabular-nums` columns so trend, magnitude, and exact operational numbers read together in one sweep.
+- **Below-the-Fold Expansion (Optional Section 2)**: Place an aligned **4-Panel Small Multiples Grid** (`grid-template-columns: repeat(4, minmax(0, 1fr))` on desktop, collapsing cleanly on narrow screens) sharing identical Y-scales, a common target floor, and a faint peer-average ghost curve.
+
+## 4. SVG Construction Specifications for 5 Core Tufte Forms
 
 ### Form A: Direct-Labeled Multi-Series Line Chart
 - **Best for**: 2 to 4 continuous series over time where slope and final divergence matter.
 - **Geometry**:
-  - `viewBox="0 0 760 300"`, generous right margin (`~180px`) dedicated to direct series labels + final values.
-  - Line strokes: `fill="none"`, `stroke-linejoin="round"`, `stroke-linecap="round"`. Focal series `stroke-width="2.2"` (`#B91C1C`), comparison series `stroke-width="1.5"` (`#111111`, `#888888`).
+  - `viewBox="0 0 630 228"` (in a 58% broadsheet column) or `viewBox="0 0 760 280"` (standalone), with a generous right margin (`~165px` to `180px`) dedicated to direct series labels + final values.
+  - Line strokes: `fill="none"`, `stroke-linejoin="round"`, `stroke-linecap="round"`. Focal series `stroke-width="2.2"` (`#B91C1C` or `#0B3D91`), comparison series `stroke-width="1.5"` (`#111111`, `#78716C`).
   - Data dots: Omit markers at every single timestamp (redundant ink); place crisp `r="2.8"` dots only at endpoints or 1 annotated inflection point.
   - Range-frame axis: Draw Y-axis `<line>` only between `y(maxVal)` and `y(minVal)` with subtle outward ticks (`4px`).
 
@@ -51,28 +64,29 @@ Run this deletion pass on every SVG before finalizing:
 ### Form C: Minimal Bar / Dot Plot (Zero Baseline)
 - **Best for**: Comparing discrete magnitudes across 4 to 12 categories sorted from highest to lowest.
 - **Geometry**:
-  - Prefer **horizontal bars** so category names sit cleanly left-aligned (`text-anchor="end"`) without rotated diagonal text.
-  - Zero baseline at `x = leftMargin` with a single `1px` hairline rule (`#999999`).
-  - Place exact values directly at the right tip of each bar (`x = barEnd + 8`, `tabular-nums`) and omit the X-axis tick labels entirely if direct values make them redundant.
-  - Optional Tufte White Grid: Draw `1px` white lines (`stroke="#FFFFFF"`) vertically at round interval ticks over the bars to enable magnitude reading with zero added ink outside the bars.
+  - Prefer **horizontal bars** (`viewBox="0 0 456 228"` in a 42% broadsheet column) so category names sit cleanly left-aligned (`text-anchor="end"`) without rotated diagonal text.
+  - Zero baseline at `x = leftMargin` with a single `1px` hairline rule (`#78716C`) so `Lie Factor = 1.00`.
+  - Place exact values directly at the right tip of each bar (`x = barEnd + 8`, `tabular-nums`, with white knockout halo if crossing a subtle threshold line).
+  - **Tufte White Grid Cuts**: Draw `1.2px` white lines (`stroke="#FFFFFF"`) vertically at round interval ticks strictly across the bars that span them to enable magnitude reading with zero added ink outside the bars.
+  - **Threshold / Mean Reference Line**: Optionally add a single whisper-light vertical dashed rule (`stroke="#9C968E"`, `stroke-dasharray="2 3"`) labeled directly at top (`Target` or `Mean`) to anchor above/below-threshold scanning.
   - Use a **Cleveland Dot Plot** (open hairline track + solid dot) when values cluster tightly far from zero and bar length would obscure subtle differences.
 
 ### Form D: Inline Sparkline Table
 - **Best for**: High-density operational or financial reporting where 5 to 15 KPIs need 12-to-52-period trend context in a single glance.
 - **Geometry**:
-  - Embed a word-sized `<svg viewBox="0 0 140 28" width="140" height="28">` inside a clean borderless-column HTML table (`border-bottom: 1px solid #E5E5E0` per row).
-  - Include a whisper-light `<rect>` interquartile or target normal band (`fill="#EFEFED"`), a `1.3px` `#111111` polyline, and a single `r="2.4"` `#B91C1C` dot marking the latest observation.
-  - Pair each sparkline with right-aligned `tabular-nums` columns: `Latest`, `Period Range (Min - Max)`, and `Delta`.
+  - Embed a word-sized `<svg viewBox="0 0 180 24" width="180" height="24">` inside a compact borderless-column HTML table (`border-bottom: 1px solid #E5E3DC` per row).
+  - Include a whisper-light `<rect>` normal/interquartile band (`fill="#ECEAE4"`), a subtle dashed mean ghost line (`stroke="#B8B3AA"`), a `1.4px` `#111111` polyline, and a single `r="2.6"` `#B91C1C` dot marking a threshold-breaching latest observation.
+  - Pair each sparkline with right-aligned `tabular-nums` columns: `Latest`, `Mean`, `Period Range (Min - Max)`, and `Delta`.
 
 ### Form E: Small Multiples Grid
 - **Best for**: Comparing 4 to 12 parallel cohorts, regions, or products where plotting all lines on one chart creates unreadable spaghetti.
 - **Geometry**:
-  - Arrange compact equal-sized `<svg>` panels in a responsive CSS grid (`repeat(2, 1fr)` or `repeat(4, 1fr)`).
+  - Arrange compact equal-sized `<svg>` panels in a responsive CSS grid (`repeat(4, 1fr)` on a `1180px` broadsheet, collapsing to `repeat(2, 1fr)` and `1fr` on narrower viewports).
   - Lock **identical Y-domain** and **identical X-domain** across every panel.
-  - Optionally draw a single shared benchmark hairline (`stroke-dasharray="2 3"`, `stroke="#B5B5B0"`) or faint background ghost curves of the peer average (`#E0E0DC`) so each panel compares against the whole at a glance.
+  - Draw a single shared benchmark hairline (`stroke-dasharray="2 3"`, `stroke="#B8B3AA"`) and a faint background ghost curve of the peer average (`#DDD9D0`) so each panel compares against both the target floor and the peer group at a glance.
   - Label each panel directly in the top-left corner with its cohort name and top-right with its latest value.
 
-## 4. Accessibility & Print Hygiene for Inline SVG
+## 5. Accessibility & Print Hygiene for Inline SVG
 
 Every generated `<svg>` must satisfy:
 1. Explicit `viewBox="0 0 W H"` and `role="img"` so the graphic scales cleanly on retina screens and PDF exports.

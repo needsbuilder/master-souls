@@ -151,4 +151,4 @@ Instead of piling 4+ overlapping series onto one noisy canvas, split them into *
 2. A **single faint peer-average ghost curve** (`stroke="#D8D8D4"`, `stroke-width="1"`) or target threshold line (`80%`) behind each region's crisp `#111111` trajectory.
 3. **Focal ink (`#B91C1C`)** applied *only* to the single underperforming cohort (`Latin America`, slipping below the `80%` threshold) so the reader's eye lands immediately on the exception while preserving full context across all regions.
 
-See the complete, runnable SVG implementation of this Small Multiples Grid (alongside a Direct-Labeled Line Chart, Slopegraph, and Inline Sparkline Table) in `assets/tufte-charts-template.html`.
+See the complete, runnable wide-broadsheet SVG implementation (Direct-Labeled Range-Frame Line Chart paired side-by-side with a Zero-Baseline Horizontal Bar Chart with White Grid Cuts, an Integrated Inline Sparkline Table in the same fold, and an Aligned 4-Panel Small Multiples Grid below) in `assets/tufte-charts-template.html`.

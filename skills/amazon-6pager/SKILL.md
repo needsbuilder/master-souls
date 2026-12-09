@@ -51,9 +51,14 @@ Always write the deliverable in the user's language while preserving these exact
      2. **External FAQs**: Practical questions a skeptical customer or journalist would ask (pricing, setup time, limitations, migration).
      3. **Internal FAQs**: Hard executive questions covering unit economics, dependencies, cannibalization, staffing, legal or security risk, and pre-mortem failure modes.
 
-4. **Render Printable Monochrome Document (When Requested)**:
-   - When the user asks for an HTML, printable, or PDF-ready artifact, build a self-contained monochrome HTML document modeled directly on `assets/six-pager-template.html`.
-   - Maintain white background (`#FFFFFF`), dark ink (`#111111`), neutral secondary gray (`#555555`), hairline 1px dividers (`#D4D4D8`), `word-break: keep-all`, and `@page` A4 print styles. Never add thick left-border accent bars, rainbow badges, or decorative gradients.
+4. **Render Printable Monochrome Executive Monograph (When Requested)**:
+   - When the user asks for an HTML, printable, or PDF-ready artifact, build a self-contained monochrome HTML document modeled directly on `assets/six-pager-template.html` with a crisp *Stripe Press / The Economist* executive monograph aesthetic.
+   - **Executive Reading Masthead (Page 1 Above Section 1)**: Amazon bans bullet-point lists as a crutch for prose, not a clean executive reading anchor. Open every printable HTML 6-Pager with three restrained structural elements before Section 1 prose begins:
+     - **Editorial Title & Hairline Metadata Grid**: Crisp sans-serif title paired with a 4-column hairline metadata row (`Author`, `Review Date`, `Decision Owners`, `Status`).
+     - **Restrained Decision Ask Frame**: Subtle `#F8F8F7` tinted box with a uniform thin `1px solid #D4D4D8` border (never a thick `border-left` accent bar) containing **2 crisp complete sentences** stating the exact funding or decision requested, the deadline, and the single-threaded owner.
+     - **4-Column Headline Metrics Strip**: Compact baseline-to-target summary row with thin 1px hairlines summarizing the four core shifts before Section 1 begins. Enforce `white-space: nowrap` and `font-variant-numeric: tabular-nums` on every metric value (such as `$420K -> $110K`, `6h 18m -> < 45m`, or `19.3% -> < 3.5%`) so numbers never wrap awkwardly across two lines on screen or print.
+   - **Monograph Typography & Print Discipline**: Use dignified body typography (`14.5px` to `15px`, `line-height: 1.65`) pairing crisp sans headings with readable editorial serif (or refined humanist sans) body prose, generous margins, white sheet background (`#FFFFFF`), dark ink (`#111111`), neutral secondary gray (`#555555`), hairline 1px dividers (`#D4D4D8`), clean hairline tables with `tabular-nums`, `word-break: keep-all`, and `@page` A4 print styles. Never add thick `border-left` bars, rainbow badges, pills, or decorative gradients.
+   - **Strict 0% Bullet Prose Discipline**: Keep **0% bullet-point prose** across all narrative sections below the masthead and **0 weasel words** anywhere in the document.
 
 5. **Run Automated Narrative Audit**:
    - Save the drafted Markdown or HTML file and execute the bundled verifier:
@@ -75,6 +80,7 @@ Always write the deliverable in the user's language while preserving these exact
 | **Happy-path risk hiding** | Presents only upside projections and buries dependencies or cannibalization. | Dedicate a section or hard Internal FAQ to unit economics under downside volume, cannibalization, and concrete pre-mortem triggers. |
 | **Jargon-heavy fake Press Releases** | Reads like an internal sprint review ("Our AI-powered orchestration engine leverages...") instead of news a customer cares about. | Write the PR in plain everyday speech focused on what the customer can finally do in minutes instead of days. |
 | **Platitude tenets** ("We put customers first", "We value quality") | Nobody would argue the opposite, so the tenet cannot resolve a real roadmap conflict. | Write falsifiable tie-breakers ("We prefer a 24-hour accurate answer over an instant estimate that fails audit"). |
+| **Unanchored wall-of-text first page or loud decorative callouts** | Jumping straight into cramped small-type paragraphs obscures the decision ask, while thick colored `border-left` bars and rainbow pills look like generic slide slop. | Open printable HTML memos with a monochrome Executive Reading Masthead: hairline metadata grid, 1px `#F8F8F7` Decision Ask frame (2 sentences), and `nowrap` 4-column Baseline -> Target strip above dignified `14.5px-15px` prose. |
 
 ## 4. Self-Scoring Rubric
 
@@ -86,4 +92,4 @@ Score the completed document out of 100 points before showing it to the user. **
 | **2. Customer-Backwards Clarity** | 20 | Customer pain is concrete, quantified, and free of internal jargon; a reader outside the team understands what changes for the customer within 60 seconds. |
 | **3. Quantitative Precision & Zero Weasel Words** | 20 | Every major claim carries a baseline, target, denominator, date, or explicit modeling assumption; zero unquantified weasel words detected. |
 | **4. Trade-Off Honesty, Tenets & Hard FAQs** | 20 | Tenets genuinely resolve trade-offs; rejected alternatives, non-goals, unit economics, and real failure modes are confronted directly without spin. |
-| **5. Structural Economy & Decision Readiness** | 20 | The Ask is crystal clear on page 1 and restated at the end; core narrative respects the 6-page ceiling (<= 3,600 words) with dense details cleanly parked in the Appendix. |
+| **5. Structural Economy & Decision Readiness** | 20 | The Ask is crystal clear on page 1 (anchored by the Executive Reading Masthead, Decision Ask frame, and 4-column Headline Metrics Strip in HTML deliverables) and restated at the end; core narrative respects the 6-page ceiling (<= 3,600 words) with dense details cleanly parked in the Appendix. |

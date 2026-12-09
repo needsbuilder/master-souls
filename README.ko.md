@@ -58,12 +58,12 @@ npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 
 ### 시각 · 문서 스킬 5종 (Headless Chrome 실제 렌더링 비교)
 
-#### 1. `steve-jobs-keynote` - 슬라이드당 텍스트 **-68% 감축** (미적용 FAIL 91.8단어 -> 적용 PASS 29.4단어)
+#### 1. `steve-jobs-keynote` - 슬라이드당 텍스트 **-71% 감축** (미적용 FAIL 91.8단어 -> 적용 PASS 26.8단어 + 65% 맞춤형 아키텍처 SVG)
 | 미적용 (Baseline) | `steve-jobs-keynote` 적용 |
 | :---: | :---: |
 | ![Keynote Baseline](showcase/assets/steve-jobs-keynote-baseline.png) | ![Keynote With Skill](showcase/assets/steve-jobs-keynote-with-skill.png) |
 
-#### 2. `mckinsey-deck` - 슬라이드당 텍스트 **-43% 감축** (미적용 FAIL 6오류 -> 적용 PASS 4장 Dot-Dash Action Title + 출처 각주)
+#### 2. `mckinsey-deck` - 슬라이드당 텍스트 **-47% 감축** (미적용 FAIL 하단 플로팅 바·368단어 과밀 -> 적용 PASS 133.3단어, 파트너급 듀얼 차트 그리드)
 | 미적용 (Baseline) | `mckinsey-deck` 적용 |
 | :---: | :---: |
 | ![McKinsey Baseline](showcase/assets/mckinsey-deck-baseline.png) | ![McKinsey With Skill](showcase/assets/mckinsey-deck-with-skill.png) |
@@ -73,12 +73,12 @@ npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 | :---: | :---: |
 | ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
 
-#### 4. `amazon-6pager` - 미적용 FAIL (불릿 **39.5%**, 모호어 1건) -> 적용 PASS (불릿 **0.0%**, 33개 서사 문단, 모호어 0건)
+#### 4. `amazon-6pager` - 미적용 FAIL (불릿 **39.5%**, 모호어 1건) -> 적용 PASS (불릿 **0.0%**, 38개 서사 문단, 모호어 0건, 모노그래프 마스트헤드)
 | 미적용 (Baseline) | `amazon-6pager` 적용 |
 | :---: | :---: |
 | ![Amazon 6-Pager Baseline](showcase/assets/amazon-6pager-baseline.png) | ![Amazon 6-Pager With Skill](showcase/assets/amazon-6pager-with-skill.png) |
 
-#### 5. `edward-tufte-charts` - 미적용 FAIL (SVG 접근성·출처 등 **6건 위반**) -> 적용 PASS (SVG 7종 **0건 위반**, 단일 강조색, Lie Factor = 1.00)
+#### 5. `edward-tufte-charts` - 미적용 FAIL (SVG 접근성·출처 등 **6건 위반**) -> 적용 PASS (SVG 11종 **0건 위반**, 4종 터프티 브로드시트: 선·화이트컷 막대·스파크라인·스몰 멀티플)
 | 미적용 (Baseline) | `edward-tufte-charts` 적용 |
 | :---: | :---: |
 | ![Tufte Charts Baseline](showcase/assets/edward-tufte-charts-baseline.png) | ![Tufte Charts With Skill](showcase/assets/edward-tufte-charts-with-skill.png) |

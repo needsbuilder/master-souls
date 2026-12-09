@@ -13,16 +13,16 @@ All 10 identical prompts live in [`benchmarks/prompts.json`](benchmarks/prompts.
 
 | # | Skill | Domain | Objective Verifier (Baseline -> With Skill) | Measured Difference | Raw A/B Files |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `steve-jobs-keynote` | Presentation | **FAIL (5 errors)** -> **PASS (0 errors)** | Avg words/slide cut **-68%** (91.8 -> 29.4); 5/5 slides hit 1-Slide-1-Message ceiling | [Prompt](benchmarks/steve-jobs-keynote/prompt.md) · [Before](benchmarks/steve-jobs-keynote/baseline.html) · [After](benchmarks/steve-jobs-keynote/with-skill.html) |
-| 2 | `mckinsey-deck` | Presentation | **FAIL (6 errors, 2 warns)** -> **PASS (0 errors)** | Avg words/slide cut **-43%** (252 -> 142.5); 4-slide Dot-Dash Action Title storyline + sources | [Prompt](benchmarks/mckinsey-deck/prompt.md) · [Before](benchmarks/mckinsey-deck/baseline.html) · [After](benchmarks/mckinsey-deck/with-skill.html) |
+| 1 | `steve-jobs-keynote` | Presentation | **FAIL (5 errors)** -> **PASS (0 errors)** | Avg words/slide cut **-71%** (91.8 -> 26.8); 65%+ bespoke Local-Device Enclave SVG + Light/Dark stage | [Prompt](benchmarks/steve-jobs-keynote/prompt.md) · [Before](benchmarks/steve-jobs-keynote/baseline.html) · [After](benchmarks/steve-jobs-keynote/with-skill.html) |
+| 2 | `mckinsey-deck` | Presentation | **FAIL (5 errors, 2 warns)** -> **PASS (0 errors)** | Avg words/slide cut **-47%** (252 -> 133.3); eliminates floating UI overlay & 368-word slide bloat; Partner dual-exhibit grid | [Prompt](benchmarks/mckinsey-deck/prompt.md) · [Before](benchmarks/mckinsey-deck/baseline.html) · [After](benchmarks/mckinsey-deck/with-skill.html) |
 | 3 | `david-ogilvy-copy` | Marketing | Manual Craft Audit | 10-to-3 headline exploration; fact-packed hero headline ($49/mo vs $38,400 saved); zero fabricated claims | [Prompt](benchmarks/david-ogilvy-copy/prompt.md) · [Before](benchmarks/david-ogilvy-copy/baseline.md) · [After](benchmarks/david-ogilvy-copy/with-skill.md) |
 | 4 | `april-dunford-positioning` | Marketing | Manual Craft Audit | Replaces Mad-Libs template with strict 5-component dependency canvas, 3-style category test & 5-beat sales narrative | [Prompt](benchmarks/april-dunford-positioning/prompt.md) · [Before](benchmarks/april-dunford-positioning/baseline.md) · [After](benchmarks/april-dunford-positioning/with-skill.md) |
 | 5 | `mrbeast-retention-script` | Video | Manual Craft Audit | Cuts title from 67 -> 44 chars; locks 0:00-0:15 Click-to-Payoff, <=30s pattern resets, 48.6% twist, live climax + binge bridge | [Prompt](benchmarks/mrbeast-retention-script/prompt.md) · [Before](benchmarks/mrbeast-retention-script/baseline.md) · [After](benchmarks/mrbeast-retention-script/with-skill.md) |
 | 6 | `pixar-story-spine` | Video | Manual Craft Audit | Replaces flat chronological VO with flawed protagonist, Rule #12 cliché purge, 8-beat `THEREFORE/BUT` spine & physical setup/payoff | [Prompt](benchmarks/pixar-story-spine/prompt.md) · [Before](benchmarks/pixar-story-spine/baseline.md) · [After](benchmarks/pixar-story-spine/with-skill.md) |
-| 7 | `amazon-6pager` | Planning | **FAIL (39.5% bullets, 1 weasel)** -> **PASS (0% bullets, 0 weasel)** | 17 bullets eliminated -> 33 continuous prose paragraphs, Controllable Input metrics + Single-Threaded Owners | [Prompt](benchmarks/amazon-6pager/prompt.md) · [Before](benchmarks/amazon-6pager/baseline.html) · [After](benchmarks/amazon-6pager/with-skill.html) |
+| 7 | `amazon-6pager` | Planning | **FAIL (39.5% bullets, 1 weasel)** -> **PASS (0% bullets, 0 weasel)** | 17 bullets eliminated -> 38 continuous prose paragraphs, monograph masthead + Single-Threaded Owners | [Prompt](benchmarks/amazon-6pager/prompt.md) · [Before](benchmarks/amazon-6pager/baseline.html) · [After](benchmarks/amazon-6pager/with-skill.html) |
 | 8 | `paul-graham-essay` | Writing | Manual Craft Audit | Replaces 5-paragraph school structure ("First... Second... Third...") with spoken discovery arc, mid-essay self-interrogation & footnotes | [Prompt](benchmarks/paul-graham-essay/prompt.md) · [Before](benchmarks/paul-graham-essay/baseline.md) · [After](benchmarks/paul-graham-essay/with-skill.md) |
 | 9 | `dieter-rams-ui` | Design | Visual & Subtraction Audit | Deletes fake sidebar, 4 unrequested KPI cards, nested boxes & pill badges; fits all controls + 5 logs cleanly in one flat sheet | [Prompt](benchmarks/dieter-rams-ui/prompt.md) · [Before](benchmarks/dieter-rams-ui/baseline.html) · [After](benchmarks/dieter-rams-ui/with-skill.html) |
-| 10 | `edward-tufte-charts` | Data Viz | **FAIL (6 violations)** -> **PASS (0 violations)** | 100% accessible SVGs (`viewBox` + `<title>`), <=1 focal hue, risk-ordered sparklines + direct-labeled line + Lie Factor 1.00 bar | [Prompt](benchmarks/edward-tufte-charts/prompt.md) · [Before](benchmarks/edward-tufte-charts/baseline.html) · [After](benchmarks/edward-tufte-charts/with-skill.html) |
+| 10 | `edward-tufte-charts` | Data Viz | **FAIL (6 violations)** -> **PASS (0 violations)** | 11/11 accessible SVGs, <=1 focal hue, 4-figure Tufte broadsheet (range-frame line, white-cut bars, sparklines, small multiples) | [Prompt](benchmarks/edward-tufte-charts/prompt.md) · [Before](benchmarks/edward-tufte-charts/baseline.html) · [After](benchmarks/edward-tufte-charts/with-skill.html) |
 
 ---
 
@@ -30,7 +30,7 @@ All 10 identical prompts live in [`benchmarks/prompts.json`](benchmarks/prompts.
 
 ### 1. `steve-jobs-keynote` (RelayNote 5-Slide Product Launch)
 
-- **Verifier (`check-slide-overflow.mjs`)**: Baseline **FAIL** (5/5 slides broke the 65-word ceiling; 89 to 111 words/slide) vs. With-Skill **PASS** (15 to 46 words/slide, 0 bullets, **-68% text bloat**).
+- **Verifier (`check-slide-overflow.mjs`)**: Baseline **FAIL** (5/5 slides broke the 65-word ceiling; 89 to 111 words/slide, avg 91.8) vs. With-Skill **PASS** (15 to 39 words/slide, avg 26.8, 0 bullets, **-71% text bloat** + 65%+ bespoke Local-Device Enclave SVG diagram).
 
 | Baseline (No Skill) | With `steve-jobs-keynote` |
 | :---: | :---: |
@@ -40,7 +40,7 @@ All 10 identical prompts live in [`benchmarks/prompts.json`](benchmarks/prompts.
 
 ### 2. `mckinsey-deck` ($3.6M SaaS NDR Recovery Executive Deck)
 
-- **Verifier (`check-deck-structure.mjs`)**: Baseline **FAIL** (6 errors, 2 warnings; up to 368 words/slide, floating Prev/Next pill widget overlapping the footer, competing red+navy cards) vs. With-Skill **PASS** (0 errors, 142.5 avg words/slide, complete 4-sentence Dot-Dash Action Title storyline, single McKinsey Navy accent + clean exhibit sources).
+- **Verifier (`check-deck-structure.mjs`, class-agnostic)**: Baseline **FAIL** (5 errors, 2 warnings: floating Prev/Next/Present overlay overlapping footer + 243-word and 368-word slides) vs. With-Skill **PASS** (0 errors, 133.3 avg words/slide, **-47% bloat**, Partner dual-exhibit grid with anchored `62%` / `78%` hero stats & 3-column So-What strip).
 
 | Baseline (No Skill) | With `mckinsey-deck` |
 | :---: | :---: |
@@ -60,7 +60,7 @@ All 10 identical prompts live in [`benchmarks/prompts.json`](benchmarks/prompts.
 
 ### 4. `amazon-6pager` (Support Stack Consolidation Memo + PR/FAQ)
 
-- **Verifier (`check-narrative-density.mjs`)**: Baseline **FAIL** (39.5% bullet ratio across 17 bullet points, 1 unquantified weasel word `"quickly"`, blue uppercase kicker + 4 oversized KPI cards before dropping into bullet soup) vs. With-Skill **PASS** (0.0% bullet ratio across 33 narrative paragraphs, 0 weasel words, explicit Modeling Assumptions audit note, Controllable Input vs. Output metrics with Single-Threaded Owners).
+- **Verifier (`check-narrative-density.mjs`)**: Baseline **FAIL** (39.5% bullet ratio across 17 bullet points, 1 unquantified weasel word `"quickly"`, wrapped KPI values before dropping into bullet soup) vs. With-Skill **PASS** (0.0% bullet ratio across 38 narrative paragraphs, 0 weasel words, crisp monograph Decision Ask + non-wrapping 4-column headline strip + Single-Threaded Owners).
 
 | Baseline (No Skill) | With `amazon-6pager` |
 | :---: | :---: |
@@ -70,7 +70,7 @@ All 10 identical prompts live in [`benchmarks/prompts.json`](benchmarks/prompts.
 
 ### 5. `edward-tufte-charts` (Cloud Region Reliability & Latency Report)
 
-- **Verifier (`check-svg-chartjunk.mjs`)**: Baseline **FAIL** (6 violations: 5 SVGs missing accessible `<title>`/`aria-label`, missing `<figcaption>` / source attribution, 2 saturated hues per chart) vs. With-Skill **PASS** (0 violations across 7 SVGs, <=1 focal hue isolating SA-East, unified risk-ordered sparkline scorecard + direct-labeled line chart + zero-baseline unavailability bar with `Lie Factor = 1.00`).
+- **Verifier (`check-svg-chartjunk.mjs`)**: Baseline **FAIL** (6 violations: 5 SVGs missing accessible `<title>`/`aria-label`, missing `<figcaption>` / source attribution, 2 saturated hues per chart) vs. With-Skill **PASS** (0 violations across 11 SVGs, <=1 focal hue isolating SA-East, 4-figure archival broadsheet combining range-frame line chart, white-grid-cut downtime bars, sparkline scorecard, and 4-panel small multiples in one view).
 
 | Baseline (No Skill) | With `edward-tufte-charts` |
 | :---: | :---: |

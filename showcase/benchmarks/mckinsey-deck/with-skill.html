@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, initial-scale=1.0" />
-  <title>B2B SaaS NDR Recovery Plan - $3.6M Annual Revenue Bridge</title>
+  <title>B2B SaaS CEO Advisory - $3.6M Annual Revenue &amp; NDR Recovery Plan</title>
   <style>
     @font-face {
       font-family: "Paperlogy";
@@ -32,11 +32,12 @@
 
     :root {
       --bg: #FFFFFF;
-      --surface-muted: #F9FAFB;
+      --surface-muted: #F8FAFC;
       --ink: #111827;
-      --ink-secondary: #4B5563;
+      --ink-secondary: #374151;
       --ink-muted: #6B7280;
       --line: #E5E7EB;
+      --line-mid: #CBD5E1;
       --line-strong: #111827;
       --navy: #0B3D91;
       --navy-soft: #EEF3FA;
@@ -69,7 +70,7 @@
       width: 1280px;
       height: 720px;
       background: var(--bg);
-      padding: 36px 56px 28px 56px;
+      padding: 32px 48px 24px 48px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -81,8 +82,9 @@
 
     /* Header & Action Title */
     .slide-header {
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--line-strong);
+      padding-bottom: 11px;
+      flex-shrink: 0;
     }
 
     .slide-kicker {
@@ -102,72 +104,200 @@
     }
 
     .action-title {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
-      line-height: 1.24;
+      line-height: 1.22;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    /* Body & Exhibit Regions */
+    /* Slide Body */
     .slide-body {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 0 14px 0;
-      gap: 16px;
-      min-height: 0;
+      padding: 16px 0 12px 0;
+      gap: 14px;
     }
 
-    .exhibit {
+    /* Balanced Full-Bleed Partner Grid */
+    .partner-grid-2 {
       flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 6.2fr 5.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .partner-grid-2--even {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .partner-grid-2--bridge {
+      grid-template-columns: 6.1fr 5.9fr;
+    }
+
+    .exhibit-panel {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       min-height: 0;
+      border-top: 1px solid var(--line-mid);
+      padding-top: 12px;
+    }
+
+    .exhibit-panel--divider {
+      border-left: 1px solid var(--line);
+      padding-left: 28px;
+    }
+
+    .exhibit-panel--full {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Anchored Hero Stat Callout Directly Above Exhibit */
+    .hero-callout {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .hero-stat {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-stat--ink {
+      color: var(--ink);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .exhibit-title {
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 3px;
+      line-height: 1.25;
     }
 
     .exhibit-subtitle {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* 3-Cell Anchored Hero Strip for Full-Width Exhibits */
+    .hero-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      border-top: 1.5px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+
+    .hero-strip-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .hero-strip-cell + .hero-strip-cell {
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .hero-strip-val {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-strip-val--ink {
+      color: var(--ink);
+    }
+
+    .hero-strip-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .hero-strip-note {
       font-size: 11.5px;
       color: var(--ink-muted);
-      margin-bottom: 10px;
+      line-height: 1.25;
+      margin-top: 2px;
     }
 
-    /* Slide 1: SCQA Executive Summary */
-    .scqa-grid {
-      display: grid;
-      grid-template-columns: 7.2fr 4.8fr;
-      gap: 32px;
+    .svg-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
       height: 100%;
+      display: block;
     }
 
+    /* Slide 1: SCQA Stack */
     .scqa-stack {
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .scqa-row {
       border-top: 1px solid var(--line);
-      padding-top: 12px;
+      padding-top: 10px;
       display: grid;
-      grid-template-columns: 116px 1fr;
-      gap: 16px;
+      grid-template-columns: 106px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .scqa-row:first-child {
+      border-top: none;
+      padding-top: 2px;
     }
 
     .scqa-row--answer {
       border-top: 2px solid var(--navy);
       background: var(--navy-soft);
-      padding: 16px;
+      padding: 12px 14px;
     }
 
     .scqa-label {
@@ -176,6 +306,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      padding-top: 2px;
     }
 
     .scqa-row--answer .scqa-label {
@@ -183,95 +314,19 @@
     }
 
     .scqa-text {
-      font-size: 14.5px;
-      line-height: 1.48;
+      font-size: 14px;
+      line-height: 1.44;
       color: var(--ink);
     }
 
-    .kpi-column {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
+    /* Slide 3: Compact MECE Lever Table */
+    .table-panel-body {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .kpi-card {
-      border: 1px solid var(--line);
-      padding: 15px 18px;
-      background: var(--bg);
-    }
-
-    .kpi-card--focus {
-      border-color: var(--navy);
-      background: var(--surface-muted);
-    }
-
-    .kpi-metric {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.08;
-    }
-
-    .kpi-metric--ink {
-      color: var(--ink);
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 5px;
-    }
-
-    .kpi-note {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin-top: 2px;
-      line-height: 1.38;
-    }
-
-    /* Slide 2: Diagnostic Dual Panel */
-    .diag-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      height: 100%;
-    }
-
-    .panel-frame {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .sub-panel {
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
-      margin-top: 10px;
-    }
-
-    /* Slide 3: Bridge + MECE Table Split */
-    .bridge-table-grid {
-      display: grid;
-      grid-template-columns: 5.2fr 6.8fr;
-      gap: 28px;
-      align-items: stretch;
-      height: 100%;
-    }
-
-    .table-column {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     table.mece-table {
@@ -283,21 +338,21 @@
 
     table.mece-table th {
       text-align: left;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ink-secondary);
       border-top: 2px solid var(--line-strong);
       border-bottom: 1px solid var(--line-strong);
-      padding: 9px 8px;
+      padding: 10px 8px;
       background: var(--surface-muted);
     }
 
     table.mece-table td {
-      padding: 11px 8px;
+      padding: 12px 8px;
       border-bottom: 1px solid var(--line);
       color: var(--ink);
-      vertical-align: top;
-      line-height: 1.36;
+      vertical-align: middle;
+      line-height: 1.35;
     }
 
     table.mece-table th.num,
@@ -312,14 +367,7 @@
       border-bottom: 2px solid var(--line-strong);
       background: var(--navy-soft);
       color: var(--ink);
-    }
-
-    .lever-sub {
-      display: block;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-      font-weight: 400;
+      padding: 11px 8px;
     }
 
     .accent-val {
@@ -327,22 +375,58 @@
       font-weight: 700;
     }
 
-    .mini-notes {
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 12px;
+    .sub-meta {
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      display: block;
+      margin-top: 2px;
     }
 
-    /* Synthesis Strip */
+    .mece-proof-box {
+      background: var(--surface-muted);
+      border-top: 1px solid var(--line-mid);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mece-proof-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .mece-proof-text {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+    }
+
+    /* 3-Column Hairline So-What Synthesis Strip */
     .synthesis-strip {
-      border-top: 1px solid var(--line);
+      border-top: 1.5px solid var(--line-strong);
       padding-top: 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .synthesis-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .synthesis-cell + .synthesis-cell {
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
     }
 
     .synthesis-cell-title {
@@ -350,30 +434,24 @@
       font-weight: 700;
       color: var(--navy);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 3px;
+      letter-spacing: 0.05em;
     }
 
     .synthesis-cell-text {
       font-size: 12.5px;
-      line-height: 1.4;
+      line-height: 1.38;
       color: var(--ink-secondary);
     }
 
-    /* Slide 4: Roadmap */
-    .roadmap-wrap {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-    }
-
-    /* Footer */
+    /* Subtle Source Footer */
     .slide-source {
       border-top: 1px solid var(--line);
       padding-top: 8px;
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--ink-muted);
+      flex-shrink: 0;
     }
 
     @page {
@@ -399,460 +477,598 @@
 <body>
   <main class="deck">
 
-    <!-- Slide 1: Executive Summary / SCQA Synthesis -->
+    <!-- Slide 1: Executive Summary (SCQA Synthesis + 4-Quarter NDR Trajectory) -->
     <section class="slide" data-slide-type="content" data-has-exhibit="true">
       <header class="slide-header">
         <div class="slide-kicker">
           <span>Executive Summary</span>
           <span class="slide-kicker-num">01 / 04</span>
         </div>
-        <h2 class="action-title">Three retention and expansion levers recover $3.6M ARR and lift NDR from 98% to 118% in 12 months.</h2>
+        <h2 class="action-title">Three MECE levers recover $3.6M ARR and lift NDR from 98% to 118% in 12 months.</h2>
       </header>
 
       <div class="slide-body">
-        <div class="exhibit">
-          <div class="scqa-grid">
-            <div class="scqa-stack">
-              <div class="scqa-row">
-                <div class="scqa-label">Situation</div>
-                <p class="scqa-text">On an $18.0M ARR base, enterprise expansion generates 78% of net upsell.</p>
-              </div>
-              <div class="scqa-row">
-                <div class="scqa-label">Complication</div>
-                <p class="scqa-text">NDR fell 1,600 bps (114% to 98%) over 4 quarters as 62% of churn hit days 15-60 self-serve onboarding.</p>
-              </div>
-              <div class="scqa-row">
-                <div class="scqa-label">Core Question</div>
-                <p class="scqa-text">How do we recover $3.6M ARR in 12 months and restore 114%+ NDR?</p>
-              </div>
-              <div class="scqa-row scqa-row--answer">
-                <div class="scqa-label">Answer</div>
-                <p class="scqa-text"><strong>Execute three MECE levers:</strong> guided mid-market onboarding ($1.8M), usage-based tier repackaging ($1.1M), and top-80 QBR playbooks ($0.7M), reaching $21.2M existing-base ARR (118% NDR).</p>
+        <div class="exhibit partner-grid-2">
+          <!-- Left: SCQA Decision Frame with Anchored Hero Stat -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">$3.6M</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">12-Month Annual Revenue Recovery Target</div>
+                <div class="exhibit-subtitle">SCQA decision frame on constant $18.0M ARR base</div>
               </div>
             </div>
 
-            <div class="kpi-column">
-              <div class="kpi-card kpi-card--focus">
-                <div class="kpi-metric">+$3.6M</div>
-                <div class="kpi-label">12-Month Revenue Recovery</div>
-                <div class="kpi-note">50% captured by Day 180; 114% NDR by Q3</div>
+            <div class="scqa-stack">
+              <div class="scqa-row">
+                <div class="scqa-label">Situation</div>
+                <p class="scqa-text">Current ARR stands at $18.0M, supported by enterprise accounts driving 78% of net upsell.</p>
               </div>
-              <div class="kpi-card">
-                <div class="kpi-metric kpi-metric--ink">98% to 118%</div>
-                <div class="kpi-label">NDR Turnaround (+2,000 bps)</div>
-                <div class="kpi-note">Reverses 4-quarter 1,600 bps slide</div>
+              <div class="scqa-row">
+                <div class="scqa-label">Complication</div>
+                <p class="scqa-text">NDR fell 1,600 bps from 114% to 98% over four quarters as 62% of churn hit days 15-60 self-serve onboarding.</p>
               </div>
-              <div class="kpi-card">
-                <div class="kpi-metric kpi-metric--ink">62% / 78%</div>
-                <div class="kpi-label">Churn &amp; Upsell Concentration</div>
-                <div class="kpi-note">62% churn days 15-60; 78% enterprise upsell</div>
+              <div class="scqa-row">
+                <div class="scqa-label">Question</div>
+                <p class="scqa-text">How can the CEO recover $3.6M in annual revenue within 12 months?</p>
+              </div>
+              <div class="scqa-row scqa-row--answer">
+                <div class="scqa-label">Answer</div>
+                <p class="scqa-text"><strong>Execute three MECE levers:</strong> mid-market guided onboarding ($1.8M), usage tier repackaging ($1.1M), and top-80 QBR playbooks ($0.7M).</p>
               </div>
             </div>
+          </div>
+
+          <!-- Right: 4-Quarter NDR Trajectory Exhibit with Anchored Hero Stat -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat hero-stat--ink">-1,600 bps</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Net Dollar Retention, Trailing 4Q to Target (%)</div>
+                <div class="exhibit-subtitle">Reverses 98% trough to 118% target NDR</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 536 315" role="img" aria-label="Net dollar retention trajectory dropping from 114% to 98% over four quarters and recovering to 118% target">
+                <defs>
+                  <marker id="arrow-navy-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                  <marker id="arrow-gray-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#6B7280" />
+                  </marker>
+                </defs>
+
+                <!-- 100% Net Retention Floor Line (80% = y264, 4.5px per 1% -> 100% = y174) -->
+                <line x1="16" y1="174" x2="486" y2="174" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4" />
+                <text x="492" y="178" text-anchor="start" fill="#6B7280" font-size="12" font-weight="600">100%</text>
+
+                <!-- Baseline Axis -->
+                <line x1="16" y1="264" x2="486" y2="264" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Bar 1: Q1 114% -> h=153, y=111 -->
+                <rect x="28" y="111" width="66" height="153" fill="#D1D5DB" />
+                <text x="61" y="101" text-anchor="middle" fill="#4B5563" font-size="14" font-weight="700">114%</text>
+                <text x="61" y="286" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">Q1</text>
+                <text x="61" y="303" text-anchor="middle" fill="#6B7280" font-size="12">Prior Peak</text>
+
+                <!-- Bar 2: Q2 109% -> h=131, y=133 -->
+                <rect x="122" y="133" width="66" height="131" fill="#D1D5DB" />
+                <text x="155" y="123" text-anchor="middle" fill="#4B5563" font-size="14" font-weight="700">109%</text>
+                <text x="155" y="286" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">Q2</text>
+                <text x="155" y="303" text-anchor="middle" fill="#6B7280" font-size="12">Actual</text>
+
+                <!-- Bar 3: Q3 103% -> h=104, y=160 -->
+                <rect x="216" y="160" width="66" height="104" fill="#9CA3AF" />
+                <text x="249" y="150" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">103%</text>
+                <text x="249" y="286" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">Q3</text>
+                <text x="249" y="303" text-anchor="middle" fill="#6B7280" font-size="12">Actual</text>
+
+                <!-- Erosion Stepped Bracket Q1 -> Q4 (-1,600 bps) -->
+                <path d="M61 84 L61 52 L328 52 L328 166" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-gray-1)" />
+                <rect x="136" y="38" width="114" height="26" rx="3" fill="#F8FAFC" stroke="#9CA3AF" stroke-width="1" />
+                <text x="193" y="56" text-anchor="middle" fill="#374151" font-size="12.5" font-weight="700">-1,600 bps</text>
+
+                <!-- Bar 4: Q4 Current 98% -> h=81, y=183 -->
+                <rect x="310" y="183" width="66" height="81" fill="#111827" />
+                <text x="343" y="220" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">98%</text>
+                <text x="343" y="239" text-anchor="middle" fill="#D1D5DB" font-size="12" font-weight="600">$18.0M</text>
+                <text x="343" y="286" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q4 Now</text>
+                <text x="343" y="303" text-anchor="middle" fill="#6B7280" font-size="12">Baseline</text>
+
+                <!-- Recovery Stepped Bracket Q4 -> Target (+2,000 bps / +$3.6M) -->
+                <path d="M360 166 L360 24 L444 24 L444 65" fill="none" stroke="#0B3D91" stroke-width="1.6" marker-end="url(#arrow-navy-1)" />
+                <rect x="320" y="10" width="184" height="28" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="412" y="29" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="700">+2,000 bps (+$3.6M)</text>
+
+                <!-- Bar 5: Target 118% -> h=171, y=93 -->
+                <rect x="411" y="93" width="66" height="171" fill="#0B3D91" />
+                <text x="444" y="83" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">118%</text>
+                <text x="444" y="182" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">+$3.6M</text>
+                <text x="444" y="286" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">Mo 12</text>
+                <text x="444" y="303" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">Target</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Root Cause</div>
+            <p class="synthesis-cell-text">Days 15-60 self-serve drives 62% of gross churn.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Growth Engine</div>
+            <p class="synthesis-cell-text">Enterprise accounts drive 78% of net upsell.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">CEO Mandate</div>
+            <p class="synthesis-cell-text">Launch all three levers in Q1; gate scale at Month 6.</p>
           </div>
         </div>
       </div>
 
       <footer class="slide-source">
-        <span>Source: Internal SaaS billing ledger, CRM retention cohorts (L4Q), and $18.0M ARR baseline model. Constant USD.</span>
-        <span>CEO Strategy Brief</span>
+        <span>Source: Billing cohort ledger (trailing 4Q), CRM ARR roll-forward ($18.0M base). Constant USD.</span>
+        <span>CEO Strategy Review</span>
       </footer>
     </section>
 
-    <!-- Slide 2: Diagnostic Proof (NDR Trend, Churn Timing, Upsell Mix) -->
+    <!-- Slide 2: Dual-Exhibit Root-Cause Diagnosis (62% Churn Timing + 78% Enterprise Upsell) -->
     <section class="slide" data-slide-type="content" data-has-exhibit="true">
       <header class="slide-header">
         <div class="slide-kicker">
-          <span>Retention &amp; Expansion Diagnosis</span>
+          <span>NDR Root-Cause Diagnosis</span>
           <span class="slide-kicker-num">02 / 04</span>
         </div>
-        <h2 class="action-title">NDR fell 1,600 bps as days 15-60 drove 62% of churn and enterprise led 78% of upsell.</h2>
+        <h2 class="action-title">Early self-serve churn drives 62% of losses while enterprise accounts generate 78% of net upsell.</h2>
       </header>
 
       <div class="slide-body">
-        <div class="exhibit">
-          <div class="diag-grid">
-            <!-- Left: 4-Quarter NDR Trajectory -->
-            <div class="panel-frame">
-              <div>
-                <div class="exhibit-title">Net Dollar Retention Trajectory, Last 4 Quarters (%)</div>
-                <div class="exhibit-subtitle">Quarterly NDR on $18.0M ARR cohort; crossed below 100% net contraction line</div>
+        <div class="exhibit partner-grid-2 partner-grid-2--even">
+          <!-- Left Exhibit 1A: Churn Timing by Tenure Window -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">62%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Gross Churn During Days 15-60 Onboarding</div>
+                <div class="exhibit-subtitle">MECE share of trailing 12-month churn by tenure window (%)</div>
               </div>
-
-              <svg viewBox="0 0 560 280" width="100%" height="280" role="img" aria-label="Line chart showing NDR dropping from 114 percent to 98 percent over 4 quarters">
-                <!-- 100% Breakeven Reference Line (y=186) -->
-                <line x1="36" y1="186" x2="536" y2="186" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4 4" />
-                <text x="40" y="178" fill="#6B7280" font-size="11.5" font-weight="600">100% Net Contraction Floor</text>
-
-                <!-- Callout box for -1,600 bps -->
-                <rect x="330" y="28" width="196" height="44" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
-                <text x="428" y="47" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">-1,600 bps over 4Q</text>
-                <text x="428" y="63" text-anchor="middle" fill="#4B5563" font-size="11">-$2.9M annual gap vs. 114% peak</text>
-
-                <!-- Baseline Axis -->
-                <line x1="36" y1="238" x2="536" y2="238" stroke="#111827" stroke-width="1.2" />
-
-                <!-- Scale: 118%=y42, 94%=y234 (8px per 1%) -->
-                <!-- Points: Q-4(64, 74=114%), Q-3(172, 98=111%), Q-2(280, 130=107%), Q-1(388, 170=102%), Current(496, 202=98%) -->
-                <polyline points="64,74 172,98 280,130 388,170" fill="none" stroke="#111827" stroke-width="2.4" />
-                <line x1="388" y1="170" x2="496" y2="202" stroke="#0B3D91" stroke-width="2.8" />
-
-                <!-- Data Nodes -->
-                <circle cx="64" cy="74" r="4.5" fill="#111827" />
-                <circle cx="172" cy="98" r="4.5" fill="#111827" />
-                <circle cx="280" cy="130" r="4.5" fill="#111827" />
-                <circle cx="388" cy="170" r="4.5" fill="#111827" />
-                <circle cx="496" cy="202" r="6" fill="#0B3D91" />
-
-                <!-- Direct Value Labels -->
-                <text x="64" y="60" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">114%</text>
-                <text x="172" y="84" text-anchor="middle" fill="#4B5563" font-size="13" font-weight="600">111%</text>
-                <text x="280" y="116" text-anchor="middle" fill="#4B5563" font-size="13" font-weight="600">107%</text>
-                <text x="388" y="156" text-anchor="middle" fill="#4B5563" font-size="13" font-weight="600">102%</text>
-                <text x="496" y="224" text-anchor="middle" fill="#0B3D91" font-size="15" font-weight="700">98%</text>
-
-                <!-- Quarter X Labels -->
-                <text x="64" y="260" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Q-4</text>
-                <text x="172" y="260" text-anchor="middle" fill="#6B7280" font-size="12">Q-3</text>
-                <text x="280" y="260" text-anchor="middle" fill="#6B7280" font-size="12">Q-2</text>
-                <text x="388" y="260" text-anchor="middle" fill="#6B7280" font-size="12">Q-1</text>
-                <text x="496" y="260" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">Current</text>
-              </svg>
             </div>
 
-            <!-- Right: Churn Timing + Upsell Concentration -->
-            <div class="panel-frame">
-              <div>
-                <div class="exhibit-title">Gross Churn Concentration by Lifecycle Window (%)</div>
-                <div class="exhibit-subtitle">Self-serve onboarding drives nearly two-thirds of all lost logos</div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 540 315" role="img" aria-label="Share of annual churn by customer tenure window showing 62% concentrated in days 15-60 self-serve onboarding">
+                <defs>
+                  <marker id="arrow-navy-2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                </defs>
 
-                <svg viewBox="0 0 560 124" width="100%" height="124" role="img" aria-label="Horizontal bar chart showing 62 percent of churn occurs in days 15 to 60">
-                  <line x1="184" y1="8" x2="184" y2="112" stroke="#111827" stroke-width="1.2" />
+                <!-- Baseline Axis (0% = y258, 3.0px per 1%) -->
+                <line x1="18" y1="258" x2="522" y2="258" stroke="#111827" stroke-width="1.3" />
 
-                  <!-- Bar 1: Days 15-60 = 62% (100% = 310px -> 192px) -->
-                  <text x="174" y="34" text-anchor="end" fill="#111827" font-size="12.5" font-weight="700">Days 15-60</text>
-                  <text x="174" y="50" text-anchor="end" fill="#0B3D91" font-size="11.5" font-weight="600">Self-Serve Onboarding</text>
-                  <rect x="184" y="18" width="192" height="36" fill="#0B3D91" />
-                  <text x="386" y="41" fill="#0B3D91" font-size="15" font-weight="700">62%</text>
-                  <text x="428" y="41" fill="#4B5563" font-size="11.5">Primary churn cliff</text>
+                <!-- Bar 1: Days 1-14 (9%) -> h=27, y=231 -->
+                <rect x="36" y="231" width="84" height="27" fill="#D1D5DB" />
+                <text x="78" y="220" text-anchor="middle" fill="#4B5563" font-size="14" font-weight="700">9%</text>
+                <text x="78" y="282" text-anchor="middle" fill="#374151" font-size="12.5" font-weight="700">Days 1-14</text>
+                <text x="78" y="299" text-anchor="middle" fill="#6B7280" font-size="12">Initial Setup</text>
 
-                  <!-- Bar 2: All Other Windows = 38% (118px) -->
-                  <text x="174" y="84" text-anchor="end" fill="#4B5563" font-size="12.5" font-weight="600">All Other Windows</text>
-                  <text x="174" y="100" text-anchor="end" fill="#6B7280" font-size="11.5">Days 0-14 &amp; Days 61+</text>
-                  <rect x="184" y="68" width="118" height="36" fill="#D1D5DB" />
-                  <text x="312" y="91" fill="#4B5563" font-size="14" font-weight="700">38%</text>
-                </svg>
+                <!-- Bar 2: Days 15-60 (62%) -> h=186, y=72 -->
+                <rect x="152" y="72" width="96" height="186" fill="#0B3D91" />
+                <text x="200" y="60" text-anchor="middle" fill="#0B3D91" font-size="15" font-weight="700">62%</text>
+                <text x="200" y="158" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Self-Serve</text>
+                <text x="200" y="176" text-anchor="middle" fill="#EEF3FA" font-size="12">Churn Cliff</text>
+                <text x="200" y="282" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="700">Days 15-60</text>
+                <text x="200" y="299" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">Primary Leak</text>
+
+                <!-- Bar 3: Days 61-180 (17%) -> h=51, y=207 -->
+                <rect x="280" y="207" width="84" height="51" fill="#9CA3AF" />
+                <text x="322" y="196" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">17%</text>
+                <text x="322" y="282" text-anchor="middle" fill="#374151" font-size="12.5" font-weight="700">Days 61-180</text>
+                <text x="322" y="299" text-anchor="middle" fill="#6B7280" font-size="12">Adoption</text>
+
+                <!-- Bar 4: Days 181+ (12%) -> h=36, y=222 -->
+                <rect x="402" y="222" width="84" height="36" fill="#D1D5DB" />
+                <text x="444" y="211" text-anchor="middle" fill="#4B5563" font-size="14" font-weight="700">12%</text>
+                <text x="444" y="282" text-anchor="middle" fill="#374151" font-size="12.5" font-weight="700">Days 181+</text>
+                <text x="444" y="299" text-anchor="middle" fill="#6B7280" font-size="12">Renewal</text>
+
+                <!-- Callout Box pointing to Days 15-60 Bar -->
+                <rect x="286" y="42" width="232" height="100" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <line x1="286" y1="94" x2="254" y2="94" stroke="#0B3D91" stroke-width="1.6" marker-end="url(#arrow-navy-2a)" />
+                <text x="300" y="65" fill="#0B3D91" font-size="12" font-weight="700">ONBOARDING DROP-OFF</text>
+                <text x="300" y="86" fill="#111827" font-size="12.5">Mid-market accounts stall</text>
+                <text x="300" y="105" fill="#111827" font-size="12.5">without guided setup pods.</text>
+                <text x="300" y="127" fill="#0B3D91" font-size="12.5" font-weight="700">Recovery lever: +$1.8M ARR</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Exhibit 1B: Net Upsell Share by Customer Segment -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat">78%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Net Upsell Driven by Enterprise Expansion</div>
+                <div class="exhibit-subtitle">MECE share of trailing 12-month net expansion by segment (%)</div>
               </div>
+            </div>
 
-              <div class="sub-panel">
-                <div class="exhibit-title">Net Upsell ARR Mix by Customer Segment (100% Stacked, %)</div>
-                <div class="exhibit-subtitle">Enterprise carries expansion today; mid-market lacks usage-tier step-ups</div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 540 315" role="img" aria-label="Ranked horizontal bars showing enterprise accounts drive 78% of net upsell versus 16% mid-market and 6% SMB">
+                <!-- Left vertical axis -->
+                <line x1="150" y1="16" x2="150" y2="196" stroke="#111827" stroke-width="1.2" />
 
-                <svg viewBox="0 0 560 92" width="100%" height="92" role="img" aria-label="100 percent stacked bar showing enterprise accounts generate 78 percent of net upsell">
-                  <!-- 78% Enterprise = 437px; 22% Other = 123px -->
-                  <rect x="0" y="14" width="437" height="40" fill="#0B3D91" />
-                  <text x="218" y="39" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Enterprise Expansion: 78%</text>
+                <!-- Row 1: Enterprise 78% (3.4px per 1% = 265px) -->
+                <text x="140" y="42" text-anchor="end" fill="#111827" font-size="13" font-weight="700">Enterprise</text>
+                <text x="140" y="59" text-anchor="end" fill="#6B7280" font-size="12">Top 80 accounts</text>
+                <rect x="150" y="28" width="265" height="36" fill="#0B3D91" />
+                <text x="425" y="51" fill="#0B3D91" font-size="14" font-weight="700">78%</text>
 
-                  <rect x="437" y="14" width="123" height="40" fill="#D1D5DB" />
-                  <text x="498" y="39" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Other: 22%</text>
+                <!-- Row 2: Mid-Market 16% (54px) -->
+                <text x="140" y="102" text-anchor="end" fill="#111827" font-size="13" font-weight="700">Mid-Market</text>
+                <text x="140" y="119" text-anchor="end" fill="#6B7280" font-size="12">$25K-$100K ACV</text>
+                <rect x="150" y="88" width="54" height="36" fill="#9CA3AF" />
+                <text x="214" y="111" fill="#374151" font-size="14" font-weight="700">16%</text>
 
-                  <text x="0" y="76" fill="#4B5563" font-size="12">Top 80 enterprise accounts drive expansion, yet lack repeatable QBR coverage.</text>
-                </svg>
+                <!-- Row 3: SMB Self-Serve 6% (20px) -->
+                <text x="140" y="162" text-anchor="end" fill="#111827" font-size="13" font-weight="700">SMB Self-Serve</text>
+                <text x="140" y="179" text-anchor="end" fill="#6B7280" font-size="12">&lt;$25K ACV</text>
+                <rect x="150" y="148" width="20" height="36" fill="#D1D5DB" />
+                <text x="180" y="171" fill="#6B7280" font-size="14" font-weight="700">6%</text>
+
+                <!-- Under-monetized Bracket Callout on Rows 2 & 3 -->
+                <path d="M254 88 L266 88 L266 184 L254 184" fill="none" stroke="#6B7280" stroke-width="1.3" />
+                <rect x="278" y="92" width="248" height="88" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+                <text x="292" y="115" fill="#111827" font-size="12" font-weight="700">22% NON-ENTERPRISE SHARE</text>
+                <text x="292" y="136" fill="#374151" font-size="12">Flat seat tiers cap usage expansion.</text>
+                <text x="292" y="155" fill="#374151" font-size="12">Metered repackaging unlocks</text>
+                <text x="292" y="172" fill="#0B3D91" font-size="12.5" font-weight="700">+$1.1M across core cohorts.</text>
+
+                <!-- Bottom Dual-Engine Synthesis Callout -->
+                <rect x="4" y="216" width="526" height="88" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+                <text x="18" y="239" fill="#0B3D91" font-size="12" font-weight="700">BALANCED RETENTION + EXPANSION IMPERATIVE</text>
+
+                <text x="18" y="265" fill="#111827" font-size="13" font-weight="700">Stop Leak: +$1.8M (50%)</text>
+                <text x="18" y="285" fill="#6B7280" font-size="12">Fix Days 15-60 onboarding</text>
+
+                <line x1="214" y1="262" x2="262" y2="262" stroke="#0B3D91" stroke-width="2" />
+                <polygon points="260,257 270,262 260,267" fill="#0B3D91" />
+                <text x="240" y="285" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">$3.6M</text>
+
+                <text x="284" y="265" fill="#0B3D91" font-size="13" font-weight="700">Scale Upsell: +$1.8M (50%)</text>
+                <text x="284" y="285" fill="#374151" font-size="12">Usage tiers + Top-80 QBRs</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Activation Gap</div>
+            <p class="synthesis-cell-text">Accounts that pass Day 60 retain at 3x self-serve rates.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Pricing Ceiling</div>
+            <p class="synthesis-cell-text">Flat seat bundles leave heavy API usage unmonetized.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Enterprise Focus</div>
+            <p class="synthesis-cell-text">Structured QBRs systematize the top-80 upsell engine.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: Product telemetry and churn exit log (trailing 12M), CRM net expansion ledger by segment.</span>
+        <span>Exhibit 1 of 3</span>
+      </footer>
+    </section>
+
+    <!-- Slide 3: $3.6M Recovery Bridge & MECE Lever Accountability -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>Value Bridge &amp; MECE Levers</span>
+          <span class="slide-kicker-num">03 / 04</span>
+        </div>
+        <h2 class="action-title">Guided onboarding drives 50% of the $3.6M recovery alongside usage tiers and QBRs.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit partner-grid-2 partner-grid-2--bridge">
+          <!-- Left Exhibit 2A: $3.6M Recovery Waterfall Bridge -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">+$3.6M</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">12-Month Annual Revenue Recovery Bridge ($M)</div>
+                <div class="exhibit-subtitle">Constant $18.0M logo base (+2,000 bps NDR lift to 118%)</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 600 315" role="img" aria-label="Annual revenue bridge waterfall from $18.0M to $21.6M via guided onboarding $1.8M, usage repackaging $1.1M, and top-80 QBRs $0.7M">
+                <defs>
+                  <marker id="arrow-navy-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                </defs>
+
+                <!-- Spanning Delta Bracket + Callout Box -->
+                <path d="M72 154 L72 34 L528 34 L528 74" fill="none" stroke="#0B3D91" stroke-width="1.5" marker-end="url(#arrow-navy-3)" />
+                <rect x="200" y="18" width="200" height="30" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="300" y="38" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">+$3.6M (+2,000 bps NDR)</text>
+
+                <!-- Baseline Axis (Floor $14.0M = y262, 20px per $1.0M) -->
+                <line x1="14" y1="262" x2="586" y2="262" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Bar 1: Current ARR $18.0M -> h=80, y=182 -->
+                <rect x="34" y="182" width="76" height="80" fill="#111827" />
+                <text x="72" y="170" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">$18.0M</text>
+                <text x="72" y="226" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">98% NDR</text>
+                <text x="72" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Current ARR</text>
+                <text x="72" y="301" text-anchor="middle" fill="#6B7280" font-size="12">Baseline</text>
+
+                <!-- Connector 1->2 -->
+                <line x1="110" y1="182" x2="148" y2="182" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 2: Guided Onboarding +$1.8M -> h=36, y=146 -->
+                <rect x="148" y="146" width="76" height="36" fill="#0B3D91" />
+                <text x="186" y="135" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">+$1.8M</text>
+                <text x="186" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Onboarding</text>
+                <text x="186" y="301" text-anchor="middle" fill="#6B7280" font-size="12">+1,000 bps</text>
+
+                <!-- Connector 2->3 -->
+                <line x1="224" y1="146" x2="262" y2="146" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 3: Usage Repackaging +$1.1M -> h=22, y=124 -->
+                <rect x="262" y="124" width="76" height="22" fill="#0B3D91" />
+                <text x="300" y="113" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">+$1.1M</text>
+                <text x="300" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Usage Tiers</text>
+                <text x="300" y="301" text-anchor="middle" fill="#6B7280" font-size="12">+610 bps</text>
+
+                <!-- Connector 3->4 -->
+                <line x1="338" y1="124" x2="376" y2="124" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 4: Top-80 QBRs +$0.7M -> h=14, y=110 -->
+                <rect x="376" y="110" width="76" height="14" fill="#6B7280" />
+                <text x="414" y="99" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">+$0.7M</text>
+                <text x="414" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Top-80 QBRs</text>
+                <text x="414" y="301" text-anchor="middle" fill="#6B7280" font-size="12">+390 bps</text>
+
+                <!-- Connector 4->5 -->
+                <line x1="452" y1="110" x2="490" y2="110" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 5: Month-12 Target $21.6M -> h=152, y=110 -->
+                <rect x="490" y="110" width="76" height="152" fill="#111827" />
+                <text x="528" y="98" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">$21.6M</text>
+                <text x="528" y="190" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">118% NDR</text>
+                <text x="528" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Mo-12 Target</text>
+                <text x="528" y="301" text-anchor="middle" fill="#6B7280" font-size="12">Run-Rate</text>
+
+                <!-- Scale Floor Note -->
+                <text x="300" y="248" text-anchor="middle" fill="#6B7280" font-size="12">Note: Axis starts at $14.0M baseline</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Exhibit 2B: MECE Lever Sizing & Accountability Table -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat">50%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Recovery Share From Guided Onboarding</div>
+                <div class="exhibit-subtitle">MECE decomposition by revenue mechanic and owner</div>
+              </div>
+            </div>
+
+            <div class="table-panel-body">
+              <table class="mece-table">
+                <thead>
+                  <tr>
+                    <th style="width: 39%;">MECE Lever</th>
+                    <th class="num" style="width: 14%;">Lift</th>
+                    <th class="num" style="width: 17%;">NDR</th>
+                    <th class="num" style="width: 11%;">Share</th>
+                    <th style="width: 19%;">Owner</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Guided Onboarding</strong><span class="sub-meta">Mid-market Days 15-60</span></td>
+                    <td class="num accent-val">$1.8M</td>
+                    <td class="num">+1,000 bps</td>
+                    <td class="num">50%</td>
+                    <td><strong>VP CS</strong><span class="sub-meta">Q1-Q3</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Usage Repackaging</strong><span class="sub-meta">Metered tier migration</span></td>
+                    <td class="num accent-val">$1.1M</td>
+                    <td class="num">+610 bps</td>
+                    <td class="num">31%</td>
+                    <td><strong>VP Prod</strong><span class="sub-meta">Q1-Q4</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Top-80 QBRs</strong><span class="sub-meta">Enterprise ROI playbooks</span></td>
+                    <td class="num accent-val">$0.7M</td>
+                    <td class="num">+390 bps</td>
+                    <td class="num">19%</td>
+                    <td><strong>VP Sales</strong><span class="sub-meta">Q1-Q4</span></td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>Total MECE Plan</td>
+                    <td class="num accent-val">$3.6M</td>
+                    <td class="num">+2,000 bps</td>
+                    <td class="num">100%</td>
+                    <td>CRO (12M)</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="mece-proof-box">
+                <div class="mece-proof-tag">MECE Split</div>
+                <p class="mece-proof-text">50% stops gross churn ($1.8M); 50% lifts expansion ($1.8M) with zero account overlap.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="synthesis-strip">
-          <div>
-            <div class="synthesis-cell-title">1. Onboarding Bleed</div>
-            <p class="synthesis-cell-text">Mid-market accounts stall in self-serve setup before Day 60, causing 62% of churn.</p>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Retention Anchor</div>
+            <p class="synthesis-cell-text">Mid-market pods halve Days 15-60 churn ($1.8M).</p>
           </div>
-          <div>
-            <div class="synthesis-cell-title">2. Flat Packaging Drag</div>
-            <p class="synthesis-cell-text">Non-enterprise accounts drive only 22% of upsell without usage-based tier upgrades.</p>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Monetization Lift</div>
+            <p class="synthesis-cell-text">Metered usage tiers unlock $1.1M in expansion.</p>
           </div>
-          <div>
-            <div class="synthesis-cell-title">3. Enterprise Opportunity</div>
-            <p class="synthesis-cell-text">Standardizing QBRs for the top 80 accounts institutionalizes our 78% upsell engine.</p>
-          </div>
-        </div>
-      </div>
-
-      <footer class="slide-source">
-        <span>Source: Cohort churn ledger (L4Q) and net upsell attribution by segment; quarterly NDR pacing between 114% and 98% is illustrative.</span>
-        <span>Exhibit 1 of 3</span>
-      </footer>
-    </section>
-
-    <!-- Slide 3: Waterfall Bridge + MECE Lever Table -->
-    <section class="slide" data-slide-type="content" data-has-exhibit="true">
-      <header class="slide-header">
-        <div class="slide-kicker">
-          <span>Value Bridge &amp; MECE Lever Sizing</span>
-          <span class="slide-kicker-num">03 / 04</span>
-        </div>
-        <h2 class="action-title">Guided mid-market onboarding and usage tiers deliver 81% of the $3.6M recovery, restoring 114%+ NDR.</h2>
-      </header>
-
-      <div class="slide-body">
-        <div class="exhibit">
-          <div class="bridge-table-grid">
-            <!-- Left: Waterfall Bridge -->
-            <div class="panel-frame">
-              <div>
-                <div class="exhibit-title">12-Month ARR Recovery Bridge ($M, % NDR)</div>
-                <div class="exhibit-subtitle">$18.0M base at 98% status-quo NDR ($17.6M)</div>
-              </div>
-
-              <svg viewBox="0 0 510 342" width="100%" height="342" role="img" aria-label="Waterfall bridge from 17.6M status quo ARR to 21.2M target ARR via three MECE levers">
-                <!-- Spanning Delta Bracket -->
-                <path d="M58 64 L58 44 L450 44 L450 64" fill="none" stroke="#0B3D91" stroke-width="1.5" />
-                <rect x="150" y="26" width="208" height="32" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
-                <text x="254" y="47" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">+$3.6M (+2,000 bps NDR)</text>
-
-                <!-- Prior 114% Peak Reference Line (y=131 = $20.5M) -->
-                <line x1="16" y1="131" x2="494" y2="131" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4 3" />
-                <text x="18" y="124" fill="#6B7280" font-size="11" font-weight="600">Prior 114% NDR ($20.5M)</text>
-
-                <!-- Baseline Axis (y=286 = $15.0M; 28px per $1.0M) -->
-                <line x1="16" y1="286" x2="494" y2="286" stroke="#111827" stroke-width="1.2" />
-
-                <!-- Bar 1: Status Quo 98% NDR ($17.64M -> y=212, h=74) -->
-                <rect x="26" y="212" width="64" height="74" fill="#111827" />
-                <text x="58" y="201" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">$17.6M</text>
-                <text x="58" y="254" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">98% NDR</text>
-                <text x="58" y="306" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Status Quo</text>
-                <text x="58" y="322" text-anchor="middle" fill="#6B7280" font-size="11">12M Base</text>
-
-                <!-- Connector 1 -> 2 -->
-                <line x1="90" y1="212" x2="124" y2="212" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3" />
-
-                <!-- Bar 2: +$1.8M Guided Onboarding (212 -> 162, h=50) -->
-                <rect x="124" y="162" width="64" height="50" fill="#0B3D91" />
-                <text x="156" y="151" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">+$1.8M</text>
-                <text x="156" y="306" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Guided</text>
-                <text x="156" y="322" text-anchor="middle" fill="#6B7280" font-size="11">Onboarding</text>
-
-                <!-- Connector 2 -> 3 -->
-                <line x1="188" y1="162" x2="222" y2="162" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3" />
-
-                <!-- Bar 3: +$1.1M Usage Tiers (162 -> 131, h=31) -->
-                <rect x="222" y="131" width="64" height="31" fill="#0B3D91" />
-                <text x="254" y="120" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">+$1.1M</text>
-                <text x="254" y="306" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Usage</text>
-                <text x="254" y="322" text-anchor="middle" fill="#6B7280" font-size="11">Tiers</text>
-
-                <!-- Connector 3 -> 4 -->
-                <line x1="286" y1="131" x2="320" y2="131" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3" />
-
-                <!-- Bar 4: +$0.7M Top-80 QBRs (131 -> 111, h=20) -->
-                <rect x="320" y="111" width="64" height="20" fill="#4B5563" />
-                <text x="352" y="100" text-anchor="middle" fill="#4B5563" font-size="13.5" font-weight="700">+$0.7M</text>
-                <text x="352" y="306" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Top-80</text>
-                <text x="352" y="322" text-anchor="middle" fill="#6B7280" font-size="11">QBRs</text>
-
-                <!-- Connector 4 -> 5 -->
-                <line x1="384" y1="111" x2="418" y2="111" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3" />
-
-                <!-- Bar 5: Target 118% NDR ($21.24M -> y=111, h=175) -->
-                <rect x="418" y="111" width="64" height="175" fill="#111827" />
-                <text x="450" y="100" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">$21.2M</text>
-                <text x="450" y="202" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">118% NDR</text>
-                <text x="450" y="306" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">12M Target</text>
-                <text x="450" y="322" text-anchor="middle" fill="#0B3D91" font-size="11" font-weight="600">Run-Rate</text>
-
-                <!-- Axis Truncation Note -->
-                <text x="16" y="338" fill="#6B7280" font-size="10.5">Axis starts at $15.0M; excludes net-new logo acquisition</text>
-              </svg>
-            </div>
-
-            <!-- Right: MECE Lever Table -->
-            <div class="table-column">
-              <div>
-                <div class="exhibit-title">MECE Revenue Levers by Cohort, Impact, and Owner</div>
-                <div class="exhibit-subtitle">Zero overlap across early churn, usage tiers, and enterprise QBRs</div>
-
-                <table class="mece-table">
-                  <thead>
-                    <tr>
-                      <th style="width: 36%;">MECE Lever</th>
-                      <th style="width: 21%;">Cohort</th>
-                      <th class="num" style="width: 14%;">ARR ($M)</th>
-                      <th class="num" style="width: 14%;">NDR</th>
-                      <th style="width: 15%;">Owner</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>1. Guided Onboarding</strong>
-                        <span class="lever-sub">Day 15-60 CS milestones</span>
-                      </td>
-                      <td>Mid-market</td>
-                      <td class="num accent-val">$1.8M<span class="lever-sub">50%</span></td>
-                      <td class="num">+1,000 bps</td>
-                      <td>VP CS<span class="lever-sub">Q1-Q4</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>2. Usage-Based Tiers</strong>
-                        <span class="lever-sub">Consumption repackaging</span>
-                      </td>
-                      <td>Active usage</td>
-                      <td class="num accent-val">$1.1M<span class="lever-sub">31%</span></td>
-                      <td class="num">+610 bps</td>
-                      <td>VP Product<span class="lever-sub">Q2-Q4</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>3. QBR Playbooks</strong>
-                        <span class="lever-sub">Executive ROI upsell</span>
-                      </td>
-                      <td>Top 80 ent.</td>
-                      <td class="num accent-val">$0.7M<span class="lever-sub">19%</span></td>
-                      <td class="num">+390 bps</td>
-                      <td>VP Sales<span class="lever-sub">Q1-Q4</span></td>
-                    </tr>
-                    <tr class="total-row">
-                      <td>Total Recovery Plan</td>
-                      <td>$18.0M base</td>
-                      <td class="num accent-val">$3.6M</td>
-                      <td class="num">+2,000 bps</td>
-                      <td>CEO / CRO</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="mini-notes">
-                <div>
-                  <div class="synthesis-cell-title">Strict MECE Cut</div>
-                  <p class="synthesis-cell-text">Each dollar maps strictly to prevented churn, tier uplift, or top-80 upsell.</p>
-                </div>
-                <div>
-                  <div class="synthesis-cell-title">114% NDR Buffer</div>
-                  <p class="synthesis-cell-text">Levers 1-2 ($2.9M) restore 114% NDR; QBRs add +400 bps upside.</p>
-                </div>
-              </div>
-            </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Zero Overlap</div>
+            <p class="synthesis-cell-text">Separate owners run churn save, tiers, and QBRs.</p>
           </div>
         </div>
       </div>
 
       <footer class="slide-source">
-        <span>Source: FP&amp;A NDR model on $18.0M ARR base ($17.64M at 98% to $21.24M at 118% NDR); shares rounded.</span>
+        <span>Source: FP&amp;A cohort model ($18.0M ARR base), CS capacity plan, pricing elasticity study. Constant USD.</span>
         <span>Exhibit 2 of 3</span>
       </footer>
     </section>
 
-    <!-- Slide 4: 12-Month Implementation Roadmap -->
+    <!-- Slide 4: Phased 12-Month Implementation Roadmap -->
     <section class="slide" data-slide-type="content" data-has-exhibit="true">
       <header class="slide-header">
         <div class="slide-kicker">
           <span>12-Month Execution Roadmap</span>
           <span class="slide-kicker-num">04 / 04</span>
         </div>
-        <h2 class="action-title">Phased four-quarter execution captures 50% of recovery by Day 180 and restores 114% NDR by Q3.</h2>
+        <h2 class="action-title">Phased four-quarter rollout captures 53% of the $3.6M recovery by Month 6.</h2>
       </header>
 
       <div class="slide-body">
-        <div class="exhibit roadmap-wrap">
-          <div class="exhibit-title">Quarterly Execution Plan, Stage Gates, and Cumulative Run-Rate ARR Capture ($M, % NDR)</div>
-          <div class="exhibit-subtitle">Three MECE workstreams governed through monthly CEO &amp; CRO retention operating reviews</div>
+        <div class="exhibit exhibit-panel--full">
+          <!-- Anchored 3-Cell Hero Stat Strip -->
+          <div class="hero-strip-3">
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">53%</div>
+              <div>
+                <div class="hero-strip-label">Recovery Captured by Month 6</div>
+                <div class="hero-strip-note">$1.9M annualized run-rate (109% NDR)</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">$3.6M</div>
+              <div>
+                <div class="hero-strip-label">Full Exit Run-Rate at Month 12</div>
+                <div class="hero-strip-note">Restores 118% NDR on $18.0M base</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">88%+</div>
+              <div>
+                <div class="hero-strip-label">Day-60 Retention Stage-Gate</div>
+                <div class="hero-strip-note">Verified before Q3 pod scale-up</div>
+              </div>
+            </div>
+          </div>
 
-          <svg viewBox="0 0 1168 356" width="100%" height="340" role="img" aria-label="Four-quarter execution Gantt chart across three workstreams reaching 3.6M ARR by Q4">
-            <!-- Column Headers -->
-            <rect x="0" y="0" width="1168" height="36" fill="#F9FAFB" />
-            <line x1="0" y1="0" x2="1168" y2="0" stroke="#111827" stroke-width="1.5" />
-            <line x1="0" y1="36" x2="1168" y2="36" stroke="#111827" stroke-width="1" />
+          <!-- Full-Bleed Quarterly Gantt SVG -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1184 328" role="img" aria-label="Four-quarter execution roadmap across guided onboarding, usage tier repackaging, and top-80 QBR playbooks reaching $3.6M by Q4">
+              <!-- Column Headers -->
+              <rect x="0" y="0" width="1184" height="36" fill="#F8FAFC" />
+              <line x1="0" y1="0" x2="1184" y2="0" stroke="#111827" stroke-width="1.5" />
+              <line x1="0" y1="36" x2="1184" y2="36" stroke="#111827" stroke-width="1" />
 
-            <text x="16" y="23" fill="#4B5563" font-size="12" font-weight="700">WORKSTREAM &amp; ACCOUNTABLE OWNER</text>
-            <text x="415" y="23" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Q1 (DAYS 1-90)</text>
-            <text x="635" y="23" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Q2 (DAYS 91-180)</text>
-            <text x="855" y="23" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Q3 (DAYS 181-270)</text>
-            <text x="1065" y="23" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Q4 (DAYS 271-365)</text>
+              <text x="14" y="23" fill="#374151" font-size="12.5" font-weight="700">WORKSTREAM &amp; OWNER</text>
+              <text x="415" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q1 (Mo 1-3)</text>
+              <text x="635" y="23" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">Q2 (Mo 4-6 Gate)</text>
+              <text x="855" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q3 (Mo 7-9)</text>
+              <text x="1074" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q4 (Mo 10-12)</text>
 
-            <!-- Quarter Vertical Guides -->
-            <line x1="305" y1="36" x2="305" y2="274" stroke="#E5E7EB" stroke-width="1" />
-            <line x1="525" y1="36" x2="525" y2="274" stroke="#E5E7EB" stroke-width="1" />
-            <line x1="745" y1="36" x2="745" y2="274" stroke="#E5E7EB" stroke-width="1" />
-            <line x1="965" y1="36" x2="965" y2="274" stroke="#E5E7EB" stroke-width="1" />
+              <!-- Quarter Guides & Month-6 Vertical Gate -->
+              <line x1="305" y1="36" x2="305" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="525" y1="36" x2="525" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="745" y1="36" x2="745" y2="252" stroke="#0B3D91" stroke-width="1.4" stroke-dasharray="4 3" />
+              <line x1="965" y1="36" x2="965" y2="252" stroke="#E5E7EB" stroke-width="1" />
 
-            <!-- Row 1: Guided Mid-Market Onboarding ($1.8M) -->
-            <text x="16" y="74" fill="#111827" font-size="13.5" font-weight="700">1. Guided Mid-Market Onboarding</text>
-            <text x="16" y="94" fill="#6B7280" font-size="12">VP Customer Success | Target: $1.8M</text>
-            <rect x="316" y="58" width="200" height="32" rx="3" fill="#0B3D91" />
-            <text x="416" y="78" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Launch Day 15-60 playbook</text>
-            <rect x="532" y="58" width="204" height="32" rx="3" fill="#0B3D91" />
-            <text x="634" y="78" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Roll out mid-market CS pods</text>
-            <rect x="756" y="58" width="398" height="32" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
-            <text x="955" y="78" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">Automate health triggers &amp; scale steady-state retention</text>
-            <polygon points="738,74 745,67 752,74 745,81" fill="#111827" />
-            <line x1="0" y1="114" x2="1168" y2="114" stroke="#E5E7EB" stroke-width="1" />
+              <!-- Row 1: Guided Onboarding -->
+              <text x="14" y="72" fill="#111827" font-size="14" font-weight="700">1. Guided Mid-Market Onboarding</text>
+              <text x="14" y="92" fill="#6B7280" font-size="12">VP CS | Target: $1.8M (50%)</text>
+              <rect x="318" y="54" width="198" height="34" rx="3" fill="#0B3D91" />
+              <text x="417" y="76" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Launch Day 15-60 pods</text>
+              <rect x="532" y="54" width="204" height="34" rx="3" fill="#0B3D91" />
+              <text x="634" y="76" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Scale 100% mid-market</text>
+              <polygon points="738,71 745,64 752,71 745,78" fill="#111827" />
+              <rect x="756" y="54" width="200" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="856" y="76" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">Automate health alerts</text>
+              <polygon points="958,71 965,64 972,71 965,78" fill="#111827" />
+              <line x1="0" y1="108" x2="1184" y2="108" stroke="#E5E7EB" stroke-width="1" />
 
-            <!-- Row 2: Usage-Based Tier Repackaging ($1.1M) -->
-            <text x="16" y="152" fill="#111827" font-size="13.5" font-weight="700">2. Usage-Based Tier Repackaging</text>
-            <text x="16" y="172" fill="#6B7280" font-size="12">VP Product &amp; CRO | Target: $1.1M</text>
-            <rect x="316" y="136" width="200" height="32" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
-            <text x="416" y="156" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">Audit cohorts &amp; tier pricing</text>
-            <rect x="532" y="136" width="204" height="32" rx="3" fill="#0B3D91" />
-            <text x="634" y="156" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Pilot tiers on Q2 renewals</text>
-            <rect x="756" y="136" width="200" height="32" rx="3" fill="#0B3D91" />
-            <text x="856" y="156" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Migrate core renewal wave</text>
-            <rect x="974" y="136" width="180" height="32" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
-            <text x="1064" y="156" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">Complete annual wave</text>
-            <polygon points="738,152 745,145 752,152 745,159" fill="#111827" />
-            <line x1="0" y1="192" x2="1168" y2="192" stroke="#E5E7EB" stroke-width="1" />
+              <!-- Row 2: Usage-Based Tier Repackaging -->
+              <text x="14" y="144" fill="#111827" font-size="14" font-weight="700">2. Usage-Based Tier Repackaging</text>
+              <text x="14" y="164" fill="#6B7280" font-size="12">VP Product | Target: $1.1M (31%)</text>
+              <rect x="318" y="126" width="198" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="417" y="148" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">Define meters &amp; tiers</text>
+              <rect x="532" y="126" width="204" height="34" rx="3" fill="#4B5563" />
+              <text x="634" y="148" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Pilot 40 high-usage accts</text>
+              <polygon points="738,143 745,136 752,143 745,150" fill="#111827" />
+              <rect x="756" y="126" width="414" height="34" rx="3" fill="#0B3D91" />
+              <text x="963" y="148" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Migrate core renewal cohorts to metered tiers</text>
+              <line x1="0" y1="180" x2="1184" y2="180" stroke="#E5E7EB" stroke-width="1" />
 
-            <!-- Row 3: Top-80 Enterprise QBR Playbooks ($0.7M) -->
-            <text x="16" y="230" fill="#111827" font-size="13.5" font-weight="700">3. Top-80 Enterprise QBR Playbooks</text>
-            <text x="16" y="250" fill="#6B7280" font-size="12">VP Enterprise Sales | Target: $0.7M</text>
-            <rect x="316" y="214" width="200" height="32" rx="3" fill="#4B5563" />
-            <text x="416" y="234" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Build QBR ROI scorecards</text>
-            <rect x="532" y="214" width="424" height="32" rx="3" fill="#0B3D91" />
-            <text x="744" y="234" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Run Q2-Q3 executive QBRs &amp; close upsells across top 80</text>
-            <rect x="974" y="214" width="180" height="32" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
-            <text x="1064" y="234" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">Lock quarterly cadence</text>
-            <polygon points="958,230 965,223 972,230 965,237" fill="#111827" />
-            <line x1="0" y1="274" x2="1168" y2="274" stroke="#111827" stroke-width="1.2" />
+              <!-- Row 3: Top-80 QBR Playbooks -->
+              <text x="14" y="216" fill="#111827" font-size="14" font-weight="700">3. Top-80 Enterprise QBR Playbooks</text>
+              <text x="14" y="236" fill="#6B7280" font-size="12">VP Sales | Target: $0.7M (19%)</text>
+              <rect x="318" y="198" width="198" height="34" rx="3" fill="#4B5563" />
+              <text x="417" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Wave 1: 25 top accts</text>
+              <rect x="532" y="198" width="204" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="634" y="220" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">Wave 2: 55 accounts</text>
+              <rect x="756" y="198" width="414" height="34" rx="3" fill="#0B3D91" />
+              <text x="963" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Full 80-account ROI cadence &amp; multi-year expansion</text>
+              <line x1="0" y1="252" x2="1184" y2="252" stroke="#111827" stroke-width="1.3" />
 
-            <!-- Cumulative Run-Rate Strip -->
-            <rect x="0" y="286" width="1168" height="60" fill="#F9FAFB" />
-            <text x="16" y="311" fill="#111827" font-size="13" font-weight="700">Cumulative Run-Rate</text>
-            <text x="16" y="330" fill="#6B7280" font-size="11.5">ARR Recovered ($M / NDR)</text>
+              <!-- Cumulative Run-Rate Recovery Strip -->
+              <rect x="0" y="262" width="1184" height="62" fill="#F8FAFC" />
+              <text x="14" y="289" fill="#111827" font-size="13.5" font-weight="700">Cumulative Recovery</text>
+              <text x="14" y="309" fill="#6B7280" font-size="12">Exit ARR ($M) &amp; NDR (%)</text>
 
-            <text x="415" y="312" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">$0.6M</text>
-            <text x="415" y="331" text-anchor="middle" fill="#6B7280" font-size="11.5">17% | ~101% NDR</text>
+              <text x="415" y="290" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">$0.6M</text>
+              <text x="415" y="310" text-anchor="middle" fill="#6B7280" font-size="12">17% | 101% NDR</text>
 
-            <text x="635" y="312" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$1.8M</text>
-            <text x="635" y="331" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">50% at Day 180 | ~108% NDR</text>
+              <rect x="546" y="268" width="178" height="50" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
+              <text x="635" y="290" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$1.9M</text>
+              <text x="635" y="310" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">53% | 109% NDR</text>
 
-            <text x="855" y="312" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$2.9M</text>
-            <text x="855" y="331" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">81% | 114% NDR Restored</text>
+              <text x="855" y="290" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">$2.9M</text>
+              <text x="855" y="310" text-anchor="middle" fill="#6B7280" font-size="12">81% | 114% NDR</text>
 
-            <text x="1065" y="312" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$3.6M</text>
-            <text x="1065" y="331" text-anchor="middle" fill="#0B3D91" font-size="11.5" font-weight="600">100% | 118% Target NDR</text>
-          </svg>
+              <text x="1074" y="290" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$3.6M</text>
+              <text x="1074" y="310" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">100% | 118% NDR</text>
+            </svg>
+          </div>
         </div>
 
         <div class="synthesis-strip">
-          <div>
-            <div class="synthesis-cell-title">Day 1-30 CEO Decision</div>
-            <p class="synthesis-cell-text">Reassign CS pods to mid-market onboarding and freeze ad-hoc tier discounts.</p>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Day 1-30 Launch</div>
+            <p class="synthesis-cell-text">Staff CS pods, lock meters, book Wave 1 QBRs.</p>
           </div>
-          <div>
-            <div class="synthesis-cell-title">Stage-Gate Discipline</div>
-            <p class="synthesis-cell-text">Diamond gates verify Day-60 activation lift and pilot tier conversion before Q3 scale.</p>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Month-6 Gate</div>
+            <p class="synthesis-cell-text">Verify 88%+ Day-60 retention before Q3 scale.</p>
           </div>
-          <div>
-            <div class="synthesis-cell-title">Governance Cadence</div>
-            <p class="synthesis-cell-text">Monthly CEO/CRO review tracking days 15-60 churn, tier uplift, and top-80 QBR pipeline.</p>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">CEO Cadence</div>
+            <p class="synthesis-cell-text">Biweekly RevOps review tracks cohort NDR lift.</p>
           </div>
         </div>
       </div>
 
       <footer class="slide-source">
-        <span>Source: Modeled 12-month execution phasing across $3.6M recovery plan; exit run-rate reflects annualized ARR impact on $18.0M base.</span>
+        <span>Source: RevOps rollout plan agreed with VP CS, VP Product, and VP Sales. Run-rate reflects annualized ARR.</span>
         <span>Exhibit 3 of 3</span>
       </footer>
     </section>

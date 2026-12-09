@@ -58,12 +58,12 @@ We tested **all 10 skills** in independent Control (no skill) vs. Treatment (wit
 
 ### Visual & Document Skills (5 / 5 Rendered in Headless Chrome)
 
-#### 1. `steve-jobs-keynote` - **-68% text bloat** (Baseline FAIL: 91.8 avg words/slide -> With-Skill PASS: 29.4 avg words/slide)
+#### 1. `steve-jobs-keynote` - **-71% text bloat** (Baseline FAIL: 91.8 avg words/slide -> With-Skill PASS: 26.8 avg words/slide + 65% bespoke enclave diagram)
 | Baseline (No Skill) | With `steve-jobs-keynote` |
 | :---: | :---: |
 | ![Keynote Baseline](showcase/assets/steve-jobs-keynote-baseline.png) | ![Keynote With Skill](showcase/assets/steve-jobs-keynote-with-skill.png) |
 
-#### 2. `mckinsey-deck` - **-43% text bloat** (Baseline FAIL: 6 errors -> With-Skill PASS: 4-slide Dot-Dash Action Titles + Exhibit Sources)
+#### 2. `mckinsey-deck` - **-47% text bloat** (Baseline FAIL: floating nav overlay + 368w slide -> With-Skill PASS: 133.3 avg words/slide, Partner dual-exhibit grid)
 | Baseline (No Skill) | With `mckinsey-deck` |
 | :---: | :---: |
 | ![McKinsey Baseline](showcase/assets/mckinsey-deck-baseline.png) | ![McKinsey With Skill](showcase/assets/mckinsey-deck-with-skill.png) |
@@ -73,12 +73,12 @@ We tested **all 10 skills** in independent Control (no skill) vs. Treatment (wit
 | :---: | :---: |
 | ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
 
-#### 4. `amazon-6pager` - Baseline FAIL (**39.5% bullets**, 1 weasel word) -> With-Skill PASS (**0.0% bullets**, 33 prose paragraphs, 0 weasel words)
+#### 4. `amazon-6pager` - Baseline FAIL (**39.5% bullets**, 1 weasel word) -> With-Skill PASS (**0.0% bullets**, 38 prose paragraphs, 0 weasel words)
 | Baseline (No Skill) | With `amazon-6pager` |
 | :---: | :---: |
 | ![Amazon 6-Pager Baseline](showcase/assets/amazon-6pager-baseline.png) | ![Amazon 6-Pager With Skill](showcase/assets/amazon-6pager-with-skill.png) |
 
-#### 5. `edward-tufte-charts` - Baseline FAIL (**6 SVG/integrity violations**) -> With-Skill PASS (**0 violations** across 7 SVGs, <=1 focal hue, Lie Factor = 1.00)
+#### 5. `edward-tufte-charts` - Baseline FAIL (**6 SVG/integrity violations**) -> With-Skill PASS (**0 violations** across 11 SVGs, 4-figure Tufte broadsheet with white-cut bars & small multiples)
 | Baseline (No Skill) | With `edward-tufte-charts` |
 | :---: | :---: |
 | ![Tufte Charts Baseline](showcase/assets/edward-tufte-charts-baseline.png) | ![Tufte Charts With Skill](showcase/assets/edward-tufte-charts-with-skill.png) |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, initial-scale=1.0" />
-  <title>RelayNote - Product Launch Keynote</title>
+  <title>RelayNote - Offline-First Voice-to-Doc Launch Keynote</title>
   <style>
     @font-face {
       font-family: "Paperlogy";
@@ -39,17 +39,19 @@
     :root {
       --canvas: #F5F6F8;
       --surface: #FFFFFF;
-      --anchor: #141518;
+      --obsidian: #0B0C10;
+      --obsidian-card: #12141B;
       --accent: #0071E3;
+      --accent-bright: #2997FF;
       --ink: #141518;
       --ink-muted: #525866;
       --ink-subtle: #6B7280;
       --hairline: rgba(20, 21, 24, 0.08);
-      --shadow-soft: 0 12px 32px rgba(20, 21, 24, 0.06), 0 2px 6px rgba(20, 21, 24, 0.04);
-      --shadow-dark: 0 20px 44px rgba(20, 21, 24, 0.18);
-      --shadow-accent: 0 16px 34px rgba(0, 113, 227, 0.26);
-      --radius-tile: 22px;
-      --font-sans: "Paperlogy", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      --hairline-dark: rgba(255, 255, 255, 0.10);
+      --shadow-soft: 0 14px 36px rgba(20, 21, 24, 0.06), 0 2px 6px rgba(20, 21, 24, 0.04);
+      --shadow-obsidian: 0 22px 52px rgba(11, 12, 16, 0.26);
+      --radius-tile: 24px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Paperlogy", "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -59,7 +61,7 @@
     }
 
     html, body {
-      background: #E5E7EB;
+      background: #1A1C24;
       color: var(--ink);
       font-family: var(--font-sans);
       word-break: keep-all;
@@ -80,24 +82,31 @@
       width: 1280px;
       height: 720px;
       background: var(--canvas);
-      padding: 52px 64px;
+      padding: 48px 64px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.30);
       break-after: page;
       page-break-after: always;
     }
 
-    .slide:last-child {
-      break-after: auto;
-      page-break-after: auto;
+    .slide--obsidian {
+      background-color: var(--obsidian);
+      color: #FFFFFF;
     }
 
-    .slide--dark {
-      background: var(--anchor);
-      color: #FFFFFF;
+    .slide--spotlight-center {
+      background-image:
+        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(41, 151, 255, 0.22) 0%, rgba(0, 113, 227, 0.06) 44%, rgba(11, 12, 16, 0) 76%),
+        radial-gradient(ellipse 40% 30% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(11, 12, 16, 0) 70%);
+    }
+
+    .slide--spotlight-left {
+      background-image:
+        radial-gradient(ellipse 56% 52% at 20% 34%, rgba(41, 151, 255, 0.24) 0%, rgba(0, 113, 227, 0.06) 46%, rgba(11, 12, 16, 0) 76%),
+        radial-gradient(ellipse 46% 38% at 86% 84%, rgba(41, 151, 255, 0.09) 0%, rgba(11, 12, 16, 0) 72%);
     }
 
     .slide-meta {
@@ -106,15 +115,15 @@
       justify-content: space-between;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       color: var(--ink-subtle);
     }
 
-    .slide--dark .slide-meta {
-      color: rgba(255, 255, 255, 0.52);
+    .slide--obsidian .slide-meta {
+      color: rgba(255, 255, 255, 0.50);
     }
 
-    /* Slide 1: Title Reveal */
+    /* Slide 1: Obsidian Stage Title Reveal */
     .hero-center {
       flex: 1;
       display: flex;
@@ -122,175 +131,157 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .hero-emblem-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 120px;
-      height: 120px;
-    }
-
-    .hero-rings {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .hero-mark {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      background: var(--surface);
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .hero-emblem {
+      margin-bottom: 6px;
     }
 
     .hero-title {
-      font-size: 96px;
+      font-size: 98px;
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.045em;
       line-height: 1.0;
-      color: var(--ink);
+      color: #FFFFFF;
     }
 
     .hero-subtitle {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 400;
-      color: var(--ink-muted);
-      max-width: 720px;
+      color: rgba(255, 255, 255, 0.70);
+      max-width: 780px;
       line-height: 1.38;
+      text-wrap: balance;
     }
 
-    /* Slide 2: Villain / Problem Tension */
+    /* Slide 2: Light Editorial Villain / Problem Tension */
     .split-layout {
       flex: 1;
       display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 44px;
+      grid-template-columns: 4.3fr 7.7fr;
+      gap: 36px;
       align-items: center;
-      margin: 16px 0;
+      margin: 14px 0;
     }
 
     .tension-heading {
-      font-size: 56px;
+      font-size: 54px;
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.08;
+      line-height: 1.06;
       color: var(--ink);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .tension-copy {
-      font-size: 22px;
-      line-height: 1.48;
+      font-size: 20px;
+      line-height: 1.46;
       color: var(--ink-muted);
     }
 
-    .tension-card {
-      background: var(--anchor);
+    .tension-stage {
+      background-color: var(--obsidian);
+      background-image: radial-gradient(ellipse 72% 60% at 88% 92%, rgba(41, 151, 255, 0.18) 0%, rgba(11, 12, 16, 0) 70%);
       color: #FFFFFF;
       border-radius: var(--radius-tile);
-      padding: 36px 38px;
-      box-shadow: var(--shadow-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 34px 24px;
+      box-shadow: var(--shadow-obsidian);
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 18px;
     }
 
-    .tension-card-top {
+    .tension-stage-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding-bottom: 16px;
     }
 
     .tension-stat {
-      font-size: 60px;
+      font-size: 54px;
       font-weight: 800;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.04em;
       line-height: 1;
       font-variant-numeric: tabular-nums;
       color: #FFFFFF;
     }
 
     .tension-stat-caption {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.7);
-      text-align: right;
+      color: rgba(255, 255, 255, 0.64);
     }
 
-    /* Slide 3: Giant Number Stat */
+    /* Slide 3: Obsidian Colossal Metric Reveal */
     .giant-stage {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 22px;
-      padding: 0 20px;
+      gap: 26px;
+    }
+
+    .giant-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 44px;
     }
 
     .giant-number {
-      font-size: 168px;
+      font-size: 164px;
       font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.05em;
-      color: var(--accent);
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+      color: var(--accent-bright);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .giant-anchor {
       font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.025em;
-      color: var(--ink);
-      max-width: 860px;
-      line-height: 1.28;
+      color: #FFFFFF;
+      max-width: 640px;
+      line-height: 1.22;
+      padding-bottom: 8px;
     }
 
-    .compare-visual {
-      margin-top: 12px;
-      background: var(--surface);
+    .contrast-panel {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid var(--hairline-dark);
       border-radius: var(--radius-tile);
-      padding: 26px 32px;
-      box-shadow: var(--shadow-soft);
-      max-width: 880px;
+      padding: 24px 32px 20px;
     }
 
-    /* Slide 4: 60:30:10 Bento Feature Grid */
+    /* Slide 4: Light Editorial Bento Architecture Showcase */
     .slide-heading {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin-top: 10px;
-      line-height: 1.12;
+      margin-top: 6px;
     }
 
-    .bento-grid {
+    .bento-arch {
       flex: 1;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: 1.18fr 0.82fr;
+      grid-template-rows: 1fr 1fr;
       gap: 20px;
-      margin-top: 22px;
-      margin-bottom: 14px;
+      margin: 16px 0 12px;
       min-height: 0;
     }
 
     .tile {
       background: var(--surface);
       border-radius: var(--radius-tile);
-      padding: 26px 28px;
+      padding: 24px 26px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
@@ -298,80 +289,87 @@
       min-height: 0;
     }
 
-    .tile--anchor {
-      background: var(--anchor);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-dark);
-      grid-column: span 7;
+    .tile--centerpiece {
+      grid-column: span 8;
+      grid-row: span 2;
+      padding: 24px 28px 20px;
+      border: 1px solid var(--hairline);
+      gap: 12px;
     }
 
-    .tile--edge {
-      grid-column: span 5;
+    .centerpiece-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0;
     }
 
-    .tile--third {
+    .centerpiece-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .centerpiece-note {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    .centerpiece-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .tile--obsidian {
       grid-column: span 4;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(ellipse 84% 72% at 92% 92%, rgba(41, 151, 255, 0.22) 0%, rgba(11, 12, 16, 0) 72%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-obsidian);
     }
 
     .tile--accent {
-      background: var(--accent);
+      grid-column: span 4;
+      background: linear-gradient(145deg, #0077ED 0%, #0062C4 100%);
       color: #FFFFFF;
-      box-shadow: var(--shadow-accent);
+      box-shadow: 0 16px 36px rgba(0, 113, 227, 0.26);
     }
 
     .tile-figure {
-      font-size: 64px;
+      font-size: 56px;
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1;
       font-variant-numeric: tabular-nums;
-    }
-
-    .tile-figure--md {
-      font-size: 48px;
+      margin-bottom: 8px;
     }
 
     .tile-title {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.015em;
-      line-height: 1.2;
     }
 
     .tile-caption {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink-muted);
-      margin-top: 6px;
-      line-height: 1.35;
+      font-size: 14px;
+      line-height: 1.38;
+      margin-top: 4px;
     }
 
-    .tile--anchor .tile-caption {
-      color: rgba(255, 255, 255, 0.72);
+    .tile--obsidian .tile-caption {
+      color: rgba(255, 255, 255, 0.68);
     }
 
     .tile--accent .tile-caption {
       color: rgba(255, 255, 255, 0.86);
     }
 
-    .tile-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--canvas);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tile-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    /* Slide 5: Closing Takeaway */
+    /* Slide 5: Obsidian Closing Takeaway */
     .closing-stage {
       flex: 1;
       display: flex;
@@ -382,39 +380,20 @@
       gap: 24px;
     }
 
-    .closing-mark {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .closing-headline {
-      font-size: 78px;
+      font-size: 84px;
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
       color: #FFFFFF;
-      max-width: 920px;
+      max-width: 940px;
     }
 
-    .closing-price {
-      font-size: 52px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      margin-top: 4px;
-    }
-
-    .closing-sub {
-      font-size: 22px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.68);
-      line-height: 1.4;
+    .closing-cta {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--accent-bright);
+      letter-spacing: -0.015em;
     }
 
     @page {
@@ -423,10 +402,6 @@
     }
 
     @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
       html, body {
         background: none;
       }
@@ -444,35 +419,66 @@
 <body>
   <main class="deck">
 
-    <!-- Slide 1: Title Reveal -->
-    <section class="slide" data-archetype="title-reveal">
+    <!-- Slide 1: Dark Obsidian Stage - Title Reveal -->
+    <section class="slide slide--obsidian slide--spotlight-center" data-archetype="title-reveal">
       <div class="slide-meta">
         <span>RELAYNOTE LAUNCH</span>
         <span>01 / 05</span>
       </div>
       <div class="hero-center">
-        <div class="hero-emblem-wrap" aria-hidden="true">
-          <svg class="hero-rings" viewBox="0 0 120 120" width="120" height="120" fill="none">
-            <circle cx="60" cy="60" r="56" stroke="rgba(20, 21, 24, 0.06)" stroke-width="1.5" />
-            <circle cx="60" cy="60" r="46" stroke="rgba(0, 113, 227, 0.14)" stroke-width="1.5" stroke-dasharray="4 6" />
+        <div class="hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 360 128" width="360" height="128" fill="none">
+            <defs>
+              <linearGradient id="rnBeam" x1="20" y1="64" x2="340" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2997FF" stop-opacity="0.10" />
+                <stop offset="28%" stop-color="#2997FF" stop-opacity="0.90" />
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" />
+                <stop offset="76%" stop-color="#2997FF" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#2997FF" stop-opacity="0.12" />
+              </linearGradient>
+              <linearGradient id="rnRing" x1="180" y1="10" x2="180" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#2997FF" stop-opacity="0.10" />
+              </linearGradient>
+            </defs>
+            <!-- Ambient concentric signal rings -->
+            <circle cx="180" cy="64" r="54" stroke="url(#rnRing)" stroke-width="1.2" />
+            <circle cx="180" cy="64" r="39" fill="rgba(41, 151, 255, 0.08)" stroke="rgba(41, 151, 255, 0.34)" stroke-width="1.1" />
+            <line x1="10" y1="64" x2="350" y2="64" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+            <!-- Left incoming acoustic bars (noisy site capture) -->
+            <g stroke-linecap="round">
+              <line x1="36" y1="54" x2="36" y2="74" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" />
+              <line x1="50" y1="42" x2="50" y2="86" stroke="rgba(41,151,255,0.45)" stroke-width="2.5" />
+              <line x1="64" y1="30" x2="64" y2="98" stroke="rgba(41,151,255,0.68)" stroke-width="2.8" />
+              <line x1="78" y1="46" x2="78" y2="82" stroke="rgba(255,255,255,0.34)" stroke-width="2.5" />
+              <line x1="92" y1="26" x2="92" y2="102" stroke="#2997FF" stroke-width="3" />
+              <line x1="106" y1="38" x2="106" y2="90" stroke="rgba(255,255,255,0.70)" stroke-width="2.8" />
+              <line x1="120" y1="48" x2="120" y2="80" stroke="#2997FF" stroke-width="2.8" />
+            </g>
+
+            <!-- Center core waveform-to-doc bridge -->
+            <path d="M134 64 H150 L160 40 L172 88 L184 46 L194 64 H222" stroke="url(#rnBeam)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Right structured signed doc silhouette -->
+            <rect x="234" y="34" width="66" height="60" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" />
+            <line x1="248" y1="50" x2="286" y2="50" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="248" y1="62" x2="280" y2="62" stroke="rgba(255,255,255,0.52)" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="248" y1="74" x2="270" y2="74" stroke="rgba(255,255,255,0.36)" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="292" cy="86" r="10" fill="#0071E3" stroke="#0B0C10" stroke-width="2" />
+            <path d="M287.5 86 L290.8 89.2 L296.8 83.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <div class="hero-mark">
-            <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
-              <path d="M6 21V15M12 27V11M18 31V9M24 25V17" stroke="#0071E3" stroke-width="3.2" stroke-linecap="round" />
-              <path d="M29 14H36M29 21H36M29 28H34" stroke="#141518" stroke-width="3" stroke-linecap="round" />
-            </svg>
-          </div>
         </div>
         <h1 class="hero-title">RelayNote</h1>
         <p class="hero-subtitle">Offline-first voice-to-doc built for field engineers.</p>
       </div>
       <div class="slide-meta">
-        <span>On-Device Field Reporting</span>
-        <span>RelayNote</span>
+        <span>Zero Cloud Upload</span>
+        <span>relaynote.app</span>
       </div>
     </section>
 
-    <!-- Slide 2: Villain / Problem Tension -->
+    <!-- Slide 2: Light Editorial Canvas - Villain / Problem Tension -->
     <section class="slide" data-archetype="villain-tension">
       <div class="slide-meta">
         <span>THE PROBLEM</span>
@@ -480,191 +486,415 @@
       </div>
       <div class="split-layout">
         <div>
-          <h2 class="tension-heading">Paperwork steals the shift.</h2>
-          <p class="tension-copy">Engineers lose 45 minutes a day typing field reports while cloud apps fail without cell signal.</p>
+          <h2 class="tension-heading">Paperwork outlives the shift.</h2>
+          <p class="tension-copy">Job-site noise, dead zones, and manual typing steal 45 minutes from every engineer every night.</p>
         </div>
-        <div class="tension-card">
-          <div class="tension-card-top">
+        <div class="tension-stage">
+          <div class="tension-stage-top">
             <span class="tension-stat">45 min</span>
-            <span class="tension-stat-caption">Typed manually after every shift</span>
+            <span class="tension-stat-caption">Lost daily turning field audio into reports</span>
           </div>
-          <svg viewBox="0 0 560 218" width="100%" height="218" role="img" aria-label="Legacy 45-minute cloud bottleneck versus direct 3-minute on-device workflow">
-            <!-- Top path: Legacy friction -->
-            <text x="0" y="18" fill="rgba(255,255,255,0.62)" font-size="12" font-weight="600" letter-spacing="0.6">TODAY: CLOUD APPS STALL ON SITE</text>
-            <path d="M24 62 C78 38, 128 84, 192 62 S302 38, 364 62 S470 84, 536 62" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2" stroke-dasharray="5 5" />
+          <svg viewBox="0 0 640 272" width="100%" height="272" role="img" aria-label="Legacy 5-step field reporting friction taking 45 minutes versus RelayNote single on-device pass taking 3 minutes">
+            <defs>
+              <linearGradient id="rnDirectBeam" x1="20" y1="216" x2="580" y2="216" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0071E3" />
+                <stop offset="100%" stop-color="#60A5FA" />
+              </linearGradient>
+            </defs>
 
-            <circle cx="24" cy="62" r="6" fill="#FFFFFF" />
-            <text x="24" y="102" fill="rgba(255,255,255,0.72)" font-size="12" font-weight="500" text-anchor="start">Site noise</text>
+            <!-- Upper lane: Legacy 5 broken hops -->
+            <text x="0" y="20" fill="rgba(255,255,255,0.52)" font-size="12" font-weight="700" letter-spacing="1.2">LEGACY FIELD FLOW: 5 BROKEN HOPS</text>
 
-            <circle cx="192" cy="62" r="5" fill="rgba(255,255,255,0.48)" />
-            <text x="192" y="102" fill="rgba(255,255,255,0.62)" font-size="12" font-weight="500" text-anchor="middle">No signal</text>
+            <path d="M64 74 C104 40, 134 108, 178 74 C222 40, 252 108, 296 74 C340 40, 370 108, 414 74 C458 40, 492 108, 550 74"
+                  fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="5 5" />
 
-            <circle cx="364" cy="62" r="5" fill="rgba(255,255,255,0.48)" />
-            <text x="364" y="102" fill="rgba(255,255,255,0.62)" font-size="12" font-weight="500" text-anchor="middle">Upload fails</text>
+            <!-- 5 Legacy Hop Pills (opaque dark card fill so dashed connector arcs sit cleanly behind) -->
+            <g font-size="12" font-weight="600" text-anchor="middle">
+              <rect x="10" y="56" width="104" height="36" rx="10" fill="#171A23" stroke="rgba(255,255,255,0.16)" />
+              <text x="62" y="79" fill="rgba(255,255,255,0.88)">Site Noise</text>
 
-            <circle cx="536" cy="62" r="6" fill="rgba(255,255,255,0.8)" />
-            <text x="536" y="102" fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="end">45 min typing</text>
+              <rect x="134" y="56" width="104" height="36" rx="10" fill="#171A23" stroke="rgba(255,255,255,0.16)" />
+              <text x="186" y="79" fill="rgba(255,255,255,0.78)">No Signal</text>
 
-            <!-- Bottom path: RelayNote direct -->
-            <circle cx="5" cy="146" r="4" fill="#0071E3" />
-            <text x="16" y="150" fill="#FFFFFF" font-size="12" font-weight="700" letter-spacing="0.6">RELAYNOTE: DIRECT ON-DEVICE DOC</text>
-            <line x1="24" y1="180" x2="536" y2="180" stroke="#0071E3" stroke-width="4" stroke-linecap="round" />
-            <circle cx="24" cy="180" r="7" fill="#0071E3" />
-            <circle cx="280" cy="180" r="5" fill="#0071E3" />
-            <circle cx="536" cy="180" r="7" fill="#FFFFFF" />
+              <rect x="258" y="56" width="104" height="36" rx="10" fill="#171A23" stroke="rgba(255,255,255,0.16)" />
+              <text x="310" y="79" fill="rgba(255,255,255,0.78)">Cloud Wait</text>
 
-            <text x="24" y="210" fill="rgba(255,255,255,0.84)" font-size="12" font-weight="600" text-anchor="start">Speak on site</text>
-            <text x="280" y="210" fill="rgba(255,255,255,0.84)" font-size="12" font-weight="600" text-anchor="middle">8 sec on-device</text>
-            <text x="536" y="210" fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="end">3 min report</text>
+              <rect x="382" y="56" width="104" height="36" rx="10" fill="#171A23" stroke="rgba(255,255,255,0.16)" />
+              <text x="434" y="79" fill="rgba(255,255,255,0.78)">Re-Listen</text>
+
+              <rect x="506" y="56" width="124" height="36" rx="10" fill="#232836" stroke="rgba(255,255,255,0.32)" />
+              <text x="568" y="79" fill="#FFFFFF" font-weight="700">45 min Typed</text>
+            </g>
+
+            <!-- Friction callouts under legacy path -->
+            <g fill="rgba(255,255,255,0.44)" font-size="11" font-weight="600" text-anchor="middle">
+              <text x="124" y="116">Masking</text>
+              <text x="248" y="116">Dead zone</text>
+              <text x="372" y="116">Upload stall</text>
+              <text x="496" y="116">Manual rework</text>
+            </g>
+
+            <line x1="0" y1="146" x2="640" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+            <!-- Lower lane: RelayNote Direct On-Device Pass -->
+            <text x="0" y="176" fill="#2997FF" font-size="12" font-weight="700" letter-spacing="1.2">RELAYNOTE: ONE ON-DEVICE PASS</text>
+
+            <line x1="176" y1="220" x2="246" y2="220" stroke="url(#rnDirectBeam)" stroke-width="4" stroke-linecap="round" />
+            <line x1="414" y1="220" x2="484" y2="220" stroke="url(#rnDirectBeam)" stroke-width="4" stroke-linecap="round" />
+
+            <rect x="10" y="198" width="166" height="44" rx="12" fill="rgba(41,151,255,0.14)" stroke="rgba(41,151,255,0.52)" />
+            <text x="93" y="218" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">60 min Site Audio</text>
+            <text x="93" y="234" fill="#93C5FD" font-size="10.5" font-weight="600" text-anchor="middle">Captured offline</text>
+
+            <rect x="246" y="198" width="168" height="44" rx="12" fill="#0071E3" />
+            <text x="330" y="218" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">On-Device AI</text>
+            <text x="330" y="234" fill="rgba(255,255,255,0.85)" font-size="10.5" font-weight="600" text-anchor="middle">8 sec transcription</text>
+
+            <rect x="484" y="198" width="146" height="44" rx="12" fill="#FFFFFF" />
+            <text x="557" y="218" fill="#0B0C10" font-size="13.5" font-weight="800" text-anchor="middle">3 min Report</text>
+            <text x="557" y="234" fill="#525866" font-size="10.5" font-weight="600" text-anchor="middle">Signed on site</text>
           </svg>
         </div>
       </div>
       <div class="slide-meta">
-        <span>Daily Field Reporting Friction</span>
+        <span>Field Engineering Workflow</span>
         <span>02</span>
       </div>
     </section>
 
-    <!-- Slide 3: Giant Number Stat -->
-    <section class="slide" data-archetype="giant-number">
+    <!-- Slide 3: Dark Obsidian Stage - Colossal Metric Reveal -->
+    <section class="slide slide--obsidian slide--spotlight-left" data-archetype="giant-number">
       <div class="slide-meta">
         <span>ON-DEVICE SPEED</span>
         <span>03 / 05</span>
       </div>
       <div class="giant-stage">
-        <div class="giant-number">8 sec</div>
-        <h2 class="giant-anchor">60 minutes of noisy job-site audio. Transcribed before you start the truck.</h2>
-        <div class="compare-visual">
-          <svg viewBox="0 0 816 98" width="100%" height="98" role="img" aria-label="60 minutes of noisy job-site audio transcribed in 8 seconds on-device">
-            <text x="0" y="26" fill="#525866" font-size="15" font-weight="600">Recorded site audio</text>
-            <rect x="204" y="12" width="528" height="20" rx="10" fill="#E5E7EB" />
-            <text x="748" y="27" fill="#525866" font-size="16" font-weight="700">60 min</text>
+        <div class="giant-header">
+          <div class="giant-number">8 sec</div>
+          <h2 class="giant-anchor">Transcribe 60 minutes of noisy job-site audio before you start the truck.</h2>
+        </div>
+        <div class="contrast-panel">
+          <svg viewBox="0 0 1080 232" width="100%" height="232" role="img" aria-label="Sixty minutes of noisy job-site audio compressed into 8 seconds on-device, cutting daily field reports from 45 minutes to 3 minutes">
+            <defs>
+              <linearGradient id="rnWaveFill" x1="210" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.24)" />
+                <stop offset="50%" stop-color="rgba(41,151,255,0.38)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.20)" />
+              </linearGradient>
+            </defs>
 
-            <text x="0" y="76" fill="#141518" font-size="15" font-weight="700">RelayNote on-device</text>
-            <rect x="204" y="62" width="24" height="20" rx="10" fill="#0071E3" />
-            <text x="242" y="77" fill="#0071E3" font-size="16" font-weight="800">8 sec</text>
-            <text x="310" y="77" fill="#6B7280" font-size="14" font-weight="500">450x faster than real time - zero cloud upload</text>
+            <!-- Top Band: 60 min Noisy Audio -> 8 sec On-Device Compression -->
+            <text x="0" y="22" fill="rgba(255,255,255,0.50)" font-size="11.5" font-weight="700" letter-spacing="1.2">ACOUSTIC COMPRESSION (450X REAL-TIME)</text>
+            <text x="0" y="58" fill="rgba(255,255,255,0.82)" font-size="15.5" font-weight="700">60 min Site Audio</text>
+            <text x="0" y="76" fill="rgba(255,255,255,0.46)" font-size="12" font-weight="500">Heavy machinery &amp; wind</text>
+
+            <!-- 60-minute raw audio bar with embedded acoustic waveform strokes -->
+            <rect x="210" y="36" width="750" height="44" rx="11" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+            <g stroke="url(#rnWaveFill)" stroke-width="2.4" stroke-linecap="round">
+              <line x1="226" y1="50" x2="226" y2="66" />
+              <line x1="240" y1="43" x2="240" y2="73" />
+              <line x1="254" y1="48" x2="254" y2="68" />
+              <line x1="268" y1="41" x2="268" y2="75" />
+              <line x1="282" y1="52" x2="282" y2="64" />
+              <line x1="296" y1="44" x2="296" y2="72" />
+              <line x1="310" y1="40" x2="310" y2="76" />
+              <line x1="324" y1="49" x2="324" y2="67" />
+              <line x1="338" y1="45" x2="338" y2="71" />
+              <line x1="352" y1="51" x2="352" y2="65" />
+              <line x1="366" y1="42" x2="366" y2="74" />
+              <line x1="380" y1="47" x2="380" y2="69" />
+              <line x1="394" y1="40" x2="394" y2="76" />
+              <line x1="408" y1="50" x2="408" y2="66" />
+              <line x1="422" y1="43" x2="422" y2="73" />
+              <line x1="436" y1="46" x2="436" y2="70" />
+              <line x1="450" y1="41" x2="450" y2="75" />
+              <line x1="464" y1="52" x2="464" y2="64" />
+              <line x1="478" y1="44" x2="478" y2="72" />
+              <line x1="492" y1="48" x2="492" y2="68" />
+              <line x1="506" y1="40" x2="506" y2="76" />
+              <line x1="520" y1="47" x2="520" y2="69" />
+              <line x1="534" y1="43" x2="534" y2="73" />
+              <line x1="548" y1="51" x2="548" y2="65" />
+              <line x1="562" y1="41" x2="562" y2="75" />
+              <line x1="576" y1="46" x2="576" y2="70" />
+              <line x1="590" y1="42" x2="590" y2="74" />
+              <line x1="604" y1="50" x2="604" y2="66" />
+              <line x1="618" y1="44" x2="618" y2="72" />
+              <line x1="632" y1="40" x2="632" y2="76" />
+              <line x1="646" y1="48" x2="646" y2="68" />
+              <line x1="660" y1="43" x2="660" y2="73" />
+              <line x1="674" y1="51" x2="674" y2="65" />
+              <line x1="688" y1="41" x2="688" y2="75" />
+              <line x1="702" y1="46" x2="702" y2="70" />
+              <line x1="716" y1="42" x2="716" y2="74" />
+              <line x1="730" y1="49" x2="730" y2="67" />
+              <line x1="744" y1="44" x2="744" y2="72" />
+              <line x1="758" y1="40" x2="758" y2="76" />
+              <line x1="772" y1="50" x2="772" y2="66" />
+              <line x1="786" y1="45" x2="786" y2="71" />
+              <line x1="800" y1="42" x2="800" y2="74" />
+              <line x1="814" y1="48" x2="814" y2="68" />
+              <line x1="828" y1="41" x2="828" y2="75" />
+              <line x1="842" y1="51" x2="842" y2="65" />
+              <line x1="856" y1="44" x2="856" y2="72" />
+              <line x1="870" y1="47" x2="870" y2="69" />
+              <line x1="884" y1="40" x2="884" y2="76" />
+              <line x1="898" y1="49" x2="898" y2="67" />
+              <line x1="912" y1="43" x2="912" y2="73" />
+              <line x1="926" y1="48" x2="926" y2="68" />
+              <line x1="940" y1="45" x2="940" y2="71" />
+            </g>
+
+            <!-- 8-second luminous sliver at left edge + callout on right -->
+            <rect x="210" y="36" width="10" height="44" rx="4" fill="#2997FF" />
+            <text x="980" y="55" fill="#2997FF" font-size="18" font-weight="800">8 sec</text>
+            <text x="980" y="73" fill="rgba(255,255,255,0.56)" font-size="12" font-weight="600">to full text</text>
+
+            <!-- Divider -->
+            <line x1="0" y1="100" x2="1080" y2="100" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+            <!-- Bottom Band: Daily Report Time Proportional Scale (0 min to 45 min, 17px per min -> 765px) -->
+            <text x="0" y="122" fill="rgba(255,255,255,0.50)" font-size="11.5" font-weight="700" letter-spacing="1.2">DAILY REPORT TURNAROUND (PROPORTIONAL SCALE)</text>
+
+            <!-- Gridlines (0m=210, 15m=465, 30m=720, 45m=975) -->
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="210" y1="132" x2="210" y2="210" />
+              <line x1="465" y1="132" x2="465" y2="210" />
+              <line x1="720" y1="132" x2="720" y2="210" />
+              <line x1="975" y1="132" x2="975" y2="210" />
+            </g>
+
+            <!-- Row 1: Manual Field Report (45 min = 765px) -->
+            <text x="0" y="156" fill="rgba(255,255,255,0.62)" font-size="15.5" font-weight="600">Manual Report</text>
+            <rect x="210" y="136" width="765" height="28" rx="9" fill="rgba(255,255,255,0.14)" />
+            <text x="992" y="156" fill="rgba(255,255,255,0.74)" font-size="17" font-weight="700">45 min</text>
+
+            <!-- Row 2: RelayNote On-Device (3 min = 51px) -->
+            <text x="0" y="198" fill="#FFFFFF" font-size="15.5" font-weight="700">RelayNote</text>
+            <rect x="210" y="178" width="51" height="28" rx="9" fill="#2997FF" />
+            <rect x="210" y="178" width="18" height="28" rx="9" fill="#60A5FA" opacity="0.55" />
+            <line x1="261" y1="132" x2="261" y2="210" stroke="rgba(96, 165, 250, 0.55)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="278" y="199" fill="#2997FF" font-size="20" font-weight="800">3 min</text>
+            <text x="348" y="198" fill="rgba(255,255,255,0.68)" font-size="13.5" font-weight="600">15x faster  |  42 min saved per shift</text>
+
+            <!-- Axis ticks -->
+            <g fill="rgba(255,255,255,0.40)" font-size="11.5" font-weight="600" text-anchor="middle">
+              <text x="210" y="226">0 min</text>
+              <text x="465" y="226">15 min</text>
+              <text x="720" y="226">30 min</text>
+              <text x="975" y="226">45 min</text>
+            </g>
           </svg>
         </div>
       </div>
       <div class="slide-meta">
-        <span>100% local processing with zero cloud upload</span>
+        <span>100% local silicon inference, zero cloud round-trip</span>
         <span>03</span>
       </div>
     </section>
 
-    <!-- Slide 4: 60:30:10 Bento Feature Grid -->
-    <section class="slide" data-archetype="bento-grid">
+    <!-- Slide 4: Light Editorial Canvas - Bento Architecture Showcase -->
+    <section class="slide" data-archetype="bento-architecture">
       <div>
         <div class="slide-meta">
-          <span>FIELD ARCHITECTURE</span>
+          <span>LOCAL ARCHITECTURE</span>
           <span>04 / 05</span>
         </div>
-        <h2 class="slide-heading">Built for real field work.</h2>
+        <h2 class="slide-heading">Everything stays on your device.</h2>
       </div>
-      <div class="bento-grid">
-        <!-- Dark Charcoal Anchor Tile (7 cols) -->
-        <div class="tile tile--anchor">
-          <div class="tile-top-row">
-            <div>
-              <div class="tile-figure">3 min</div>
-              <p class="tile-caption">Daily reports, down from 45 min</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 560 76" width="100%" height="76" role="img" aria-label="Daily report time cut from 45 minutes to 3 minutes">
-            <text x="0" y="18" fill="rgba(255,255,255,0.58)" font-size="13" font-weight="600">Before</text>
-            <rect x="76" y="6" width="420" height="14" rx="7" fill="rgba(255,255,255,0.22)" />
-            <text x="510" y="18" fill="rgba(255,255,255,0.68)" font-size="13" font-weight="700">45m</text>
+      <div class="bento-arch">
 
-            <text x="0" y="58" fill="#FFFFFF" font-size="13" font-weight="700">After</text>
-            <rect x="76" y="46" width="32" height="14" rx="7" fill="#0071E3" />
-            <text x="122" y="58" fill="#FFFFFF" font-size="14" font-weight="800">3m</text>
+        <!-- 65%+ Bespoke SVG Local-Device Enclave Centerpiece -->
+        <div class="tile tile--centerpiece">
+          <div class="centerpiece-top">
+            <span class="centerpiece-title">Local-Device Enclave</span>
+            <span class="centerpiece-note">Zero cloud boundary</span>
+          </div>
+          <div class="centerpiece-svg-wrap">
+            <svg viewBox="0 0 716 364" width="100%" height="100%" role="img" aria-label="Local-Device Enclave architecture diagram showing Acoustic Waveform flowing into On-Device Neural Engine and Signed Field Doc with a blocked external cloud boundary">
+              <defs>
+                <marker id="rnArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#0071E3" />
+                </marker>
+                <linearGradient id="rnEnclaveChip" x1="28" y1="136" x2="444" y2="202" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0B0C10" />
+                  <stop offset="100%" stop-color="#171C28" />
+                </linearGradient>
+              </defs>
+
+              <!-- Zone 1: Local-Device Enclave Boundary (Left 64% of diagram) -->
+              <rect x="8" y="8" width="454" height="292" rx="18" fill="#F8FAFC" stroke="rgba(0, 113, 227, 0.34)" stroke-width="1.6" stroke-dasharray="6 5" />
+
+              <!-- Enclave header with tiny padlock mark -->
+              <rect x="26" y="24" width="11" height="8.5" rx="2" fill="#0071E3" />
+              <path d="M28.5 24 V21.5 A3 3 0 0 1 34.5 21.5 V24" fill="none" stroke="#0071E3" stroke-width="1.6" />
+              <text x="44" y="32" fill="#0071E3" font-size="11" font-weight="800" letter-spacing="1.1">LOCAL-DEVICE ENCLAVE</text>
+              <text x="444" y="32" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="end" letter-spacing="0.8">100% OFFLINE</text>
+
+              <!-- Stage 1: Acoustic Waveform Card -->
+              <rect x="26" y="48" width="418" height="64" rx="13" fill="#FFFFFF" stroke="rgba(20, 21, 24, 0.10)" />
+              <!-- Bespoke noisy-to-clean waveform visual inside Stage 1 -->
+              <rect x="40" y="60" width="132" height="40" rx="8" fill="#F3F5F8" />
+              <g stroke-linecap="round">
+                <line x1="52" y1="74" x2="52" y2="86" stroke="#9CA3AF" stroke-width="2.4" />
+                <line x1="61" y1="68" x2="61" y2="92" stroke="#9CA3AF" stroke-width="2.4" />
+                <line x1="70" y1="72" x2="70" y2="88" stroke="#CBD5E1" stroke-width="2.4" />
+                <line x1="79" y1="65" x2="79" y2="95" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="88" y1="70" x2="88" y2="90" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="97" y1="64" x2="97" y2="96" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="106" y1="73" x2="106" y2="87" stroke="#9CA3AF" stroke-width="2.4" />
+                <line x1="115" y1="67" x2="115" y2="93" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="124" y1="71" x2="124" y2="89" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="133" y1="66" x2="133" y2="94" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="142" y1="74" x2="142" y2="86" stroke="#9CA3AF" stroke-width="2.4" />
+                <line x1="151" y1="69" x2="151" y2="91" stroke="#0071E3" stroke-width="2.8" />
+                <line x1="160" y1="75" x2="160" y2="85" stroke="#CBD5E1" stroke-width="2.4" />
+              </g>
+              <text x="188" y="77" fill="#141518" font-size="14" font-weight="800">Acoustic Waveform</text>
+              <text x="188" y="94" fill="#525866" font-size="11.5" font-weight="500">60 min noisy job-site audio capture</text>
+
+              <!-- Vertical flow arrow 1 -> 2 -->
+              <line x1="235" y1="112" x2="235" y2="132" stroke="#0071E3" stroke-width="2.2" marker-end="url(#rnArrowBlue)" />
+
+              <!-- Stage 2: On-Device Neural Engine (Obsidian Silicon Highlight) -->
+              <rect x="26" y="136" width="418" height="68" rx="14" fill="url(#rnEnclaveChip)" />
+              <!-- Bespoke Neural Silicon Die Icon -->
+              <g transform="translate(44, 150)">
+                <rect x="6" y="6" width="28" height="28" rx="6" fill="rgba(41, 151, 255, 0.16)" stroke="#2997FF" stroke-width="1.6" />
+                <rect x="14" y="14" width="12" height="12" rx="3" fill="#2997FF" />
+                <line x1="14" y1="1" x2="14" y2="6" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="26" y1="1" x2="26" y2="6" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="14" y1="34" x2="14" y2="39" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="26" y1="34" x2="26" y2="39" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="1" y1="14" x2="6" y2="14" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="1" y1="26" x2="6" y2="26" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="34" y1="14" x2="39" y2="14" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="34" y1="26" x2="39" y2="26" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+              <text x="100" y="166" fill="#FFFFFF" font-size="14.5" font-weight="800">On-Device Neural Engine</text>
+              <text x="100" y="185" fill="#60A5FA" font-size="11.5" font-weight="600">Noise isolation &amp; transcription in 8 sec</text>
+              <rect x="358" y="157" width="70" height="26" rx="8" fill="rgba(41, 151, 255, 0.18)" stroke="rgba(41, 151, 255, 0.42)" />
+              <text x="393" y="174" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle">8 SEC</text>
+
+              <!-- Vertical flow arrow 2 -> 3 -->
+              <line x1="235" y1="204" x2="235" y2="224" stroke="#0071E3" stroke-width="2.2" marker-end="url(#rnArrowBlue)" />
+
+              <!-- Stage 3: Signed Field Doc -->
+              <rect x="26" y="228" width="418" height="58" rx="13" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" />
+              <!-- Bespoke Signed Document Icon -->
+              <g transform="translate(46, 239)">
+                <rect x="0" y="0" width="28" height="34" rx="5" fill="#F8FAFC" stroke="#141518" stroke-width="1.5" />
+                <line x1="6" y1="10" x2="22" y2="10" stroke="#141518" stroke-width="2" stroke-linecap="round" />
+                <line x1="6" y1="16" x2="20" y2="16" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="6" y1="22" x2="15" y2="22" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="25" cy="29" r="7.5" fill="#0071E3" stroke="#FFFFFF" stroke-width="1.8" />
+                <path d="M22 29 L24.2 31.2 L28.4 27" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="96" y="254" fill="#141518" font-size="14" font-weight="800">Signed Field Doc</text>
+              <text x="96" y="271" fill="#525866" font-size="11.5" font-weight="500">Structured daily report ready in 3 min</text>
+              <text x="428" y="261" fill="#0071E3" font-size="11.5" font-weight="800" text-anchor="end">LOCAL PDF</text>
+
+              <!-- Center Hardware Air-Gap Barrier -->
+              <line x1="498" y1="20" x2="498" y2="288" stroke="rgba(20, 21, 24, 0.22)" stroke-width="2" stroke-dasharray="5 5" />
+              <line x1="462" y1="170" x2="478" y2="170" stroke="rgba(20, 21, 24, 0.30)" stroke-width="2" stroke-dasharray="3 3" />
+              <line x1="518" y1="170" x2="534" y2="170" stroke="rgba(20, 21, 24, 0.16)" stroke-width="2" stroke-dasharray="3 3" />
+
+              <!-- Blocked Boundary Emblem -->
+              <circle cx="498" cy="170" r="19" fill="#FFFFFF" stroke="#141518" stroke-width="2.2" />
+              <line x1="486" y1="158" x2="510" y2="182" stroke="#141518" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="510" y1="158" x2="486" y2="182" stroke="#141518" stroke-width="2.4" stroke-linecap="round" />
+              <text x="498" y="138" fill="#525866" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.8">BLOCKED</text>
+              <text x="498" y="208" fill="#141518" font-size="10.5" font-weight="800" text-anchor="middle">0 KB OUT</text>
+
+              <!-- Zone 2: Blocked External Cloud (Right side) -->
+              <rect x="534" y="8" width="174" height="292" rx="18" fill="#F1F3F6" stroke="rgba(20, 21, 24, 0.09)" stroke-width="1.2" />
+              <text x="621" y="32" fill="#6B7280" font-size="10.5" font-weight="800" text-anchor="middle" letter-spacing="1">EXTERNAL CLOUD</text>
+
+              <!-- Large Blocked Cloud Illustration -->
+              <g transform="translate(565, 96)">
+                <path d="M26 70 H88 C100 70 108 61 108 50 C108 40 101 32 91 30 C88 15 74 4 58 4 C43 4 30 13 26 27 C14 28 4 38 4 50 C4 61 14 70 26 70 Z"
+                      fill="#E2E6EC" stroke="#9CA3AF" stroke-width="2.2" stroke-linejoin="round" />
+                <circle cx="56" cy="40" r="32" fill="none" stroke="#141518" stroke-width="2.8" />
+                <line x1="33" y1="17" x2="79" y2="63" stroke="#141518" stroke-width="2.8" stroke-linecap="round" />
+              </g>
+
+              <text x="621" y="212" fill="#141518" font-size="14" font-weight="800" text-anchor="middle">Zero Upload</text>
+              <text x="621" y="232" fill="#525866" font-size="11.5" font-weight="500" text-anchor="middle">No servers needed.</text>
+              <text x="621" y="249" fill="#525866" font-size="11.5" font-weight="500" text-anchor="middle">Works in dead zones.</text>
+
+              <!-- Bottom Architectural Guarantee Strip -->
+              <rect x="8" y="314" width="700" height="42" rx="12" fill="#F5F6F8" />
+              <text x="125" y="340" fill="#141518" font-size="12.5" font-weight="700" text-anchor="middle">On-Device Silicon AI</text>
+              <line x1="242" y1="326" x2="242" y2="344" stroke="rgba(20, 21, 24, 0.14)" stroke-width="1.2" />
+              <text x="358" y="340" fill="#141518" font-size="12.5" font-weight="700" text-anchor="middle">Job-Site Noise Filter</text>
+              <line x1="474" y1="326" x2="474" y2="344" stroke="rgba(20, 21, 24, 0.14)" stroke-width="1.2" />
+              <text x="591" y="340" fill="#141518" font-size="12.5" font-weight="700" text-anchor="middle">Air-Gapped Privacy</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dark Obsidian Anchor Stat Tile -->
+        <div class="tile tile--obsidian">
+          <div>
+            <div class="tile-figure">0 KB</div>
+            <div class="tile-title">Zero cloud upload</div>
+            <p class="tile-caption">Audio never leaves the device.</p>
+          </div>
+          <svg viewBox="0 0 320 42" width="100%" height="42" aria-hidden="true">
+            <line x1="6" y1="28" x2="314" y2="28" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="4 4" />
+            <circle cx="14" cy="28" r="5" fill="#2997FF" />
+            <circle cx="14" cy="28" r="10" fill="none" stroke="rgba(41,151,255,0.40)" stroke-width="1.5" />
+            <text x="32" y="16" fill="#60A5FA" font-size="10.5" font-weight="700">LOCAL ONLY</text>
+            <text x="314" y="16" fill="rgba(255,255,255,0.56)" font-size="10.5" font-weight="700" text-anchor="end">0.0 KB/S EGRESS</text>
           </svg>
         </div>
 
-        <!-- Pure White Top-Right Tile (5 cols) -->
-        <div class="tile tile--edge">
-          <div class="tile-top-row">
-            <div>
-              <div class="tile-figure tile-figure--md">0</div>
-              <div class="tile-title" style="margin-top: 8px;">Cloud uploads</div>
-              <p class="tile-caption">100% on-device</p>
-            </div>
-            <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
-              <rect x="12" y="12" width="64" height="64" rx="18" fill="#F5F6F8" />
-              <path d="M32 54H54C58.4 54 62 50.6 62 46.4C62 42.5 59 39.3 55.2 38.9C53.8 33.8 49.2 30 43.6 30C37.1 30 31.8 35.1 31.6 41.5C28.4 42.4 26 45.3 26 48.8C26 51.7 28.7 54 32 54Z" stroke="#141518" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <line x1="25" y1="25" x2="63" y2="63" stroke="#0071E3" stroke-width="3" stroke-linecap="round" />
-            </svg>
+        <!-- Restrained Signature Accent Proof Tile -->
+        <div class="tile tile--accent">
+          <div>
+            <div class="tile-figure">15x</div>
+            <div class="tile-title">45 min to 3 min</div>
+            <p class="tile-caption">Daily reports done before drive-off.</p>
           </div>
-          <svg viewBox="0 0 360 38" width="100%" height="38" aria-hidden="true">
-            <rect x="0.5" y="1.5" width="359" height="35" rx="11" fill="#F5F6F8" stroke="rgba(20,21,24,0.06)" stroke-width="1" />
-            <circle cx="20" cy="19" r="4.5" fill="#141518" />
-            <text x="34" y="23" fill="#525866" font-size="13" font-weight="600">Local audio stays locked on hardware</text>
+          <svg viewBox="0 0 320 42" width="100%" height="42" aria-hidden="true">
+            <rect x="4" y="6" width="268" height="10" rx="5" fill="rgba(255,255,255,0.28)" />
+            <text x="282" y="15" fill="rgba(255,255,255,0.78)" font-size="11" font-weight="700">45m</text>
+            <rect x="4" y="24" width="22" height="10" rx="5" fill="#FFFFFF" />
+            <text x="36" y="33" fill="#FFFFFF" font-size="11.5" font-weight="800">3m with RelayNote</text>
           </svg>
         </div>
 
-        <!-- Bottom-Left White Tile (4 cols) -->
-        <div class="tile tile--third">
-          <div class="tile-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M3 12H6M9 7V17M13 4V20M17 8V16M21 12H20" stroke="#141518" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div>
-            <div class="tile-title">Job-site audio</div>
-            <p class="tile-caption">Accurate in heavy noise</p>
-          </div>
-        </div>
-
-        <!-- Bottom-Center Single Accent Tile (4 cols) -->
-        <div class="tile tile--third tile--accent">
-          <div class="tile-figure tile-figure--md">15x</div>
-          <div>
-            <div class="tile-title">Faster reports</div>
-            <p class="tile-caption">42 minutes back daily</p>
-          </div>
-        </div>
-
-        <!-- Bottom-Right White Tile (4 cols) -->
-        <div class="tile tile--third">
-          <div class="tile-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <rect x="5" y="3" width="14" height="18" rx="3" stroke="#141518" stroke-width="2" />
-              <path d="M9 9H15M9 13H15M9 17H12" stroke="#141518" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div>
-            <div class="tile-title">Offline-first</div>
-            <p class="tile-caption">Ready with zero bars</p>
-          </div>
-        </div>
       </div>
       <div class="slide-meta">
-        <span>Voice straight to structured docs</span>
+        <span>Offline-first voice-to-doc architecture</span>
         <span>04</span>
       </div>
     </section>
 
-    <!-- Slide 5: Closing Takeaway -->
-    <section class="slide slide--dark" data-archetype="closing-takeaway">
+    <!-- Slide 5: Dark Obsidian Stage - Closing Takeaway -->
+    <section class="slide slide--obsidian slide--spotlight-center" data-archetype="closing-takeaway">
       <div class="slide-meta">
-        <span>SIMPLE PRICING</span>
+        <span>AVAILABLE TODAY</span>
         <span>05 / 05</span>
       </div>
       <div class="closing-stage">
-        <div class="closing-mark" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 42 42" fill="none">
-            <path d="M6 21V15M12 27V11M18 31V9M24 25V17" stroke="#0071E3" stroke-width="3.4" stroke-linecap="round" />
-            <path d="M29 14H36M29 21H36M29 28H34" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
-          </svg>
-        </div>
-        <h2 class="closing-headline">Speak on site.<br />Home on time.</h2>
-        <div class="closing-price">$12 / month</div>
-        <p class="closing-sub">Offline voice-to-doc with zero cloud upload.</p>
+        <svg viewBox="0 0 240 16" width="240" height="16" aria-hidden="true">
+          <defs>
+            <linearGradient id="rnClosingLine" x1="0" y1="8" x2="240" y2="8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2997FF" stop-opacity="0" />
+              <stop offset="50%" stop-color="#2997FF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#2997FF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="7" width="240" height="2" rx="1" fill="url(#rnClosingLine)" />
+          <circle cx="120" cy="8" r="3.5" fill="#FFFFFF" />
+        </svg>
+        <h2 class="closing-headline">Speak on site.<br />Skip the paperwork.</h2>
+        <p class="closing-cta">$12/month per engineer. Zero cloud.</p>
       </div>
       <div class="slide-meta">
-        <span>RelayNote</span>
-        <span>Start your next shift offline</span>
+        <span>iOS &amp; Android</span>
+        <span>relaynote.app</span>
       </div>
     </section>
 

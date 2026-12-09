@@ -7,12 +7,17 @@
   <style>
     :root {
       --bg: #ffffff;
+      --canvas: #f3f3f1;
       --ink: #111111;
+      --ink-body: #1c1c1e;
       --muted: #555555;
+      --subtle: #6b7280;
       --rule: #d4d4d8;
-      --surface: #f8f8f9;
-      --serif: "Iowan Old Style", Georgia, "Times New Roman", "Apple SD Gothic Neo", "Malgun Gothic", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --rule-strong: #18181b;
+      --ask-bg: #f8f8f7;
+      --surface: #f8f8f7;
+      --serif: "Iowan Old Style", "Charter", "Source Serif 4", Georgia, "Times New Roman", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -23,127 +28,227 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #f4f4f5;
-      color: var(--ink);
+      background-color: var(--canvas);
+      color: var(--ink-body);
       font-family: var(--serif);
-      font-size: 10.5pt;
-      line-height: 1.62;
+      font-size: 15px;
+      line-height: 1.65;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     .document {
-      max-width: 790px;
-      margin: 28px auto;
-      padding: 52px 58px;
+      max-width: 820px;
+      margin: 36px auto;
+      padding: 60px 68px;
       background-color: var(--bg);
       border: 1px solid var(--rule);
     }
 
+    /* Executive Reading Masthead */
     .doc-header {
       padding-bottom: 18px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--ink);
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule-strong);
     }
 
     .doc-type {
       font-family: var(--sans);
-      font-size: 8.5pt;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
       color: var(--muted);
-      margin: 0 0 8px 0;
+      margin: 0 0 10px 0;
     }
 
     h1 {
       font-family: var(--sans);
-      font-size: 19pt;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.24;
       color: var(--ink);
-      margin: 0 0 14px 0;
-      letter-spacing: -0.015em;
+      margin: 0 0 18px 0;
+      letter-spacing: -0.02em;
     }
 
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px 18px;
+      gap: 10px 20px;
       font-family: var(--sans);
-      font-size: 8.5pt;
-      color: var(--muted);
-      padding-top: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding-top: 12px;
       border-top: 1px solid var(--rule);
+    }
+
+    .meta-grid span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 2px;
     }
 
     .meta-grid strong {
       display: block;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 2px;
     }
 
-    h2 {
+    /* Restrained Decision Ask Frame (uniform 1px border, zero thick border-left) */
+    .decision-ask {
+      background-color: var(--ask-bg);
+      border: 1px solid var(--rule);
+      padding: 16px 20px;
+      margin: 0 0 20px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .decision-ask-label {
       font-family: var(--sans);
-      font-size: 12pt;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin: 0 0 6px 0;
+    }
+
+    .decision-ask p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    /* 4-Column Baseline -> Target Headline Metrics Strip */
+    .headline-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      margin: 0 0 32px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .metric-cell {
+      padding: 13px 12px;
+    }
+
+    .metric-cell:first-child {
+      padding-left: 0;
+    }
+
+    .metric-cell:last-child {
+      padding-right: 0;
+    }
+
+    .metric-cell + .metric-cell {
+      border-left: 1px solid var(--rule);
+    }
+
+    .metric-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 5px 0;
+      line-height: 1.3;
+    }
+
+    .metric-value {
+      font-family: var(--sans);
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
-      margin: 28px 0 10px 0;
-      padding-bottom: 5px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 4px 0;
+    }
+
+    .metric-note {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--subtle);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* Narrative Monograph Typography */
+    h2 {
+      font-family: var(--sans);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin: 34px 0 12px 0;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--rule);
       break-after: avoid;
       page-break-after: avoid;
     }
 
+    #sec-1 h2 {
+      margin-top: 0;
+    }
+
     h3 {
       font-family: var(--sans);
-      font-size: 10pt;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--ink);
-      margin: 18px 0 6px 0;
+      margin: 22px 0 8px 0;
       break-after: avoid;
       page-break-after: avoid;
     }
 
     p {
-      margin: 0 0 11px 0;
+      margin: 0 0 13px 0;
       text-align: left;
     }
 
     .pr-box {
       border: 1px solid var(--rule);
       background-color: var(--surface);
-      padding: 20px 24px;
-      margin: 14px 0 18px 0;
+      padding: 22px 26px;
+      margin: 16px 0 22px 0;
     }
 
     .pr-headline {
       font-family: var(--sans);
-      font-size: 12.5pt;
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.3;
       color: var(--ink);
-      margin: 0 0 6px 0;
+      letter-spacing: -0.01em;
+      margin: 0 0 7px 0;
     }
 
     .pr-subhead {
       font-family: var(--serif);
-      font-size: 10pt;
+      font-size: 14px;
       font-style: italic;
       color: var(--muted);
-      margin: 0 0 14px 0;
-      padding-bottom: 10px;
+      line-height: 1.5;
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--rule);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 14px 0 18px 0;
+      margin: 18px 0 22px 0;
       font-family: var(--sans);
-      font-size: 8.75pt;
-      line-height: 1.45;
+      font-size: 12.5px;
+      line-height: 1.48;
+      font-variant-numeric: tabular-nums;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -152,9 +257,9 @@
       caption-side: top;
       text-align: left;
       font-weight: 600;
-      font-size: 8.75pt;
+      font-size: 12.5px;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     thead th {
@@ -162,17 +267,17 @@
       font-weight: 600;
       color: var(--ink);
       background-color: var(--surface);
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      padding: 7px 8px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 10px;
       vertical-align: bottom;
     }
 
     tbody td {
-      padding: 7px 8px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--rule);
       vertical-align: top;
-      color: var(--ink);
+      color: var(--ink-body);
     }
 
     td.num, th.num {
@@ -182,51 +287,80 @@
     }
 
     .tenet-block {
-      margin: 0 0 10px 0;
+      margin: 0 0 13px 0;
     }
 
     .tenet-title {
       font-family: var(--sans);
       font-weight: 700;
-      font-size: 9.75pt;
+      font-size: 14px;
       color: var(--ink);
     }
 
     .faq-q {
       font-family: var(--sans);
       font-weight: 700;
-      font-size: 9.75pt;
+      font-size: 14px;
       color: var(--ink);
-      margin: 14px 0 5px 0;
+      margin: 20px 0 6px 0;
       break-after: avoid;
       page-break-after: avoid;
     }
 
     .appendix-section {
-      margin-top: 34px;
-      padding-top: 20px;
-      border-top: 1px solid var(--ink);
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-strong);
       break-before: page;
       page-break-before: always;
     }
 
     .footnote {
       font-family: var(--sans);
-      font-size: 8.25pt;
+      font-size: 12px;
+      line-height: 1.5;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .document {
+        margin: 0;
+        padding: 32px 22px;
+        border: none;
+      }
+
+      .meta-grid,
+      .headline-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell {
+        padding: 12px 10px;
+      }
+
+      .metric-cell:nth-child(odd) {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .metric-cell:nth-child(n+3) {
+        border-top: 1px solid var(--rule);
+      }
     }
 
     @page {
       size: A4;
-      margin: 18mm;
+      margin: 19mm 18mm;
     }
 
     @media print {
       html, body {
         background-color: #ffffff;
-        font-size: 9.75pt;
-        line-height: 1.52;
+        font-size: 10.5pt;
+        line-height: 1.58;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .document {
@@ -236,8 +370,35 @@
         border: none;
       }
 
-      .pr-box {
-        background-color: #ffffff;
+      h1 {
+        font-size: 18.5pt;
+      }
+
+      h2 {
+        font-size: 12pt;
+        margin-top: 24px;
+      }
+
+      .decision-ask {
+        background-color: #f8f8f7;
+        padding: 12px 16px;
+      }
+
+      .decision-ask p {
+        font-size: 10pt;
+      }
+
+      .headline-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 22px;
+      }
+
+      .metric-value {
+        font-size: 10.5pt;
+      }
+
+      table {
+        font-size: 8.75pt;
       }
     }
   </style>
@@ -248,17 +409,47 @@
       <div class="doc-type">Working Backwards 6-Pager &amp; PR/FAQ Decision Memo</div>
       <h1>Project Harbor: Self-Serve Automated Customs Pre-Clearance for Cross-Border Merchants</h1>
       <div class="meta-grid">
-        <div><strong>Author</strong>Elena Cho (Cross-Border PM)</div>
-        <div><strong>Review Date</strong>June 15, 2026</div>
-        <div><strong>Decision Owners</strong>VP Commerce, Finance Dir.</div>
-        <div><strong>Status</strong>Final Review (Q3 Plan)</div>
+        <div><span>Author</span><strong>Elena Cho (Cross-Border PM)</strong></div>
+        <div><span>Review Date</span><strong>June 15, 2026</strong></div>
+        <div><span>Decision Owners</span><strong>VP Commerce, Finance Dir.</strong></div>
+        <div><span>Status</span><strong>Final Review (Q3 Plan)</strong></div>
       </div>
     </header>
 
-    <section id="sec-1">
-      <h2>1. Introduction and The Ask</h2>
+    <section class="decision-ask" aria-label="Decision Ask">
+      <div class="decision-ask-label">Decision Ask</div>
       <p>
-        We request approval to fund Project Harbor from July 6, 2026 through October 12, 2026, allocating six engineers (three backend, two catalog classification, one checkout), one licensed customs compliance lead, and $185,000 in external customs EDI certification fees. Project Harbor launches a self-serve customs pre-clearance workflow for merchants shipping between 100 and 5,000 cross-border parcels per month into the United States, European Union, and United Kingdom at $1.50 per cleared shipment.
+        We request approval by June 22, 2026 to fund Project Harbor with six engineers, one licensed customs compliance lead, and $185,000 in external EDI certification fees for an October 12, 2026 launch across US, EU, and UK parcel lanes. Elena Cho (Cross-Border PM) holds single-threaded ownership for scaling cleared volume to 120,000 monthly parcels at >= 80.0% blended gross margin by March 31, 2027.
+      </p>
+    </section>
+
+    <section class="headline-metrics" aria-label="Headline Baseline to Target Metrics">
+      <div class="metric-cell">
+        <div class="metric-label">Cleared Parcels / Mo</div>
+        <div class="metric-value">16K &rarr; 120K</div>
+        <div class="metric-note">May 2026 beta to Q1 2027</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">Border Hold Rate</div>
+        <div class="metric-value">19.3% &rarr; &lt; 3.5%</div>
+        <div class="metric-note">Cleared parcel defect ceiling</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">HS Classification (p95)</div>
+        <div class="metric-value">48h &rarr; 90s</div>
+        <div class="metric-note">Catalog sync to EDI filing</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">Merchant Cost / Parcel</div>
+        <div class="metric-value">$22-35 &rarr; $1.50</div>
+        <div class="metric-note">Broker invoice vs flat fee</div>
+      </div>
+    </section>
+
+    <section id="sec-1">
+      <h2>1. Introduction and Context</h2>
+      <p>
+        Project Harbor launches a self-serve customs pre-clearance workflow for merchants shipping between 100 and 5,000 cross-border parcels per month into the United States, European Union, and United Kingdom at $1.50 per cleared shipment. Funding the July 6 through October 12, 2026 build cycle requires three backend engineers, two catalog classification engineers, one checkout engineer, one licensed customs compliance lead, and $185,000 in external customs EDI certification fees.
       </p>
       <p>
         Over the trailing twelve months ending May 31, 2026, cross-border gross merchandise volume across our 2,480 mid-market merchants stalled at 6.2% annual growth compared to 21.4% domestic growth. Exit interviews with 142 merchants who disabled international checkout between November 2025 and April 2026 identified customs friction as the primary cause in 71% of cases (101 of 142). Merchants reported paying traditional freight brokers $22 to $35 per commercial invoice while enduring a 19.3% border hold rate when operations staff entered 10-digit Harmonized System (HS) tariff codes by hand.
@@ -405,7 +596,7 @@
         Three operational risks require active weekly monitoring through Q1 2027. First, sudden tariff schedule changes (such as Section 301 updates or EU de minimis rule revisions) could invalidate cached HS codes overnight; we mitigate this by subscribing to daily official government XML feeds that automatically re-flag affected SKUs within 6 hours of publication. Second, under-collected duties on misclassified goods create financial liability under our landed-cost guarantee; we cap our liability per parcel at $250 and reserve 2.5% of gross Harbor revenue ($0.0375 per parcel) in a dedicated duty-variance reserve account, which exceeded actual beta variance ($0.011 per parcel) by 3.4x. Third, peak holiday volume in November and December could double human review queues; we have contracted four on-demand licensed customs specialists with ClearGate on a 48-hour surge notice.
       </p>
       <p>
-        We ask leadership to approve the six-engineer allocation, one compliance lead backfill, and $185,000 EDI certification budget today so engineering kickoff begins July 6, 2026 for an October 12, 2026 general availability release.
+        We ask leadership to approve the six-engineer allocation, one compliance lead backfill, and $185,000 EDI certification budget by June 22, 2026 so engineering kickoff begins July 6, 2026 for an October 12, 2026 general availability release.
       </p>
     </section>
 
