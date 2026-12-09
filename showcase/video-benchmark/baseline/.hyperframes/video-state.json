@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "historyId": "60fd8884-3c9b-4235-bba9-6dd28e914924",
+  "currentRevision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "0067d6d4d4c2b012991bbb03213e635972f89af4ca57f829562038e35e9101ce",
+      "content": "/Users/ybg/.cache/hyperframes/history/60fd8884-3c9b-4235-bba9-6dd28e914924/blobs/00/0067d6d4d4c2b012991bbb03213e635972f89af4ca57f829562038e35e9101ce"
+    }
+  },
+  "revisions": {
+    "52131111-80db-4ab7-9e96-0a9198b2f8e7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796786657242,
+      "endedAt": 1796786657242,
+      "files": {
+        "index.html": {
+          "before": "/Users/ybg/.cache/hyperframes/history/60fd8884-3c9b-4235-bba9-6dd28e914924/blobs/e4/e412d85988d5401782bb2557c41e1b9573a97916d636b131ea9f548d131b8732",
+          "after": "/Users/ybg/.cache/hyperframes/history/60fd8884-3c9b-4235-bba9-6dd28e914924/blobs/00/0067d6d4d4c2b012991bbb03213e635972f89af4ca57f829562038e35e9101ce"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+      "id": "bd46520a-3437-435f-96c3-ad1d25db6193"
+    },
+    "revisions": {
+      "52131111-80db-4ab7-9e96-0a9198b2f8e7": [
+        {
+          "id": "bd46520a-3437-435f-96c3-ad1d25db6193",
+          "scope": "project",
+          "report": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/baseline/.hyperframes/artifacts/checks/bd46520a-3437-435f-96c3-ad1d25db6193.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796786659306,
+          "contentHash": "f7ab6c5dbd58acef3d3564b4835c727d34404ba9fb4eb965c735c5fe06b506bd",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "5ca0f5c1-148f-486a-aa73-826c894daa57",
+        "scope": "project",
+        "report": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/baseline/.hyperframes/artifacts/checks/5ca0f5c1-148f-486a-aa73-826c894daa57.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796786564238,
+        "contentHash": "76156802b2f3a26ee9cf6c12f1d2c0d71dc68da96514d096e839d478b02e5a83",
+        "revision": null,
+        "inputFingerprint": "8907c66a754ba678c7d86daf435323eb9ba23e3b7fa539aeb06f22e8fa1153ef",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+      "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-6"
+    },
+    "revisions": {
+      "52131111-80db-4ab7-9e96-0a9198b2f8e7": [
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-0",
+          "image": "/tmp/baseline-snaps/frame-00-at-0s.png",
+          "time": 0,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "9722df852cb31a27e918a35e46284f510b0b9b8358bb627a9e57de44d1593d4f",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-1",
+          "image": "/tmp/baseline-snaps/frame-01-at-1.5s.png",
+          "time": 1.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "8eea826eabef4d02c7fe23e9e55976020ac3a9efc5260807353c5422e0f5c2a1",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-2",
+          "image": "/tmp/baseline-snaps/frame-02-at-4.2s.png",
+          "time": 4.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "5fb3c0b8249cc5d41c9c6afc4f4458cff576bd5290fc90c82fc02222ff5ec9f0",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-3",
+          "image": "/tmp/baseline-snaps/frame-03-at-7.5s.png",
+          "time": 7.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "e2a247c0f367fcef183f105a92533329fcfcad7f5c1b03477601a87187f3fa52",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-4",
+          "image": "/tmp/baseline-snaps/frame-04-at-10.5s.png",
+          "time": 10.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "c7a921560f07a1e204d797ee6bae05637f64f982808601356bcaa8d1ff1a8af3",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-5",
+          "image": "/tmp/baseline-snaps/frame-05-at-13.8s.png",
+          "time": 13.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "2efeeacd896283499b9f995a8135110df1889979d9ecbf4c2627b256924af237",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "182883a3-120c-4bc0-9eb6-1a67f995fb80-6",
+          "image": "/tmp/baseline-snaps/frame-06-at-14.75s.png",
+          "time": 14.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796786668196,
+          "contentHash": "bda897d484d35f5000e8479176961891428f65bacd183be4341debdce77b7aea",
+          "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7",
+          "inputFingerprint": "e587299346beefc2df51235fba172fc2ff4a6b78a4b091ab7f9e170c5b04c794",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "9d4f3f6d-4ec4-49ce-b05b-527b9f1feb05",
+      "completedAt": 1796786687298,
+      "output": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/baseline.mp4",
+      "status": "completed",
+      "revision": "52131111-80db-4ab7-9e96-0a9198b2f8e7"
+    },
+    "retainedRevisions": [
+      "52131111-80db-4ab7-9e96-0a9198b2f8e7"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

@@ -1,0 +1,1065 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#b2-packet-1\" for opacity between 4.00s and 4.02s.",
+        "selector": "#b2-packet-1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#b2-packet-2\" for opacity between 4.60s and 4.62s.",
+        "selector": "#b2-packet-2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 1054 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"beat-1\"> is a timeline element that contains nested <div id=\"b1-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#beat-1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"beat-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"beat-2\"> is a timeline element that contains nested <div id=\"b2-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#beat-2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"beat-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"beat-3\"> is a timeline element that contains nested <div id=\"b3-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#beat-3",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"beat-3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"beat-4\"> is a timeline element that contains nested <div id=\"b4-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#beat-4",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"beat-4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"beat-5\"> is a timeline element that contains nested <div id=\"b5-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#beat-5",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/video-benchmark/with-skill/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"beat-5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 15,
+    "samples": [
+      0.833,
+      2.5,
+      4.167,
+      5.833,
+      7.5,
+      9.167,
+      10.833,
+      12.5,
+      14.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.26:1; WCAG AA requires 4.5:1.",
+        "text": "ON-DEVICE VOICE PIPELINE",
+        "fg": "rgb(0,113,227)",
+        "bg": "rgb(241,244,248)",
+        "ratio": 4.26,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(0,109,220)",
+        "large": false,
+        "selector": "div > section:nth-of-type(2) > div > div:nth-of-type(1) > span:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 203.203125,
+          "y": 103.5,
+          "width": 284.15625,
+          "height": 21
+        },
+        "time": 4.167,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.26:1; WCAG AA requires 4.5:1.",
+        "text": "AIR-GAPPED ARCHITECTURE",
+        "fg": "rgb(0,113,227)",
+        "bg": "rgb(241,244,248)",
+        "ratio": 4.26,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(0,109,220)",
+        "large": false,
+        "selector": "div > section:nth-of-type(4) > div > div:nth-of-type(1) > span:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 203.203125,
+          "y": 103.5,
+          "width": 272.328125,
+          "height": 21
+        },
+        "time": 10.833,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.34:1; WCAG AA requires 4.5:1.",
+        "text": "SECURE ENCLAVE",
+        "fg": "rgb(0,113,227)",
+        "bg": "rgb(245,246,248)",
+        "ratio": 4.34,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(0,110,222)",
+        "large": false,
+        "selector": "div > section:nth-of-type(4) > div > div:nth-of-type(3) > div:nth-of-type(1) > svg > g:nth-of-type(1) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 575.2734375,
+          "y": 399.671875,
+          "width": 126,
+          "height": 20
+        },
+        "time": 10.833,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.85:1; WCAG AA requires 4.5:1.",
+        "text": "NPU CORE",
+        "fg": "rgb(219,234,254)",
+        "bg": "rgb(0,113,227)",
+        "ratio": 3.85,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(247,251,255)",
+        "large": false,
+        "selector": "div > section:nth-of-type(4) > div > div:nth-of-type(3) > div:nth-of-type(1) > svg > g:nth-of-type(1) > text:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 540.0703125,
+          "y": 521.671875,
+          "width": 62.40625,
+          "height": 17
+        },
+        "time": 10.833,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.95:1; WCAG AA requires 4.5:1.",
+        "text": "0 KB OUT",
+        "fg": "rgb(254,226,226)",
+        "bg": "rgb(220,38,38)",
+        "ratio": 3.95,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(255,245,245)",
+        "large": false,
+        "selector": "div > section:nth-of-type(4) > div > div:nth-of-type(3) > div:nth-of-type(1) > svg > g:nth-of-type(2) > g > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 775.2734375,
+          "y": 601.671875,
+          "width": 72,
+          "height": 20
+        },
+        "time": 10.833,
+        "times": [
+          10.833
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.833,
+      4.167,
+      7.5,
+      10.833,
+      14.167
+    ],
+    "checked": 75,
+    "passed": 70
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 72 text elements stay under it for 0.5 s or more, the smallest \"AUDIO\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "AUDIO",
+        "selector": "#b4-local-zone > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 341.77,
+          "y": 529.96,
+          "width": 39,
+          "height": 17
+        },
+        "time": 9.375,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.5,
+          3,
+          3,
+          3,
+          3.125,
+          3.25,
+          3.25,
+          3.25,
+          3.75,
+          3.75,
+          3.75,
+          4.5,
+          4.5,
+          4.5,
+          4.75,
+          4.75,
+          4.875,
+          4.875,
+          4.875,
+          4.875,
+          4.875,
+          5.125,
+          5.125,
+          6.25,
+          6.25,
+          6.25,
+          6.25,
+          6.25,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          7.25,
+          9.25,
+          9.25,
+          9.25,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.5,
+          9.5,
+          9.5,
+          10,
+          10,
+          10.375,
+          13.375,
+          13.375,
+          13.375
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 3.125,
+        "elements": [
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(3)",
+            "text": "AUDIO",
+            "fontPx": 13,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(5)",
+            "text": "NPU CORE",
+            "fontPx": 13,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(7)",
+            "text": "STORAGE",
+            "fontPx": 13,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b2-chip > text:nth-of-type(3)",
+            "text": "DENOISE · TRANSCRIBE · FORMAT",
+            "fontPx": 13.66,
+            "time": 3.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#b2-wave-panel > text:nth-of-type(3)",
+            "text": "DIESEL + WIND",
+            "fontPx": 13.92,
+            "time": 3.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b2-wave-panel > text:nth-of-type(4)",
+            "text": "VOICE ISOLATED",
+            "fontPx": 13.92,
+            "time": 3.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b4-wall-badge > text:nth-of-type(2)",
+            "text": "0 KB OUT",
+            "fontPx": 14.54,
+            "time": 10,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#b2-doc-card > text:nth-of-type(1)",
+            "text": "STRUCTURED REPORT · #408",
+            "fontPx": 14.94,
+            "time": 4.5,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#b2-doc-card > text:nth-of-type(3)",
+            "text": "SAVED LOCALLY · READY TO SEND",
+            "fontPx": 14.94,
+            "time": 4.5,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#b2-doc-r1 > text:nth-of-type(2)",
+            "text": "Torque 142 Nm · Temp 61 C (OK)",
+            "fontPx": 14.94,
+            "time": 4.75,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#b2-doc-r2 > text:nth-of-type(2)",
+            "text": "Part #VG-882 · Pressure Verified",
+            "fontPx": 14.94,
+            "time": 4.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#b2-doc-r3 > text:nth-of-type(2)",
+            "text": "Action items & timestamps auto-filed",
+            "fontPx": 14.94,
+            "time": 5.125,
+            "seconds": 1.125
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(2)",
+            "text": "SECURE ENCLAVE",
+            "fontPx": 15,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(10)",
+            "text": "AIRPLANE MODE VERIFIED · ZERO LATENCY",
+            "fontPx": 15,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-cloud-zone > text:nth-of-type(2)",
+            "text": "NO UPLOAD · NO API",
+            "fontPx": 15,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b2-chip > text:nth-of-type(1)",
+            "text": "ON-DEVICE",
+            "fontPx": 15.61,
+            "time": 3.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#b2-wave-panel > text:nth-of-type(1)",
+            "text": "INPUT · 88 dB SITE NOISE",
+            "fontPx": 15.91,
+            "time": 3.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "01 /",
+            "fontPx": 16,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-inner > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "FIELD TIME RECLAIMED",
+            "fontPx": 16,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-inner > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "RELAYNOTE · OFFLINE VOICE-TO-DOC",
+            "fontPx": 16,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b2-inner > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "02 /",
+            "fontPx": 16,
+            "time": 3,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#b2-inner > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "ON-DEVICE VOICE PIPELINE",
+            "fontPx": 16,
+            "time": 3,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#b2-inner > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "NOISY JOB-SITE ENGINE",
+            "fontPx": 16,
+            "time": 3,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#b3-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "03 /",
+            "fontPx": 16,
+            "time": 6.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b3-inner > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "TRANSCRIPTION VELOCITY",
+            "fontPx": 16,
+            "time": 6.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b3-inner > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "450x REAL-TIME ON-DEVICE",
+            "fontPx": 16,
+            "time": 6.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b3-inner > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "ZERO UPLOAD WAIT",
+            "fontPx": 16,
+            "time": 6.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b3-inner > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "ZERO CELL SIGNAL REQUIRED",
+            "fontPx": 16,
+            "time": 6.25,
+            "seconds": 3
+          },
+          {
+            "selector": "#b4-inner > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "04 /",
+            "fontPx": 16,
+            "time": 9.25,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#b4-inner > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "AIR-GAPPED ARCHITECTURE",
+            "fontPx": 16,
+            "time": 9.25,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#b4-inner > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "OFFLINE-FIRST SECURITY",
+            "fontPx": 16,
+            "time": 9.25,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(1)",
+            "text": "LOCAL DEVICE",
+            "fontPx": 16,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-wall-badge > text:nth-of-type(1)",
+            "text": "BLOCKED",
+            "fontPx": 16.48,
+            "time": 10,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#b3-beam-card > svg:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "0 MIN",
+            "fontPx": 17,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b3-beam-card > svg:nth-of-type(1) > text:nth-of-type(4)",
+            "text": "15 MIN",
+            "fontPx": 17,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b3-beam-card > svg:nth-of-type(1) > text:nth-of-type(5)",
+            "text": "30 MIN",
+            "fontPx": 17,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b3-beam-card > svg:nth-of-type(1) > text:nth-of-type(6)",
+            "text": "45 MIN",
+            "fontPx": 17,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "DAILY REPORT DURATION SCALE",
+            "fontPx": 17.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "45 MIN MANUAL TYPING -> 3 MIN RELAYNOTE",
+            "fontPx": 17.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "0 MIN",
+            "fontPx": 17.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(5)",
+            "text": "15 MIN",
+            "fontPx": 17.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(6)",
+            "text": "30 MIN",
+            "fontPx": 17.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(7)",
+            "text": "45 MIN",
+            "fontPx": 17.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b3-beam-card > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "60-MINUTE SITE RECORDING · FULL TRANSCRIPTION SWEEP",
+            "fontPx": 18,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b3-beam-card > svg:nth-of-type(1) > text:nth-of-type(7)",
+            "text": "60 MIN DONE",
+            "fontPx": 18,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(4)",
+            "text": "60m Capture",
+            "fontPx": 18,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(6)",
+            "text": "8s Transcribe",
+            "fontPx": 18,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(8)",
+            "text": "Report Vault",
+            "fontPx": 18,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "div.b4-anchor-kicker",
+            "text": "DATA EGRESS",
+            "fontPx": 18,
+            "time": 9.5,
+            "seconds": 3
+          },
+          {
+            "selector": "div.b4-anchor-meta-sub",
+            "text": "Zero servers · Zero leaks",
+            "fontPx": 18,
+            "time": 9.5,
+            "seconds": 3
+          },
+          {
+            "selector": "#b1-bar-panel > svg:nth-of-type(1) > text:nth-of-type(4)",
+            "text": "3 MIN",
+            "fontPx": 18.98,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b2-footer > span:nth-of-type(1)",
+            "text": "Filters 88 dB generators & wind",
+            "fontPx": 19,
+            "time": 4.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#b2-footer > span:nth-of-type(2)",
+            "text": "Extracts part numbers & torque specs",
+            "fontPx": 19,
+            "time": 4.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#b2-footer > span:nth-of-type(3)",
+            "text": "Exports structured PDF instantly",
+            "fontPx": 19,
+            "time": 4.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "p.b4-whisper-muted",
+            "text": "COMPLIANT FOR DEFENSE · ENERGY · INFRASTRUCTURE",
+            "fontPx": 19,
+            "time": 10.375,
+            "seconds": 2.125
+          },
+          {
+            "selector": "#b2-doc-r1 > text:nth-of-type(1)",
+            "text": "Turbine #4 Bearing Check",
+            "fontPx": 19.92,
+            "time": 4.75,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#b2-doc-r2 > text:nth-of-type(1)",
+            "text": "Intake Valve Gasket Swapped",
+            "fontPx": 19.92,
+            "time": 4.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#b2-doc-r3 > text:nth-of-type(1)",
+            "text": "Sign-Off Ready (PDF + CSV)",
+            "fontPx": 19.92,
+            "time": 5.125,
+            "seconds": 1.125
+          },
+          {
+            "selector": "#b3-telemetry",
+            "text": "4.1s · TRANSCRIBING",
+            "fontPx": 20,
+            "time": 6.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#b5-specs > span:nth-of-type(1)",
+            "text": "60 MIN IN 8 SEC",
+            "fontPx": 20,
+            "time": 13.375,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#b5-specs > span:nth-of-type(3)",
+            "text": "45 MIN -> 3 MIN",
+            "fontPx": 20,
+            "time": 13.375,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#b5-specs > span:nth-of-type(5)",
+            "text": "0 KB CLOUD UPLOAD",
+            "fontPx": 20,
+            "time": 13.375,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#b1-threshold > text:nth-of-type(1)",
+            "text": "42 MIN SAVED / DAY",
+            "fontPx": 21.97,
+            "time": 1.5,
+            "seconds": 1.5
+          },
+          {
+            "selector": "p.b1-sub",
+            "text": "From 45 minutes of evening paperwork to 3 minutes flat.",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 3
+          },
+          {
+            "selector": "#b4-local-zone > text:nth-of-type(9)",
+            "text": "100% Processing Contained Locally",
+            "fontPx": 22,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#b2-doc-card > text:nth-of-type(2)",
+            "text": "Substation B — Daily Log",
+            "fontPx": 23.91,
+            "time": 4.5,
+            "seconds": 1.75
+          },
+          {
+            "selector": "span.b3-human-pill",
+            "text": "60 min audio",
+            "fontPx": 24,
+            "time": 7.25,
+            "seconds": 2
+          },
+          {
+            "selector": "#b4-cloud-zone > text:nth-of-type(1)",
+            "text": "CLOUD",
+            "fontPx": 24,
+            "time": 9.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "div.b4-anchor-meta-line",
+            "text": "Works 100% offline.",
+            "fontPx": 24,
+            "time": 9.5,
+            "seconds": 3
+          },
+          {
+            "selector": "#b2-chip > text:nth-of-type(2)",
+            "text": "NEURAL ENGINE",
+            "fontPx": 25.36,
+            "time": 3.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "p.b2-subtitle",
+            "text": "Runs locally on phone silicon.",
+            "fontPx": 26,
+            "time": 3.125,
+            "seconds": 3.125
+          },
+          {
+            "selector": "p.b4-sub",
+            "text": "Built for basements, rigs & restricted sites.",
+            "fontPx": 26,
+            "time": 9.375,
+            "seconds": 3.125
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Speak on site. Home on time.\" (6 words) is on screen 1.86 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Speak on site. Home on time.",
+        "selector": "#b5-tagline",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 650.08,
+          "y": 625.88,
+          "width": 619.84,
+          "height": 56
+        },
+        "time": 13.141,
+        "words": 6,
+        "seconds": 1.863,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 12.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.125,
+            "opacity": 0.33,
+            "heightPx": 56
+          },
+          {
+            "time": 13.25,
+            "opacity": 0.88,
+            "heightPx": 56
+          },
+          {
+            "time": 13.375,
+            "opacity": 0.99,
+            "heightPx": 56
+          },
+          {
+            "time": 13.5,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 13.625,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 14.5,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 56
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 120
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -52,6 +52,29 @@ npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 
 ---
 
+## 실제 영상 · 애니메이션 A/B 비교 (같은 모델 · 같은 프롬프트)
+
+문서·이미지뿐 아니라 **HyperFrames(`1920x1080`, `30fps`, `15초`)** 로 실제 애니메이션과 모션 그래픽 영상까지 독립 세션에서 비교 렌더링했습니다.
+
+### 1. 2D 캐릭터 애니메이션 단편 (`Claude Opus 5.5` 순정 vs `Claude Opus 5.5` + `pixar-story-spine`)
+같은 모델, 같은 프롬프트(*"The Last Spark"* - 비 오는 밤 창턱을 건너 시든 새싹에 마지막 불씨를 전하는 작은 등불 로봇 Milo).
+- **왼쪽 (순정)**: 무표정한 알 로봇, 오프닝 타이틀 방해, 차가운 밤 배경 유지 + `"A LIGHT WORTH SHARING"` 설교체 부제.
+- **오른쪽 (`pixar-story-spine`)**: 결연한 눈썹과 팔로 불꽃 감싸기 -> 비바람 최저점 표정 -> 가슴 유리 뚜껑을 열어 마지막 불씨를 건네는 연기 -> 빈 가슴을 감싸는 호박빛 꽃과 반딧불, 웃는 눈(`^ ^`) 엔딩.
+
+![Opus 5.5 Pixar Animation Comparison](showcase/animation-benchmark/preview.gif)
+
+고화질 좌우 비교 MP4: [`comparison-side-by-side.mp4`](showcase/animation-benchmark/comparison-side-by-side.mp4) | 원본 코드: [순정](showcase/animation-benchmark/baseline/index.html) · [스킬 적용](showcase/animation-benchmark/with-skill/index.html)
+
+### 2. 제품 런칭 모션 그래픽 (순정 vs `mrbeast-retention-script` + `steve-jobs-keynote`)
+- **왼쪽 (순정)**: 15초 내내 동일한 다크 네이비 카드 배경 유지, 핵심 숫자 페이오프가 11초에 뒤늦게 등장.
+- **오른쪽 (`mrbeast-retention-script` + `steve-jobs-keynote`)**: 0초 즉각 `45 MIN -> 3 MIN` 훅, 3초마다 다크/화이트 스테이지 패턴 리셋, 노이즈 파형->온디바이스 엔진->로컬 방화벽 SVG 파이프라인.
+
+![RelayNote Motion Graphics Comparison](showcase/video-benchmark/preview.gif)
+
+고화질 좌우 비교 MP4: [`comparison-side-by-side.mp4`](showcase/video-benchmark/comparison-side-by-side.mp4) | 원본 코드: [순정](showcase/video-benchmark/baseline/index.html) · [스킬 적용](showcase/video-benchmark/with-skill/index.html)
+
+---
+
 ## 실전 A/B 벤치마크: 10개 스킬 전체 Before vs After
 
 10개 스킬 전부를 **독립된 Control(스킬 미적용) vs Treatment(스킬 적용) 세션**에서 동일한 모델·동일한 프롬프트로 실행해 비교했습니다. 상세 리포트와 검증 재현 명령은 **[`showcase/README.md`](showcase/README.md)** 에서 확인할 수 있습니다.

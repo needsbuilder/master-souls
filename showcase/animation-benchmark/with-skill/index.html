@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>The Last Spark</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #04050d;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #04050d;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .layer,
+      #shake,
+      #camera,
+      #world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      svg.layer {
+        overflow: visible;
+      }
+
+      /* ---------- window glass ---------- */
+      #glass {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 822px;
+        background:
+          linear-gradient(112deg, transparent 28%, rgba(130, 160, 255, 0.07) 41%, transparent 52%),
+          linear-gradient(112deg, transparent 58%, rgba(130, 160, 255, 0.05) 64%, transparent 70%),
+          linear-gradient(180deg, #060819 0%, #0b1131 42%, #141b45 80%, #1a2251 100%);
+      }
+      #bokeh {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 822px;
+        filter: blur(7px);
+      }
+      .bk {
+        position: absolute;
+        border-radius: 50%;
+      }
+      #drips {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 822px;
+        overflow: hidden;
+      }
+      .drip {
+        position: absolute;
+        top: 0;
+        width: 4px;
+        height: 64px;
+        border-radius: 3px;
+        background: linear-gradient(180deg, rgba(160, 190, 255, 0) 0%, rgba(170, 196, 255, 0.32) 100%);
+      }
+      .drip::after {
+        content: "";
+        position: absolute;
+        left: -3px;
+        bottom: -6px;
+        width: 10px;
+        height: 12px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, rgba(235, 242, 255, 0.85) 0%, rgba(150, 180, 255, 0.35) 45%, rgba(120, 150, 240, 0.08) 100%);
+      }
+      #glass-warm {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 822px;
+        background: radial-gradient(ellipse 900px 620px at 1500px 520px, rgba(255, 186, 92, 0.75) 0%, rgba(255, 150, 70, 0.32) 40%, rgba(255, 130, 60, 0.06) 75%, transparent 100%);
+        mix-blend-mode: screen;
+      }
+
+      /* ---------- rain ---------- */
+      #far-rain {
+        position: absolute;
+        left: -320px;
+        top: -320px;
+        width: 2560px;
+        height: 1720px;
+      }
+      #near-rain {
+        position: absolute;
+        left: -420px;
+        top: -420px;
+        width: 2760px;
+        height: 1920px;
+        filter: blur(1.4px);
+      }
+      .drop {
+        position: absolute;
+        top: 0;
+        border-radius: 2px;
+        background: linear-gradient(180deg, transparent 0%, currentColor 100%);
+      }
+      .splash {
+        position: absolute;
+        width: 36px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid rgba(196, 214, 255, 0.7);
+      }
+      .splash.big {
+        width: 68px;
+        height: 16px;
+        border-width: 2.5px;
+      }
+      .eave-drop {
+        position: absolute;
+        top: 548px;
+        width: 3px;
+        height: 30px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, rgba(190, 210, 255, 0) 0%, rgba(200, 218, 255, 0.85) 100%);
+      }
+
+      /* ---------- light ---------- */
+      #shelter-glow {
+        position: absolute;
+        left: 60px;
+        top: 520px;
+        width: 560px;
+        height: 400px;
+        background: radial-gradient(ellipse 280px 200px at 50% 60%, rgba(255, 176, 80, 0.42) 0%, rgba(255, 140, 50, 0.16) 55%, transparent 100%);
+        mix-blend-mode: screen;
+      }
+      #ambient-glow {
+        position: absolute;
+        left: -300px;
+        top: 481px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 200, 104, 0.58) 0%, rgba(255, 160, 64, 0.26) 28%, rgba(255, 140, 40, 0.08) 52%, transparent 70%);
+        mix-blend-mode: screen;
+      }
+      #milo-floorglow {
+        position: absolute;
+        left: -210px;
+        top: 818px;
+        width: 420px;
+        height: 64px;
+        background: radial-gradient(ellipse at center, rgba(255, 192, 96, 0.55) 0%, rgba(255, 150, 60, 0.18) 45%, transparent 72%);
+        mix-blend-mode: screen;
+      }
+      #milo-shadow {
+        position: absolute;
+        left: -84px;
+        top: 838px;
+        width: 168px;
+        height: 24px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(2, 2, 10, 0.62) 0%, rgba(2, 2, 10, 0.28) 55%, transparent 75%);
+      }
+      #milo {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+      }
+      #milo-svg {
+        position: absolute;
+        left: -120px;
+        top: -265.6px;
+        width: 240px;
+        height: 272px;
+        overflow: visible;
+      }
+      .ember-fx {
+        position: absolute;
+        left: -70px;
+        top: -70px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff1c4 0%, #ffb347 9%, rgba(255, 128, 40, 0.55) 22%, rgba(255, 110, 30, 0.16) 45%, transparent 70%);
+        mix-blend-mode: screen;
+      }
+      #bloom-light {
+        position: absolute;
+        left: -1300px;
+        top: -1300px;
+        width: 2600px;
+        height: 2600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 232, 150, 0.95) 0%, rgba(255, 196, 92, 0.6) 10%, rgba(255, 160, 64, 0.28) 28%, rgba(255, 140, 50, 0.08) 48%, transparent 66%);
+        mix-blend-mode: screen;
+      }
+      #bloom-flash {
+        position: absolute;
+        left: -260px;
+        top: -260px;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fffbe8 0%, rgba(255, 236, 170, 0.8) 20%, rgba(255, 200, 100, 0.25) 50%, transparent 70%);
+        mix-blend-mode: screen;
+      }
+      .firefly {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        margin: -20px 0 0 -20px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fffbe0 0%, #ffd56a 14%, rgba(255, 190, 80, 0.5) 30%, rgba(255, 170, 60, 0.12) 52%, transparent 70%);
+        mix-blend-mode: screen;
+      }
+
+      /* ---------- screen space ---------- */
+      #gust {
+        position: absolute;
+        left: -300px;
+        top: 0;
+        width: 2520px;
+        height: 1080px;
+        transform: rotate(-24deg);
+      }
+      .streak {
+        position: absolute;
+        left: 0;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, rgba(210, 225, 255, 0) 0%, rgba(215, 228, 255, 0.55) 40%, rgba(210, 225, 255, 0) 100%);
+      }
+      #cold-grade {
+        background: #29307e;
+        mix-blend-mode: multiply;
+      }
+      #warm-grade {
+        background: radial-gradient(ellipse 1300px 900px at 72% 48%, #ffb04c 0%, #ff8f3a 55%, #b8552a 100%);
+        mix-blend-mode: soft-light;
+      }
+      #warm-wash {
+        background: #ff9a3c;
+        mix-blend-mode: screen;
+      }
+      #flash {
+        background: #c8d8ff;
+        mix-blend-mode: screen;
+      }
+      #vignette {
+        background: radial-gradient(ellipse 1150px 720px at 50% 50%, transparent 55%, rgba(3, 3, 14, 0.62) 100%);
+      }
+      #vignette-deep {
+        background: radial-gradient(ellipse 900px 560px at 56% 56%, transparent 35%, rgba(2, 2, 12, 0.78) 100%);
+      }
+      #title {
+        position: absolute;
+        left: 0;
+        top: 958px;
+        width: 1920px;
+        text-align: center;
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 46px;
+        letter-spacing: 0.06em;
+        color: #ffe9bc;
+        text-shadow: 0 0 22px rgba(255, 180, 80, 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="15"
+    >
+      <section id="scene" class="clip" data-start="0" data-duration="15" data-track-index="0">
+        <div id="shake">
+          <div id="camera">
+            <div id="world">
+              <!-- window glass + reflections -->
+              <div id="glass"></div>
+              <div id="bokeh"></div>
+              <div id="drips"></div>
+              <div id="glass-warm"></div>
+
+              <!-- window frame -->
+              <svg class="layer" id="frame-svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+                <defs>
+                  <linearGradient id="g-wood-dark" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#16101b" />
+                    <stop offset="0.5" stop-color="#241a2a" />
+                    <stop offset="1" stop-color="#140e18" />
+                  </linearGradient>
+                  <linearGradient id="g-wood-dark-h" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#140e18" />
+                    <stop offset="0.5" stop-color="#261c2d" />
+                    <stop offset="1" stop-color="#120c16" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="1920" height="54" fill="url(#g-wood-dark-h)" />
+                <rect x="0" y="380" width="1920" height="30" fill="url(#g-wood-dark-h)" />
+                <rect x="0" y="0" width="64" height="822" fill="url(#g-wood-dark)" />
+                <rect x="1856" y="0" width="64" height="822" fill="url(#g-wood-dark)" />
+                <rect x="942" y="0" width="36" height="822" fill="url(#g-wood-dark)" />
+                <rect x="0" y="796" width="1920" height="24" fill="#1c1422" />
+                <rect x="0" y="796" width="1920" height="2" fill="#3a2e48" opacity="0.6" />
+                <rect x="64" y="54" width="2" height="742" fill="#3a2e48" opacity="0.35" />
+                <rect x="978" y="54" width="2" height="742" fill="#3a2e48" opacity="0.35" />
+                <rect x="0" y="410" width="1920" height="2" fill="#3a2e48" opacity="0.35" />
+              </svg>
+
+              <div id="far-rain"></div>
+
+              <!-- windowsill -->
+              <svg class="layer" id="sill-svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+                <defs>
+                  <linearGradient id="g-sill-top" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2e2a44" />
+                    <stop offset="1" stop-color="#3f3a5c" />
+                  </linearGradient>
+                  <linearGradient id="g-sill-front" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#24203a" />
+                    <stop offset="1" stop-color="#0c0a16" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="818" width="1920" height="46" fill="url(#g-sill-top)" />
+                <rect x="0" y="862" width="1920" height="218" fill="url(#g-sill-front)" />
+                <rect x="0" y="861" width="1920" height="3" fill="#7a72a8" opacity="0.55" />
+                <rect x="0" y="864" width="1920" height="10" fill="#000" opacity="0.18" />
+                <g opacity="0.22" fill="#9aa6e0">
+                  <ellipse cx="720" cy="846" rx="120" ry="5" />
+                  <ellipse cx="1080" cy="852" rx="160" ry="5" />
+                  <ellipse cx="1500" cy="856" rx="190" ry="4" />
+                  <ellipse cx="1760" cy="842" rx="80" ry="3" />
+                </g>
+                <g stroke="#1c1830" stroke-width="2" opacity="0.6">
+                  <line x1="0" y1="930" x2="1920" y2="930" />
+                  <line x1="0" y1="1010" x2="1920" y2="1010" />
+                </g>
+              </svg>
+
+              <!-- shelter: little wooden lean-to on the left -->
+              <div id="shelter-glow"></div>
+              <svg class="layer" id="shelter-svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+                <defs>
+                  <linearGradient id="g-plank" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#9a6a44" />
+                    <stop offset="1" stop-color="#6a4429" />
+                  </linearGradient>
+                </defs>
+                <polygon points="140,566 504,544 504,850 140,850" fill="#2c1d17" />
+                <g stroke="#1d130f" stroke-width="3" opacity="0.8">
+                  <line x1="140" y1="640" x2="504" y2="628" />
+                  <line x1="140" y1="716" x2="504" y2="708" />
+                  <line x1="140" y1="790" x2="504" y2="786" />
+                </g>
+                <polygon points="108,580 140,566 140,852 108,858" fill="#5b3b27" />
+                <rect x="498" y="548" width="18" height="304" rx="3" fill="#6e4a30" />
+                <rect x="498" y="548" width="5" height="304" fill="#8c623f" opacity="0.8" />
+                <!-- tiny home details: folded rag + bottle cap -->
+                <path d="M170 850 Q176 826 214 828 Q262 826 270 850 Z" fill="#5d4b7a" />
+                <path d="M182 838 Q222 830 262 840" stroke="#7a68a0" stroke-width="3" fill="none" />
+                <ellipse cx="440" cy="846" rx="22" ry="6" fill="#7a2222" />
+                <rect x="418" y="834" width="44" height="12" rx="3" fill="#9a2e2e" />
+                <ellipse cx="440" cy="834" rx="22" ry="6" fill="#b84040" />
+                <!-- roof -->
+                <polygon points="86,574 572,528 578,554 92,600" fill="url(#g-plank)" />
+                <polygon points="86,574 572,528 573,534 87,580" fill="#c08a5c" opacity="0.7" />
+                <polygon points="92,600 578,554 578,560 92,606" fill="#3a2418" opacity="0.8" />
+                <g stroke="#4a2e1c" stroke-width="2" opacity="0.7">
+                  <line x1="210" y1="563" x2="214" y2="589" />
+                  <line x1="330" y1="551" x2="334" y2="578" />
+                  <line x1="450" y1="540" x2="454" y2="566" />
+                </g>
+              </svg>
+              <div id="eave"></div>
+
+              <!-- clay pot + sprout + flower -->
+              <svg class="layer" id="pot-svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+                <defs>
+                  <linearGradient id="g-pot" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#7c3a22" />
+                    <stop offset="0.35" stop-color="#b9643c" />
+                    <stop offset="0.7" stop-color="#a5552f" />
+                    <stop offset="1" stop-color="#6a301b" />
+                  </linearGradient>
+                  <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#8a4428" />
+                    <stop offset="0.4" stop-color="#cf7a4c" />
+                    <stop offset="1" stop-color="#7a3a22" />
+                  </linearGradient>
+                  <linearGradient id="g-petal" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#fff4c2" />
+                    <stop offset="0.45" stop-color="#ffd25a" />
+                    <stop offset="1" stop-color="#ff9e2c" />
+                  </linearGradient>
+                  <radialGradient id="g-core">
+                    <stop offset="0" stop-color="#fffdf0" />
+                    <stop offset="0.5" stop-color="#ffe27a" />
+                    <stop offset="1" stop-color="#ff9f1c" />
+                  </radialGradient>
+                  <radialGradient id="g-soilglow">
+                    <stop offset="0" stop-color="#ffe9a6" stop-opacity="1" />
+                    <stop offset="0.5" stop-color="#ffb648" stop-opacity="0.7" />
+                    <stop offset="1" stop-color="#ff9a30" stop-opacity="0" />
+                  </radialGradient>
+                  <clipPath id="clip-pot-mouth">
+                    <ellipse cx="1500" cy="681" rx="108" ry="10" />
+                  </clipPath>
+                </defs>
+                <path d="M1394 704 L1606 704 L1584 846 Q1500 858 1416 846 Z" fill="url(#g-pot)" />
+                <path d="M1416 846 Q1500 858 1584 846" stroke="#4a2414" stroke-width="3" fill="none" />
+                <rect x="1378" y="680" width="244" height="28" rx="6" fill="url(#g-rim)" />
+                <rect x="1378" y="704" width="244" height="4" fill="#5a2a16" opacity="0.6" />
+                <ellipse cx="1500" cy="680" rx="122" ry="14" fill="#c4704a" />
+                <ellipse cx="1500" cy="681" rx="108" ry="10" fill="#3a2016" />
+                <g clip-path="url(#clip-pot-mouth)">
+                  <ellipse cx="1500" cy="686" rx="104" ry="9" fill="#5e4231" />
+                  <path d="M1440 684 L1458 681 L1470 685 M1520 683 L1536 686 L1552 682 M1488 688 L1500 685" stroke="#3a281d" stroke-width="1.6" fill="none" />
+                </g>
+                <ellipse id="soil-glow" cx="1500" cy="684" rx="100" ry="13" fill="url(#g-soilglow)" opacity="0" />
+                <g id="sprout">
+                  <g id="stem-lower">
+                    <path class="stem" d="M1500 684 Q1497 660 1500 636" stroke="#6f7f4c" stroke-width="5" fill="none" stroke-linecap="round" />
+                    <g id="leaf-l">
+                      <path class="leaf" d="M1500 664 Q1482 644 1460 652 Q1476 672 1500 664 Z" fill="#87975a" />
+                    </g>
+                    <g id="leaf-r">
+                      <path class="leaf" d="M1500 648 Q1520 628 1540 636 Q1524 656 1500 648 Z" fill="#87975a" />
+                    </g>
+                    <g id="stem-upper">
+                      <path class="stem" d="M1500 636 Q1502 615 1500 594" stroke="#6f7f4c" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                      <ellipse id="bud" cx="1500" cy="591" rx="6" ry="9" fill="#9a9858" />
+                      <g id="flower">
+                        <g id="petals"></g>
+                        <circle id="flower-core" cx="1500" cy="594" r="11" fill="url(#g-core)" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Milo's light & shadow live directly in the world so blending works -->
+              <div id="milo-shadow"></div>
+              <div id="milo-floorglow"></div>
+              <div id="ambient-glow"></div>
+
+              <!-- MILO -->
+              <div id="milo">
+                <svg id="milo-svg" viewBox="0 0 300 340" width="240" height="272">
+                  <defs>
+                    <radialGradient id="g-brass" cx="36%" cy="30%" r="78%">
+                      <stop offset="0" stop-color="#f6c57c" />
+                      <stop offset="0.45" stop-color="#c8873f" />
+                      <stop offset="1" stop-color="#6e3d1c" />
+                    </radialGradient>
+                    <radialGradient id="g-head" cx="38%" cy="26%" r="82%">
+                      <stop offset="0" stop-color="#f6c57c" />
+                      <stop offset="0.5" stop-color="#c27f3a" />
+                      <stop offset="1" stop-color="#6a3a1a" />
+                    </radialGradient>
+                    <radialGradient id="g-glass">
+                      <stop offset="0" stop-color="#2a2038" />
+                      <stop offset="1" stop-color="#0d0915" />
+                    </radialGradient>
+                    <radialGradient id="g-halo">
+                      <stop offset="0" stop-color="#fff2c0" stop-opacity="1" />
+                      <stop offset="0.35" stop-color="#ffc552" stop-opacity="0.85" />
+                      <stop offset="0.7" stop-color="#ff9a2e" stop-opacity="0.3" />
+                      <stop offset="1" stop-color="#ff8a20" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="g-flame" cx="50%" cy="66%" r="62%">
+                      <stop offset="0" stop-color="#fffbe6" />
+                      <stop offset="0.35" stop-color="#ffe07a" />
+                      <stop offset="0.75" stop-color="#ffab2e" />
+                      <stop offset="1" stop-color="#ff7a1a" />
+                    </radialGradient>
+                    <radialGradient id="g-ember">
+                      <stop offset="0" stop-color="#ffd690" />
+                      <stop offset="0.45" stop-color="#ff6a1e" />
+                      <stop offset="1" stop-color="#b8260e" />
+                    </radialGradient>
+                    <radialGradient id="g-ember-halo">
+                      <stop offset="0" stop-color="#ff8a34" stop-opacity="0.85" />
+                      <stop offset="1" stop-color="#ff4a10" stop-opacity="0" />
+                    </radialGradient>
+                    <clipPath id="clip-leye"><ellipse cx="128" cy="124" rx="12" ry="15" /></clipPath>
+                    <clipPath id="clip-reye"><ellipse cx="172" cy="124" rx="12" ry="15" /></clipPath>
+                    <clipPath id="clip-glass"><circle cx="150" cy="246" r="39" /></clipPath>
+                  </defs>
+                  <g id="milo-rig">
+                    <g id="milo-squash">
+                      <!-- legs + feet -->
+                      <rect x="125" y="296" width="12" height="26" rx="5" fill="#3b2a2c" stroke="#24161a" stroke-width="2" />
+                      <rect x="163" y="296" width="12" height="26" rx="5" fill="#3b2a2c" stroke="#24161a" stroke-width="2" />
+                      <g id="feet">
+                        <g id="left-foot"><ellipse cx="124" cy="324" rx="21" ry="10" fill="#a8672f" stroke="#2a1a1e" stroke-width="3" /></g>
+                        <g id="right-foot"><ellipse cx="176" cy="324" rx="21" ry="10" fill="#a8672f" stroke="#2a1a1e" stroke-width="3" /></g>
+                      </g>
+
+                      <!-- body: round lantern with glass chest -->
+                      <g id="body">
+                        <circle cx="150" cy="246" r="72" fill="url(#g-brass)" stroke="#2a1a1e" stroke-width="4" />
+                        <path d="M86 278 Q150 304 214 278" stroke="#7a4520" stroke-width="4" fill="none" opacity="0.7" />
+                        <circle cx="98" cy="212" r="3" fill="#f2c27c" />
+                        <circle cx="202" cy="212" r="3" fill="#f2c27c" />
+                        <circle cx="92" cy="262" r="3" fill="#f2c27c" />
+                        <circle cx="208" cy="262" r="3" fill="#f2c27c" />
+                        <circle cx="150" cy="246" r="46" fill="#6e3f1c" stroke="#2a1a1e" stroke-width="3" />
+                        <circle cx="150" cy="246" r="39" fill="url(#g-glass)" />
+                        <g id="spark-wrap" clip-path="url(#clip-glass)">
+                          <circle id="spark-halo" cx="150" cy="246" r="38" fill="url(#g-halo)" />
+                          <g id="spark-core">
+                            <g id="spark-flame">
+                              <path d="M150 220 C160 231 166 240 163 250 C160 259 155 263 150 263 C145 263 140 259 137 250 C134 240 140 231 150 220 Z" fill="url(#g-flame)" />
+                              <circle cx="150" cy="252" r="6" fill="#fffef2" />
+                            </g>
+                            <g id="spark-ember">
+                              <circle cx="150" cy="251" r="22" fill="url(#g-ember-halo)" />
+                              <circle cx="150" cy="251" r="8.5" fill="url(#g-ember)" />
+                              <circle cx="148" cy="249" r="3" fill="#ffe2b0" />
+                            </g>
+                          </g>
+                        </g>
+                        <path id="chest-reflect" d="M170 218 A32 32 0 0 1 178 266" stroke="#ffd27a" stroke-width="5" fill="none" stroke-linecap="round" />
+                        <g id="chest-glass">
+                          <circle cx="150" cy="246" r="39" fill="#bcd6ff" fill-opacity="0.1" stroke="#f3e2bd" stroke-opacity="0.6" stroke-width="2.5" />
+                          <path d="M124 234 A28 28 0 0 1 146 216" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" fill="none" stroke-linecap="round" />
+                          <circle cx="130" cy="276" r="4.5" fill="#f2c27c" stroke="#2a1a1e" stroke-width="2" />
+                        </g>
+                        <rect x="185" y="238" width="8" height="16" rx="2" fill="#3a2418" />
+                        <path id="body-rim" d="M196 194 A72 72 0 0 1 208 290" stroke="#ffd98a" stroke-width="5" fill="none" stroke-linecap="round" />
+                      </g>
+
+                      <!-- arms (in front of body so they can shield the chest) -->
+                      <g id="left-arm">
+                        <path d="M86 214 Q74 250 72 284" stroke="#2a1a1e" stroke-width="13" fill="none" stroke-linecap="round" />
+                        <path d="M86 214 Q74 250 72 284" stroke="#b97a38" stroke-width="7" fill="none" stroke-linecap="round" />
+                        <circle cx="70" cy="292" r="12" fill="url(#g-brass)" stroke="#2a1a1e" stroke-width="3" />
+                      </g>
+                      <g id="right-arm">
+                        <path d="M214 214 Q226 250 228 284" stroke="#2a1a1e" stroke-width="13" fill="none" stroke-linecap="round" />
+                        <path d="M214 214 Q226 250 228 284" stroke="#b97a38" stroke-width="7" fill="none" stroke-linecap="round" />
+                        <circle cx="230" cy="292" r="12" fill="url(#g-brass)" stroke="#2a1a1e" stroke-width="3" />
+                        <g id="hand-ember">
+                          <circle cx="230" cy="283" r="26" fill="url(#g-ember-halo)" />
+                          <circle cx="230" cy="283" r="8.5" fill="url(#g-ember)" />
+                        </g>
+                      </g>
+
+                      <!-- head -->
+                      <g id="head">
+                        <rect x="138" y="164" width="24" height="16" rx="4" fill="#5a3418" stroke="#2a1a1e" stroke-width="3" />
+                        <g id="antenna">
+                          <path d="M150 82 L150 62" stroke="#2a1a1e" stroke-width="6" stroke-linecap="round" />
+                          <path d="M150 82 L150 62" stroke="#c8873f" stroke-width="2.5" stroke-linecap="round" />
+                          <circle cx="150" cy="52" r="10" fill="none" stroke="#2a1a1e" stroke-width="7" />
+                          <circle cx="150" cy="52" r="10" fill="none" stroke="#e0a456" stroke-width="3.5" />
+                        </g>
+                        <rect x="84" y="78" width="132" height="94" rx="44" fill="url(#g-head)" stroke="#2a1a1e" stroke-width="4" />
+                        <rect x="128" y="72" width="44" height="12" rx="5" fill="#8a5326" stroke="#2a1a1e" stroke-width="3" />
+                        <rect x="98" y="94" width="104" height="66" rx="30" fill="#1a1428" />
+                        <path d="M108 106 Q150 92 192 106" stroke="#3a2f5a" stroke-width="3" fill="none" opacity="0.7" />
+                        <path id="head-rim" d="M198 96 A44 44 0 0 1 210 150" stroke="#ffd98a" stroke-width="5" fill="none" stroke-linecap="round" />
+                        <g id="left-eye">
+                          <ellipse cx="128" cy="124" rx="12" ry="15" fill="#fff3d6" />
+                          <g id="left-pupil">
+                            <circle cx="128" cy="126" r="7" fill="#1a1428" />
+                            <circle cx="131" cy="122" r="2.4" fill="#ffffff" />
+                          </g>
+                          <g clip-path="url(#clip-leye)">
+                            <rect id="left-lid" x="110" y="76" width="36" height="48" fill="#1a1428" />
+                          </g>
+                        </g>
+                        <g id="right-eye">
+                          <ellipse cx="172" cy="124" rx="12" ry="15" fill="#fff3d6" />
+                          <g id="right-pupil">
+                            <circle cx="172" cy="126" r="7" fill="#1a1428" />
+                            <circle cx="175" cy="122" r="2.4" fill="#ffffff" />
+                          </g>
+                          <g clip-path="url(#clip-reye)">
+                            <rect id="right-lid" x="154" y="76" width="36" height="48" fill="#1a1428" />
+                          </g>
+                        </g>
+                        <g id="happy-eyes" fill="none" stroke="#fff3d6" stroke-width="6" stroke-linecap="round">
+                          <path d="M116 129 Q128 112 140 129" />
+                          <path d="M160 129 Q172 112 184 129" />
+                        </g>
+                        <g id="eyebrows">
+                          <rect id="left-brow" x="114" y="98" width="26" height="6" rx="3" fill="#ffe2a8" />
+                          <rect id="right-brow" x="160" y="98" width="26" height="6" rx="3" fill="#ffe2a8" />
+                        </g>
+                        <g id="mouths" fill="none" stroke="#ffe2a8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path id="mouth-worry" d="M140 150 Q145 145 150 148 Q155 151 160 146" />
+                          <path id="mouth-determined" d="M141 149 L159 147" />
+                          <path id="mouth-sad" d="M140 152 Q150 143 160 152" />
+                          <path id="mouth-neutral" d="M142 148 Q150 152 158 148" />
+                          <ellipse id="mouth-gasp" cx="150" cy="149" rx="6" ry="7.5" fill="#3a1020" />
+                          <path id="mouth-smile" d="M136 144 Q150 162 164 144 Z" fill="#3a1020" />
+                        </g>
+                        <g id="cheeks">
+                          <ellipse cx="111" cy="143" rx="8" ry="4.5" fill="#ff8f86" />
+                          <ellipse cx="189" cy="143" rx="8" ry="4.5" fill="#ff8f86" />
+                        </g>
+                        <g id="head-splashes" fill="none" stroke="#cfe0ff" stroke-width="2.4" stroke-linecap="round">
+                          <path id="hs1" d="M110 78 L104 68 M116 75 L116 63 M122 78 L128 68" />
+                          <path id="hs2" d="M180 80 L174 70 M186 77 L186 65 M192 80 L198 70" />
+                          <path id="hs3" d="M140 70 L135 61 M146 68 L146 57 M152 70 L157 61" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div id="splashes"></div>
+              <div id="puffs"></div>
+
+              <div id="ember-trail2" class="ember-fx"></div>
+              <div id="ember-trail1" class="ember-fx"></div>
+              <div id="ember-fly" class="ember-fx"></div>
+
+              <div id="bloom-light"></div>
+              <div id="bloom-flash"></div>
+              <div id="fireflies"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer" id="near-rain-wrap"><div id="near-rain"></div></div>
+        <div id="gust"></div>
+        <div class="layer" id="cold-grade"></div>
+        <div class="layer" id="warm-grade"></div>
+        <div class="layer" id="warm-wash"></div>
+        <div class="layer" id="flash"></div>
+        <div class="layer" id="vignette"></div>
+        <div class="layer" id="vignette-deep"></div>
+        <div id="title">The Last Spark</div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      /* ================= deterministic randomness ================= */
+      function rng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6d2b79f5) >>> 0;
+          let t = s;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const R = rng(20261209);
+      const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
+
+      /* ================= procedural DOM (seeded) ================= */
+      function el(parent, cls, id, css) {
+        const d = document.createElement("div");
+        if (cls) d.className = cls;
+        if (id) d.id = id;
+        if (css) d.style.cssText = css;
+        document.getElementById(parent).appendChild(d);
+        return d;
+      }
+
+      // bokeh reflections on the glass
+      const BK_COLORS = ["#5a7bd8", "#6fb7ff", "#8a74e0", "#4a62c0", "#ffb45a", "#ff8a6a"];
+      for (let i = 0; i < 34; i++) {
+        const sz = 24 + R() * 92;
+        const warm = i % 7 === 3;
+        const c = warm ? BK_COLORS[4 + (i % 2)] : BK_COLORS[i % 4];
+        const x = 80 + R() * 1760;
+        const y = 70 + R() * 700;
+        el("bokeh", "bk", null, `left:${(x - sz / 2).toFixed(1)}px;top:${(y - sz / 2).toFixed(1)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;background:${c};opacity:${(0.1 + R() * 0.26).toFixed(2)}`);
+      }
+
+      // drips sliding on glass
+      const DRIPS = [];
+      for (let i = 0; i < 12; i++) {
+        let x = 90 + R() * 1740;
+        if (x > 925 && x < 995) x += 90;
+        const d = el("drips", "drip", "drip" + i, `left:${x.toFixed(1)}px;opacity:${(0.5 + R() * 0.5).toFixed(2)}`);
+        DRIPS.push({ id: "#drip" + i, speed: 26 + R() * 60, phase: R() * 900 });
+      }
+
+      // rain layers
+      function buildRain(container, prefix, n, o) {
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const len = o.len[0] + R() * (o.len[1] - o.len[0]);
+          const op = o.op[0] + R() * (o.op[1] - o.op[0]);
+          const x = R() * o.w;
+          el(container, "drop", prefix + i, `left:${x.toFixed(1)}px;width:${o.wd}px;height:${len.toFixed(0)}px;opacity:${op.toFixed(2)}`);
+          out.push({ id: "#" + prefix + i, speed: o.sp[0] + R() * (o.sp[1] - o.sp[0]), phase: R() * o.span, span: o.span, off: o.off });
+        }
+        return out;
+      }
+      const FAR = buildRain("far-rain", "fr", 230, { w: 2560, len: [40, 76], op: [0.28, 0.6], wd: 2, sp: [1500, 1950], span: 1900, off: 140 });
+      const NEAR = buildRain("near-rain", "nr", 72, { w: 2760, len: [100, 170], op: [0.3, 0.62], wd: 3, sp: [2500, 3200], span: 2100, off: 200 });
+
+      // splashes on the ledge, roof and pot rim
+      const SPL = [];
+      function roofY(x) {
+        return 574 + ((x - 86) / (572 - 86)) * (528 - 574);
+      }
+      for (let i = 0; i < 40; i++) {
+        let x, y;
+        if (i < 7) {
+          x = 120 + R() * 440;
+          y = roofY(x) - 2;
+        } else if (i < 12) {
+          x = 1400 + R() * 200;
+          y = 676 + R() * 6;
+        } else {
+          x = 580 + R() * 1300;
+          y = 832 + R() * 24;
+        }
+        el("splashes", "splash", "sp" + i, `left:${(x - 18).toFixed(1)}px;top:${(y - 5).toFixed(1)}px`);
+        SPL.push({ id: "#sp" + i, dur: 0.34 + R() * 0.14, gap: 0.22 + R() * 0.7, start: R() * 0.8 });
+      }
+
+      // water curtain pouring off the roof eave
+      const EAVE = [];
+      for (let i = 0; i < 7; i++) {
+        const x = 548 + R() * 26;
+        el("eave", "eave-drop", "ev" + i, `left:${x.toFixed(1)}px`);
+        EAVE.push({ id: "#ev" + i, start: R() * 0.35, gap: 0.04 + R() * 0.18 });
+      }
+
+      // gust streaks
+      for (let i = 0; i < 8; i++) {
+        el("gust", "streak", "gs" + i, `top:${(160 + i * 105 + R() * 40).toFixed(0)}px;width:${(380 + R() * 420).toFixed(0)}px`);
+      }
+
+      // fireflies
+      const FF = [];
+      for (let i = 0; i < 52; i++) {
+        const x = 230 + R() * 1650;
+        const y = 210 + R() * 600;
+        const s = 0.55 + R() * 0.75;
+        el("fireflies", "firefly", "ff" + i, `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px`);
+        FF.push({ id: "#ff" + i, s, d: R() * 0.7, rise: 40 + R() * 90, sway: 14 + R() * 26, tw: R() });
+      }
+
+      // petals of the golden flower
+      const petalsG = document.getElementById("petals");
+      const SVGNS = "http://www.w3.org/2000/svg";
+      for (let i = 0; i < 10; i++) {
+        const g = document.createElementNS(SVGNS, "g");
+        g.setAttribute("transform", `rotate(${i * 36} 1500 594)`);
+        const p = document.createElementNS(SVGNS, "ellipse");
+        p.setAttribute("id", "petal-" + i);
+        p.setAttribute("cx", "1500");
+        p.setAttribute("cy", "571");
+        p.setAttribute("rx", "10.5");
+        p.setAttribute("ry", "22");
+        p.setAttribute("fill", "url(#g-petal)");
+        g.appendChild(p);
+        petalsG.appendChild(g);
+      }
+
+      /* ================= state-tracked tween helper ================= */
+      // Every tween is a fromTo whose "from" is the previous "to" for that
+      // element/property, so the timeline is continuous and seek-safe.
+      const ORIGIN = {
+        "#camera": { css: "0 0" },
+        "#milo-rig": { svg: "150 332" },
+        "#milo-squash": { svg: "150 332" },
+        "#head": { svg: "150 172" },
+        "#antenna": { svg: "150 82" },
+        "#left-arm": { svg: "86 214" },
+        "#right-arm": { svg: "214 214" },
+        "#left-foot": { svg: "124 324" },
+        "#right-foot": { svg: "176 324" },
+        "#left-eye": { svg: "128 124" },
+        "#right-eye": { svg: "172 124" },
+        "#left-pupil": { svg: "128 126" },
+        "#right-pupil": { svg: "172 126" },
+        "#left-lid": { svg: "128 124" },
+        "#right-lid": { svg: "172 124" },
+        "#left-brow": { svg: "127 101" },
+        "#right-brow": { svg: "173 101" },
+        "#chest-glass": { svg: "189 246" },
+        "#spark-core": { svg: "150 251" },
+        "#spark-halo": { svg: "150 246" },
+        "#happy-eyes": { svg: "150 122" },
+        "#sprout": { svg: "1500 684" },
+        "#stem-lower": { svg: "1500 684" },
+        "#stem-upper": { svg: "1500 636" },
+        "#leaf-l": { svg: "1500 664" },
+        "#leaf-r": { svg: "1500 648" },
+        "#petals": { svg: "1500 594" },
+        "#flower-core": { svg: "1500 594" },
+        "#hs1": { svg: "116 78" },
+        "#hs2": { svg: "186 80" },
+        "#hs3": { svg: "146 70" },
+      };
+      for (let i = 0; i < 10; i++) ORIGIN["#petal-" + i] = { svg: "1500 594" };
+
+      const DEF = { x: 0, y: 0, scale: 1, scaleX: 1, scaleY: 1, rotation: 0, opacity: 1 };
+      const S = {};
+      const LAST = {};
+      const ISSUES = [];
+      function withOrigin(sel, v) {
+        const o = ORIGIN[sel];
+        if (o && o.svg) v.svgOrigin = o.svg;
+        if (o && o.css) v.transformOrigin = o.css;
+        return v;
+      }
+      function SET(sel, props) {
+        S[sel] = Object.assign(S[sel] || {}, props);
+        tl.fromTo(sel, withOrigin(sel, Object.assign({}, props)), withOrigin(sel, Object.assign({}, props, { duration: 0, immediateRender: true })), 0);
+      }
+      function A(sel, to, pos, dur, ease) {
+        dur = dur == null ? 0.4 : dur;
+        ease = ease || "power2.inOut";
+        const st = S[sel] || (S[sel] = {});
+        const from = {};
+        for (const k in to) {
+          from[k] = k in st ? st[k] : DEF[k];
+          if (from[k] === undefined) ISSUES.push("no-from " + sel + "|" + k);
+          const key = sel + "|" + k;
+          if (LAST[key] !== undefined && pos < LAST[key] - 1e-4) ISSUES.push("overlap " + key + " @" + pos.toFixed(2) + " < " + LAST[key].toFixed(2));
+          LAST[key] = Math.max(LAST[key] || 0, pos + dur);
+          st[k] = to[k];
+        }
+        tl.fromTo(sel, withOrigin(sel, from), withOrigin(sel, Object.assign({}, to, { duration: dur, ease: ease, immediateRender: false })), pos);
+      }
+
+      /* ================= camera ================= */
+      function cam(fx, fy, s) {
+        let x = 960 - fx * s;
+        let y = 540 - fy * s;
+        x = Math.min(0, Math.max(1920 - 1920 * s, x));
+        y = Math.min(0, Math.max(1080 - 1080 * s, y));
+        return { x: +x.toFixed(2), y: +y.toFixed(2), scale: s };
+      }
+
+      /* ================= acting vocabulary ================= */
+      function look(t, x, y, d, e) {
+        A("#left-pupil", { x, y }, t, d == null ? 0.18 : d, e || "power2.out");
+        A("#right-pupil", { x, y }, t, d == null ? 0.18 : d, e || "power2.out");
+      }
+      function pupilScale(t, s, d, e) {
+        A("#left-pupil", { scale: s }, t, d == null ? 0.1 : d, e || "power2.out");
+        A("#right-pupil", { scale: s }, t, d == null ? 0.1 : d, e || "power2.out");
+      }
+      function lids(t, y, tilt, d, e) {
+        A("#left-lid", { y, rotation: tilt }, t, d == null ? 0.2 : d, e);
+        A("#right-lid", { y, rotation: -tilt }, t, d == null ? 0.2 : d, e);
+      }
+      function blink(t, d1, d2) {
+        d1 = d1 || 0.07;
+        d2 = d2 || 0.1;
+        const y0 = S["#left-lid"].y;
+        const r0 = S["#left-lid"].rotation;
+        lids(t, 16, r0, d1, "power2.in");
+        lids(t + d1, y0, r0, d2, "power2.out");
+      }
+      function brows(t, y, rot, d, e) {
+        A("#left-brow", { y, rotation: rot }, t, d == null ? 0.18 : d, e || "power2.out");
+        A("#right-brow", { y, rotation: -rot }, t, d == null ? 0.18 : d, e || "power2.out");
+      }
+      const MOUTHS = ["worry", "determined", "sad", "neutral", "gasp", "smile"];
+      function mouth(t, name, d) {
+        MOUTHS.forEach((m) => {
+          const id = "#mouth-" + m;
+          const target = m === name ? 1 : 0;
+          if (S[id].opacity !== target) A(id, { opacity: target }, t, d == null ? 0.1 : d, "power1.inOut");
+        });
+      }
+      function sq(t, sx, sy, d, e) {
+        A("#milo-squash", { scaleX: sx, scaleY: sy }, t, d, e);
+      }
+      function arms(t, l, r, d, e) {
+        A("#left-arm", { rotation: l }, t, d == null ? 0.25 : d, e);
+        A("#right-arm", { rotation: r }, t, d == null ? 0.25 : d, e);
+      }
+      function head(t, rot, y, d, e) {
+        A("#head", { rotation: rot, y }, t, d == null ? 0.3 : d, e);
+      }
+      function rig(t, rot, d, e) {
+        A("#milo-rig", { rotation: rot }, t, d == null ? 0.3 : d, e);
+      }
+      function moveX(t, x, d, e) {
+        ["#milo", "#milo-shadow", "#ambient-glow", "#milo-floorglow"].forEach((s) => A(s, { x }, t, d, e));
+      }
+      function antennaWobble(t, amp) {
+        A("#antenna", { rotation: amp }, t, 0.1, "power2.out");
+        A("#antenna", { rotation: -amp * 0.5 }, t + 0.1, 0.16, "sine.inOut");
+        A("#antenna", { rotation: amp * 0.2 }, t + 0.26, 0.16, "sine.inOut");
+        A("#antenna", { rotation: 0 }, t + 0.42, 0.2, "sine.out");
+      }
+      function breathe(t0, t1, n, amp, bx, by) {
+        bx = bx == null ? 1 : bx;
+        by = by == null ? 1 : by;
+        const h = (t1 - t0) / (2 * n);
+        for (let i = 0; i < n; i++) {
+          sq(t0 + 2 * i * h, bx - amp * 0.5, by + amp, h, "sine.inOut");
+          sq(t0 + (2 * i + 1) * h, bx, by, h, "sine.inOut");
+        }
+      }
+      let puffN = 0;
+      function puff(t, x) {
+        const id = "pf" + puffN++;
+        el("puffs", "splash big", id, `left:${(x - 34).toFixed(1)}px;top:${846}px`);
+        SET("#" + id, { scale: 0.2, opacity: 0 });
+        A("#" + id, { scale: 0.35, opacity: 0.95 }, t, 0.03, "none");
+        A("#" + id, { scale: 1.6, opacity: 0 }, t + 0.03, 0.42, "power2.out");
+      }
+      // one squash-and-stretch hop with offset limbs and follow-through
+      function hop(t, x1, h, air, o) {
+        o = o || {};
+        const land = t + air;
+        sq(t, 0.9, 1.14, 0.09, "power2.out");
+        sq(t + 0.09, 1, 1, air * 0.5 - 0.09, "sine.out");
+        sq(t + air * 0.5, 0.95, 1.06, air * 0.5 - 0.04, "sine.in");
+        sq(land - 0.04, 1.16, 0.8, 0.08, "power2.out");
+        if (o.recover) sq(land + 0.06, 1, 1, 0.32, "back.out(3)");
+        moveX(t, x1, air, "sine.inOut");
+        A("#milo", { y: 850 - h }, t, air * 0.5, "power2.out");
+        A("#milo", { y: 850 }, t + air * 0.5, air * 0.5, "power2.in");
+        A("#ambient-glow", { y: -h }, t, air * 0.5, "power2.out");
+        A("#ambient-glow", { y: 0 }, t + air * 0.5, air * 0.5, "power2.in");
+        A("#milo-shadow", { scale: 1 - Math.min(0.45, h / 180), opacity: 0.55 }, t, air * 0.5, "power2.out");
+        A("#milo-shadow", { scale: 1, opacity: 1 }, t + air * 0.5, air * 0.5, "power2.in");
+        A("#left-foot", { y: -7 }, t + 0.02, 0.1, "power2.out");
+        A("#left-foot", { y: 0 }, land - 0.1, 0.09, "power2.in");
+        A("#right-foot", { y: -7 }, t + 0.06, 0.1, "power2.out");
+        A("#right-foot", { y: 0 }, land - 0.07, 0.07, "power2.in");
+        if (o.arms) {
+          const l = o.arms[0];
+          const r = o.arms[1];
+          A("#left-arm", { rotation: l + 12 }, t, 0.12, "power2.out");
+          A("#left-arm", { rotation: l - 8 }, land - 0.03, 0.08, "power2.out");
+          A("#left-arm", { rotation: l }, land + 0.05, 0.11, "sine.out");
+          A("#right-arm", { rotation: r - 12 }, t + 0.03, 0.12, "power2.out");
+          A("#right-arm", { rotation: r + 8 }, land - 0.01, 0.08, "power2.out");
+          A("#right-arm", { rotation: r }, land + 0.07, 0.09, "sine.out");
+        }
+        if (o.antenna !== false) {
+          A("#antenna", { rotation: -14 }, t, 0.12, "power2.out");
+          A("#antenna", { rotation: 16 }, land - 0.02, 0.1, "power2.out");
+          if (o.recover) {
+            A("#antenna", { rotation: -7 }, land + 0.08, 0.15, "sine.inOut");
+            A("#antenna", { rotation: 3 }, land + 0.23, 0.15, "sine.inOut");
+            A("#antenna", { rotation: 0 }, land + 0.38, 0.18, "sine.out");
+          } else {
+            A("#antenna", { rotation: 4 }, land + 0.08, 0.08, "sine.out");
+          }
+        }
+        const hy = S["#head"].y;
+        const hr = S["#head"].rotation;
+        A("#head", { y: hy + 4, rotation: hr }, land - 0.02, 0.07, "power2.out");
+        A("#head", { y: hy, rotation: hr }, land + 0.05, 0.11, "sine.out");
+        if (o.puff !== false) puff(land, x1);
+      }
+      function shake(t, seq) {
+        let tt = t;
+        seq.forEach((p) => {
+          A("#shake", { x: p[0], y: p[1] }, tt, 0.05, "sine.inOut");
+          tt += 0.05;
+        });
+      }
+      // world position of the ember resting in Milo's right hand
+      function handWorld(mx, my, rigRot, armRot) {
+        const rot = (px, py, cx, cy, deg) => {
+          const a = (deg * Math.PI) / 180;
+          const dx = px - cx;
+          const dy = py - cy;
+          return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)];
+        };
+        let p = rot(230, 283, 214, 214, armRot);
+        p = rot(p[0], p[1], 150, 332, rigRot);
+        return [mx + (p[0] - 150) * 0.8, my + (p[1] - 332) * 0.8];
+      }
+
+      /* ================= initial state ================= */
+      SET("#camera", cam(360, 700, 1.75));
+      SET("#shake", { x: 0, y: 0 });
+      SET("#milo", { x: 330, y: 850 });
+      SET("#milo-shadow", { x: 330, scale: 1, opacity: 1 });
+      SET("#ambient-glow", { x: 330, y: 0, scale: 1, opacity: 1 });
+      SET("#milo-floorglow", { x: 330, opacity: 1 });
+      SET("#milo-rig", { rotation: 0 });
+      SET("#milo-squash", { scaleX: 1, scaleY: 1 });
+      SET("#head", { rotation: 4, y: 2 });
+      SET("#antenna", { rotation: 0 });
+      SET("#left-arm", { rotation: -62 });
+      SET("#right-arm", { rotation: 62 });
+      SET("#left-foot", { y: 0 });
+      SET("#right-foot", { y: 0 });
+      SET("#left-pupil", { x: 4, y: 0, scale: 1 });
+      SET("#right-pupil", { x: 4, y: 0, scale: 1 });
+      SET("#left-lid", { y: -8, rotation: -10 });
+      SET("#right-lid", { y: -8, rotation: 10 });
+      SET("#left-brow", { y: -3, rotation: -14 });
+      SET("#right-brow", { y: -3, rotation: 14 });
+      SET("#left-eye", { scale: 1, opacity: 1 });
+      SET("#right-eye", { scale: 1, opacity: 1 });
+      SET("#happy-eyes", { scale: 0.6, opacity: 0 });
+      MOUTHS.forEach((m) => SET("#mouth-" + m, { opacity: m === "worry" ? 1 : 0 }));
+      SET("#cheeks", { opacity: 0 });
+      SET("#body-rim", { opacity: 0 });
+      SET("#head-rim", { opacity: 0 });
+      SET("#chest-reflect", { opacity: 0 });
+      SET("#chest-glass", { scaleX: 1 });
+      SET("#spark-wrap", { opacity: 1 });
+      SET("#spark-core", { scale: 1 });
+      SET("#spark-halo", { scale: 1, opacity: 1 });
+      SET("#spark-flame", { opacity: 1 });
+      SET("#spark-ember", { opacity: 0 });
+      SET("#hand-ember", { opacity: 0 });
+      ["#hs1", "#hs2", "#hs3"].forEach((s) => SET(s, { scale: 0.3, opacity: 0 }));
+
+      const REL = handWorld(1250, 850, 10, -98);
+      ["#ember-fly", "#ember-trail1", "#ember-trail2"].forEach((s) => SET(s, { x: +REL[0].toFixed(1), y: +REL[1].toFixed(1), scale: 1, opacity: 0 }));
+      SET("#soil-glow", { opacity: 0 });
+      SET("#shelter-glow", { opacity: 1 });
+
+      SET("#sprout", { scale: 1 });
+      SET("#stem-lower", { rotation: 10 });
+      SET("#stem-upper", { rotation: 105 });
+      SET("#leaf-l", { rotation: -50 });
+      SET("#leaf-r", { rotation: 55 });
+      SET(".stem", { stroke: "#6f7f4c" });
+      SET(".leaf", { fill: "#87975a" });
+      SET("#bud", { opacity: 1 });
+      SET("#petals", { rotation: -40 });
+      for (let i = 0; i < 10; i++) SET("#petal-" + i, { scale: 0 });
+      SET("#flower-core", { scale: 0 });
+
+      SET("#far-rain", { rotation: 14, opacity: 1, color: "rgb(176,196,255)" });
+      SET("#near-rain", { rotation: 16, opacity: 0.4, color: "rgb(186,204,255)" });
+      SET("#splashes", { opacity: 1 });
+      SET("#eave", { opacity: 1 });
+      SET("#gust", { opacity: 0 });
+      for (let i = 0; i < 8; i++) SET("#gs" + i, { x: 2400 });
+
+      SET("#cold-grade", { opacity: 0 });
+      SET("#warm-grade", { opacity: 0 });
+      SET("#warm-wash", { opacity: 0 });
+      SET("#flash", { opacity: 0 });
+      SET("#vignette-deep", { opacity: 0 });
+      SET("#glass-warm", { opacity: 0 });
+      SET("#bloom-light", { x: 1500, y: 531, scale: 0.05, opacity: 0 });
+      SET("#bloom-flash", { x: 1500, y: 531, scale: 0.2, opacity: 0 });
+      SET("#title", { opacity: 0, y: 14 });
+      FF.forEach((f) => SET(f.id, { x: 0, y: -50, scale: f.s, opacity: 0 }));
+
+      /* ================= ambient loops (deterministic) ================= */
+      // rain: one linear tween per drop, wrapped with a modifier (no repeat:-1)
+      function rainTween(d) {
+        const wrap = (v) => ((v + d.phase) % d.span) - d.off;
+        tl.fromTo(d.id, { y: 0 }, { y: d.speed * 15, duration: 15, ease: "none", immediateRender: true, modifiers: { y: gsap.utils.unitize(wrap, "px") } }, 0);
+      }
+      FAR.forEach(rainTween);
+      NEAR.forEach(rainTween);
+      DRIPS.forEach((d) => {
+        const wrap = (v) => ((v + d.phase) % 860) - 70;
+        tl.fromTo(d.id, { y: 0 }, { y: d.speed * 15, duration: 15, ease: "none", immediateRender: true, modifiers: { y: gsap.utils.unitize(wrap, "px") } }, 0);
+      });
+      SPL.forEach((s) => {
+        const reps = Math.floor((12.9 - s.start) / (s.dur + s.gap));
+        SET(s.id, { scale: 0.2, opacity: 0 });
+        tl.fromTo(s.id, { scale: 0.2, opacity: 0.95 }, { scale: 1.35, opacity: 0, duration: s.dur, ease: "power2.out", repeat: reps, repeatDelay: s.gap, immediateRender: false }, s.start);
+      });
+      EAVE.forEach((e) => {
+        const reps = Math.floor((12.9 - e.start) / (0.3 + e.gap));
+        SET(e.id, { y: 0, opacity: 0 });
+        tl.fromTo(e.id, { y: 0, opacity: 0.9 }, { y: 296, opacity: 0.9, duration: 0.3, ease: "power1.in", repeat: reps, repeatDelay: e.gap, immediateRender: false }, e.start);
+      });
+      // raindrops bursting on Milo's head once he leaves the shelter
+      [["#hs1", 4.32, 0.31], ["#hs2", 4.47, 0.43], ["#hs3", 4.61, 0.37]].forEach((h) => {
+        const reps = Math.floor((12.85 - h[1]) / (0.24 + h[2]));
+        tl.fromTo(h[0], { scale: 0.3, opacity: 1 }, { scale: 1.25, opacity: 0, duration: 0.24, ease: "power2.out", repeat: reps, repeatDelay: h[2], immediateRender: false, svgOrigin: ORIGIN[h[0]].svg }, h[1]);
+      });
+
+      // the spark: one breathing, flickering light that slowly dies
+      function sparkI(t) {
+        if (t < 0.85) return [1.0, 0.07];
+        if (t < 1.35) return [0.8, 0.14];
+        if (t < 3.62) return [0.95, 0.06];
+        if (t < 5.7) return [0.9, 0.08];
+        if (t < 6.14) return [0.6, 0.2];
+        if (t < 7.5) return [lerp(0.6, 0.42, (t - 6.14) / 1.36), 0.1];
+        if (t < 8.1) return [lerp(0.42, 0.2, (t - 7.5) / 0.6), 0.05];
+        if (t < 9.95) return [0.2, 0.04];
+        if (t < 10.5) return [0.27, 0.03];
+        return [0.22, 0.03];
+      }
+      for (let i = 0; i < 111; i++) {
+        const t = +(i * 0.1).toFixed(2);
+        const bi = sparkI(t);
+        const v = Math.max(0.1, bi[0] + bi[1] * (R() * 2 - 1));
+        A("#spark-core", { scale: +(0.68 + 0.32 * v).toFixed(3) }, t, 0.1, "sine.inOut");
+        A("#spark-halo", { scale: +(0.45 + 0.55 * v).toFixed(3), opacity: +Math.min(1, 0.04 + 0.96 * v).toFixed(3) }, t, 0.1, "sine.inOut");
+        A("#ambient-glow", { scale: +(0.22 + 0.78 * v).toFixed(3), opacity: +Math.min(1, 0.06 + 0.94 * v).toFixed(3) }, t, 0.1, "sine.inOut");
+        A("#milo-floorglow", { opacity: +Math.min(1, v * 1.05).toFixed(3) }, t, 0.1, "sine.inOut");
+      }
+
+      // the sprout shivers in the cold (harder when Milo looks at it)
+      for (let i = 0; ; i++) {
+        const t = +(i * 0.12).toFixed(2);
+        if (t + 0.12 > 12.72 + 1e-6) break;
+        const hard = (t > 1.75 && t < 2.6) || (t > 9.35 && t < 10.1);
+        const amp = hard ? 4.5 : 1.5;
+        const sgn = i % 2 === 0 ? 1 : -1;
+        const k = 0.6 + 0.4 * R();
+        A("#stem-upper", { rotation: +(105 + sgn * amp * k).toFixed(2) }, t, 0.12, "sine.inOut");
+        A("#leaf-l", { rotation: +(-50 + sgn * amp * 0.9 * k).toFixed(2) }, t, 0.12, "sine.inOut");
+        A("#leaf-r", { rotation: +(55 - sgn * amp * 0.9 * k).toFixed(2) }, t, 0.12, "sine.inOut");
+      }
+
+      /* =====================================================================
+         BEAT 1 · 0.0 - 3.0 · SETUP: safe, warm, afraid - the sprout across the rain
+         ===================================================================== */
+      A("#camera", cam(368, 704, 1.8), 0, 1.0, "sine.inOut");
+      breathe(0, 0.84, 1, 0.022);
+      // lightning: coincidence pushes him INTO fear, never out of trouble
+      A("#flash", { opacity: 0.55 }, 0.85, 0.04, "power1.out");
+      A("#flash", { opacity: 0.06 }, 0.89, 0.08, "power1.in");
+      A("#flash", { opacity: 0.32 }, 0.97, 0.05, "power1.out");
+      A("#flash", { opacity: 0 }, 1.02, 0.45, "power2.out");
+      sq(0.86, 1.08, 0.9, 0.07, "power2.out");
+      sq(0.93, 1, 1, 0.32, "back.out(2.5)");
+      head(0.86, 7, 6, 0.08, "power2.out");
+      head(0.98, 4, 2, 0.35, "power2.inOut");
+      pupilScale(0.86, 0.7, 0.06);
+      lids(0.86, -16, -4, 0.06, "power2.out");
+      brows(0.86, -7, -18, 0.06);
+      mouth(0.86, "gasp", 0.06);
+      arms(0.86, -72, 72, 0.07, "power2.out");
+      arms(1.0, -62, 62, 0.3, "power2.inOut");
+      antennaWobble(0.86, 12);
+      look(1.0, 7, -1, 0.15);
+      pupilScale(1.3, 1, 0.3, "power2.inOut");
+      breathe(1.3, 3.1, 2, 0.022);
+      mouth(1.35, "worry", 0.2);
+      lids(1.4, -8, -10, 0.3, "power2.inOut");
+      brows(1.4, -3, -14, 0.3, "power2.inOut");
+      A("#antenna", { rotation: 3 }, 1.6, 0.7, "sine.inOut");
+      A("#antenna", { rotation: -2 }, 2.3, 0.7, "sine.inOut");
+      A("#antenna", { rotation: 0 }, 3.0, 0.5, "sine.inOut");
+      // his eyes carry us across the ledge to the shivering sprout... and back
+      A("#camera", cam(1500, 700, 2.0), 1.05, 0.8, "power2.inOut");
+      A("#camera", cam(1506, 706, 2.06), 1.85, 0.5, "sine.inOut");
+      A("#camera", cam(420, 705, 1.7), 2.35, 0.7, "power2.inOut");
+      blink(2.75);
+      look(2.88, 1, 5, 0.2);
+      head(2.88, 9, 5, 0.22, "power2.inOut");
+
+      /* =====================================================================
+         BEAT 2 · 3.0 - 6.2 · TRYING (THEREFORE he goes) ... BUT the gust
+         ===================================================================== */
+      A("#camera", cam(440, 708, 1.74), 3.05, 0.55, "sine.inOut");
+      look(3.12, 6, -1, 0.15);
+      head(3.12, 0, 0, 0.25, "power2.inOut");
+      sq(3.14, 0.96, 1.06, 0.22, "sine.inOut"); // the breath in
+      brows(3.3, 2, 16, 0.15, "back.out(2)");
+      lids(3.3, -6, 9, 0.15, "power2.out");
+      mouth(3.3, "determined", 0.1);
+      sq(3.42, 1.12, 0.84, 0.18, "power2.in"); // anticipation squash
+      A("#near-rain", { opacity: 0.62 }, 3.5, 0.6, "sine.inOut");
+      A("#cold-grade", { opacity: 0.22 }, 3.6, 1.0, "sine.inOut");
+      A("#shelter-glow", { opacity: 0 }, 3.7, 0.8, "power2.out");
+      A("#camera", cam(900, 700, 1.5), 3.62, 1.95, "power1.inOut");
+      look(3.62, 8, 0, 0.2);
+      hop(3.62, 460, 18, 0.3, { arms: [-62, 62], puff: false });
+      hop(4.08, 620, 78, 0.38, { arms: [-62, 62] });
+      hop(4.62, 780, 82, 0.38, { arms: [-62, 62] });
+      hop(5.16, 930, 80, 0.38, { arms: [-62, 62] });
+
+      // BUT - the gust
+      const G = 5.7;
+      A("#far-rain", { rotation: 34 }, 5.48, 0.22, "power2.in");
+      A("#near-rain", { rotation: 40 }, 5.48, 0.22, "power2.in");
+      A("#gust", { opacity: 1 }, 5.42, 0.08, "power1.out");
+      for (let i = 0; i < 8; i++) A("#gs" + i, { x: -900 }, 5.42 + i * 0.035, 0.42, "power1.in");
+      A("#gust", { opacity: 0 }, 5.86, 0.2, "power1.in");
+      sq(G, 0.92, 1.08, 0.08, "power2.out");
+      sq(G + 0.08, 1.04, 0.97, 0.3, "back.out(2)");
+      sq(G + 0.38, 1, 1, 0.06, "sine.out");
+      moveX(G, 880, 0.34, "power3.out");
+      rig(G, -18, 0.1, "power3.out");
+      rig(G + 0.1, -6, 0.25, "power2.out");
+      rig(G + 0.35, 12, 0.3, "power2.inOut"); // leans INTO the wind
+      head(G, -10, 3, 0.1, "power2.out");
+      head(G + 0.15, -3, 3, 0.3, "power2.inOut");
+      lids(G, 14, 0, 0.06, "power2.out");
+      brows(G, 4, 22, 0.08);
+      mouth(G, "gasp", 0.05);
+      arms(G, -76, 76, 0.08, "power2.out");
+      arms(G + 0.2, -64, 64, 0.2, "power2.inOut");
+      A("#antenna", { rotation: -32 }, G, 0.08, "power2.out");
+      A("#antenna", { rotation: 12 }, G + 0.08, 0.16, "sine.inOut");
+      A("#antenna", { rotation: -5 }, G + 0.24, 0.1, "sine.inOut");
+      A("#antenna", { rotation: 0 }, G + 0.34, 0.1, "sine.out");
+      shake(G, [[16, -9], [-12, 7], [9, -5], [-6, 3], [3, -1], [0, 0]]);
+      A("#camera", cam(860, 695, 1.42), G, 0.5, "power2.out");
+      lids(G + 0.28, 2, 8, 0.2, "power2.inOut");
+      brows(G + 0.28, 3, 18, 0.2);
+      mouth(G + 0.28, "determined", 0.1);
+      look(G + 0.28, 8, 1, 0.2);
+      A("#far-rain", { rotation: 26 }, 5.9, 0.8, "sine.out");
+      A("#near-rain", { rotation: 30 }, 5.9, 0.8, "sine.out");
+
+      /* =====================================================================
+         BEAT 3 · 6.2 - 9.4 · ESCALATION -> ALL IS LOST
+         ===================================================================== */
+      A("#camera", cam(1200, 720, 1.55), 6.2, 1.75, "power1.inOut");
+      A("#cold-grade", { opacity: 0.6 }, 6.0, 2.2, "sine.inOut");
+      A("#near-rain", { opacity: 0.85 }, 6.2, 1.2, "sine.inOut");
+      hop(6.14, 965, 22, 0.3, { arms: [-64, 64] });
+      hop(6.6, 1050, 22, 0.3, { arms: [-64, 64] });
+      lids(6.95, 0, 4, 0.35, "power2.inOut");
+      brows(6.95, 1, 8, 0.35);
+      hop(7.06, 1135, 20, 0.3, { arms: [-64, 64] });
+      // the flame gutters into an ember
+      A("#spark-flame", { opacity: 0 }, 7.4, 0.6, "power1.inOut");
+      A("#spark-ember", { opacity: 1 }, 7.4, 0.6, "power1.inOut");
+      look(7.4, 6, 3, 0.2);
+      hop(7.52, 1200, 16, 0.3, { antenna: false });
+      // stumble
+      const T = 7.82;
+      sq(T + 0.04, 1.12, 0.84, 0.1, "sine.out");
+      sq(T + 0.14, 1.03, 0.96, 0.45, "power2.out");
+      rig(T - 0.02, 26, 0.12, "power2.out");
+      rig(T + 0.13, 5, 0.5, "power2.out");
+      moveX(T, 1235, 0.3, "power2.out");
+      arms(T, -30, 40, 0.12, "power2.out");
+      arms(T + 0.18, -8, 8, 0.5, "power2.out"); // arms fall limp - the ember is exposed
+      antennaWobble(T, 22);
+      shake(T + 0.02, [[6, 5], [-4, -3], [2, 1], [0, 0]]);
+      head(8.0, 12, 10, 0.6, "power2.out");
+      lids(8.05, 2, -14, 0.5, "power2.inOut");
+      brows(8.05, 1, -18, 0.5, "power2.inOut");
+      mouth(8.05, "sad", 0.2);
+      look(8.1, 0, 4, 0.4, "power2.inOut");
+      A("#vignette-deep", { opacity: 0.55 }, 7.8, 1.4, "sine.inOut");
+      A("#camera", cam(1360, 735, 1.78), 7.95, 1.45, "sine.inOut");
+      breathe(8.41, 9.41, 1, 0.02, 1.03, 0.96);
+      blink(8.9, 0.15, 0.25);
+      A("#far-rain", { rotation: 22 }, 8.5, 1.5, "sine.inOut");
+      A("#near-rain", { rotation: 25 }, 8.5, 1.5, "sine.inOut");
+
+      /* =====================================================================
+         BEAT 4 · 9.4 - 12.2 · THE CHOICE: he stops hoarding his warmth
+         ===================================================================== */
+      A("#camera", cam(1375, 730, 1.84), 9.4, 2.8, "sine.inOut");
+      rig(9.4, 2, 0.5, "power2.inOut");
+      head(9.4, 6, -2, 0.5, "power2.inOut");
+      sq(9.45, 1, 1, 0.5, "sine.inOut");
+      look(9.45, 5, -5, 0.3, "power2.inOut");
+      lids(9.45, -6, -10, 0.4, "power2.inOut");
+      brows(9.45, -4, -16, 0.4, "power2.inOut");
+      // ...then down at his last ember
+      look(9.95, 0, 6, 0.3, "power2.inOut");
+      head(9.95, -2, 7, 0.45, "power2.inOut");
+      // a slow blink - the decision
+      lids(10.42, 16, -10, 0.14, "power2.in");
+      lids(10.56, -9, 0, 0.24, "power2.out");
+      brows(10.56, -2, -5, 0.3, "power2.inOut");
+      mouth(10.6, "neutral", 0.15);
+      sq(10.62, 0.97, 1.04, 0.2, "sine.inOut");
+      sq(10.82, 1, 1, 0.2, "sine.inOut");
+      look(10.65, 6, 1, 0.2);
+      head(10.65, 4, 1, 0.3, "power2.inOut");
+      // opens the latch of his glass chest
+      A("#left-arm", { rotation: -47 }, 10.7, 0.2, "power2.out");
+      A("#chest-glass", { scaleX: -0.4 }, 10.88, 0.3, "power2.inOut");
+      A("#left-arm", { rotation: -40 }, 10.9, 0.2, "power2.inOut");
+      look(11.0, 1, 5, 0.15);
+      A("#right-arm", { rotation: 74 }, 10.95, 0.2, "power2.out");
+      A("#left-arm", { rotation: -12 }, 11.15, 0.3, "power2.inOut");
+      // scoops out the ember
+      A("#spark-wrap", { opacity: 0 }, 11.12, 0.05, "none");
+      A("#hand-ember", { opacity: 1 }, 11.12, 0.05, "none");
+      A("#ambient-glow", { opacity: 0.12, scale: 0.3 }, 11.12, 0.15, "power2.out");
+      A("#milo-floorglow", { opacity: 0 }, 11.12, 0.2, "power2.out");
+      moveX(11.15, 1250, 0.45, "power2.inOut");
+      rig(11.15, 10, 0.45, "power2.inOut");
+      // gentle underhand lob over the rim
+      A("#right-arm", { rotation: -98 }, 11.2, 0.42, "power2.inOut");
+      sq(11.3, 0.97, 1.05, 0.15, "sine.out");
+      sq(11.45, 1, 1, 0.15, "sine.in");
+      look(11.35, 7, -2, 0.15);
+      A("#hand-ember", { opacity: 0 }, 11.6, 0.03, "none");
+      A("#ambient-glow", { opacity: 0 }, 11.6, 0.2, "power2.out");
+      [["#ember-fly", 0, 1], ["#ember-trail1", 0.04, 0.5], ["#ember-trail2", 0.08, 0.26]].forEach((e) => {
+        const t0 = 11.6 + e[1];
+        A(e[0], { opacity: e[2] }, t0, 0.03, "none");
+        A(e[0], { x: 1500 }, t0 + 0.02, 0.46, "sine.out");
+        A(e[0], { y: 600 }, t0 + 0.02, 0.2, "power2.out");
+        A(e[0], { y: 688 }, t0 + 0.22, 0.26, "power2.in");
+        A(e[0], { scale: 0.15, opacity: 0 }, t0 + 0.48, 0.16, "power2.in");
+      });
+      A("#right-arm", { rotation: -112 }, 11.62, 0.14, "power2.out");
+      A("#right-arm", { rotation: -20 }, 11.76, 0.5, "power2.inOut");
+      A("#right-arm", { rotation: 8 }, 12.26, 0.4, "power2.inOut");
+      look(11.62, 8, -5, 0.12);
+      head(11.62, 6, -2, 0.2, "power2.out");
+      look(11.82, 8, 5, 0.25, "power2.inOut");
+      head(11.85, 8, 4, 0.3, "power2.inOut");
+      rig(12.0, 4, 0.4, "power2.inOut");
+      // the ember sinks into the dry soil
+      A("#soil-glow", { opacity: 0.85 }, 12.08, 0.08, "power2.out");
+      A("#soil-glow", { opacity: 0 }, 12.16, 0.4, "power2.out");
+
+      /* =====================================================================
+         BEAT 5 · 12.2 - 15.0 · DARK HEARTBEAT -> BLOOM -> NEW NORMAL
+         ===================================================================== */
+      A("#cold-grade", { opacity: 0.72 }, 11.9, 0.6, "sine.inOut");
+      A("#vignette-deep", { opacity: 0.8 }, 11.9, 0.6, "sine.inOut");
+      breathe(12.15, 12.95, 1, 0.015);
+      brows(12.2, -3, -10, 0.4, "power2.inOut");
+      mouth(12.25, "worry", 0.2);
+      // a pulse under the soil
+      A("#soil-glow", { opacity: 0.5 }, 12.62, 0.1, "power2.out");
+      A("#soil-glow", { opacity: 0.15 }, 12.72, 0.1, "power2.in");
+      A("#soil-glow", { opacity: 1 }, 12.82, 0.12, "power2.out");
+      A("#soil-glow", { opacity: 0 }, 13.1, 0.6, "power2.inOut");
+      // the sprout straightens and grows
+      A("#stem-lower", { rotation: 0 }, 12.72, 0.4, "back.out(2)");
+      A("#stem-upper", { rotation: 0 }, 12.72, 0.48, "back.out(1.7)");
+      A("#leaf-l", { rotation: 12 }, 12.78, 0.45, "back.out(2.5)");
+      A("#leaf-r", { rotation: -12 }, 12.78, 0.45, "back.out(2.5)");
+      A("#sprout", { scale: 1.7 }, 12.75, 0.6, "back.out(1.6)");
+      A(".stem", { stroke: "#6cc04a" }, 12.75, 0.5, "power1.inOut");
+      A(".leaf", { fill: "#8fd65c" }, 12.75, 0.5, "power1.inOut");
+      // BLOOM
+      const B = 12.95;
+      A("#bud", { opacity: 0 }, B - 0.02, 0.1, "none");
+      A("#flower-core", { scale: 1 }, B - 0.03, 0.4, "back.out(3)");
+      for (let i = 0; i < 10; i++) A("#petal-" + i, { scale: 1 }, B + i * 0.022, 0.55, "back.out(2.4)");
+      A("#petals", { rotation: 0 }, B, 0.8, "back.out(1.4)");
+      A("#bloom-flash", { opacity: 1, scale: 1 }, B, 0.08, "power2.out");
+      A("#bloom-flash", { opacity: 0, scale: 1.6 }, B + 0.08, 0.6, "power2.out");
+      A("#bloom-light", { scale: 1, opacity: 1 }, B, 1.2, "expo.out");
+      A("#bloom-light", { opacity: 0.7 }, 14.15, 0.85, "sine.inOut");
+      A("#cold-grade", { opacity: 0 }, B, 0.9, "power2.out");
+      A("#vignette-deep", { opacity: 0 }, B, 0.9, "power2.out");
+      A("#warm-grade", { opacity: 0.5 }, B, 1.0, "power2.out");
+      A("#warm-wash", { opacity: 0.09 }, B, 0.8, "power2.out");
+      A("#glass-warm", { opacity: 0.9 }, B + 0.05, 1.2, "power2.out");
+      // the rain turns to gold... and drifts as fireflies
+      A("#far-rain", { color: "rgb(255,206,110)", rotation: 10 }, B, 0.6, "power1.out");
+      A("#near-rain", { color: "rgb(255,206,110)", rotation: 10 }, B, 0.6, "power1.out");
+      A("#far-rain", { opacity: 0 }, B + 0.1, 1.0, "power1.in");
+      A("#near-rain", { opacity: 0 }, B + 0.1, 0.9, "power1.in");
+      A("#splashes", { opacity: 0 }, B, 0.4, "power1.out");
+      A("#eave", { opacity: 0 }, B, 0.5, "power1.out");
+      FF.forEach((f) => {
+        const t0 = B + 0.05 + f.d;
+        A(f.id, { opacity: 0.95 }, t0, 0.5, "power1.out");
+        A(f.id, { y: 0 }, t0, 0.8, "power3.out");
+        A(f.id, { y: -f.rise }, t0 + 0.8, 15 - (t0 + 0.8), "sine.inOut");
+        A(f.id, { x: f.sway }, t0, 0.9, "sine.inOut");
+        A(f.id, { x: -f.sway * 0.6 }, t0 + 0.9, 15 - (t0 + 0.9), "sine.inOut");
+        const t1 = t0 + 0.5 + f.tw * 0.2;
+        A(f.id, { opacity: 0.45 + 0.3 * f.tw }, t1, 0.35, "sine.inOut");
+        A(f.id, { opacity: 1 }, t1 + 0.35, Math.min(0.45, 15 - (t1 + 0.35)), "sine.inOut");
+      });
+      A("#camera", cam(1370, 650, 1.45), B - 0.05, 1.6, "power2.out");
+      A("#camera", cam(1372, 652, 1.5), 14.55, 0.45, "sine.inOut");
+      // Milo's reaction: startle -> wonder -> joy
+      sq(B, 1.08, 0.9, 0.07, "power2.out");
+      sq(B + 0.07, 0.96, 1.05, 0.15, "sine.out");
+      sq(B + 0.22, 1, 1, 0.2, "sine.inOut");
+      antennaWobble(B - 0.02, 14);
+      lids(B, -16, 0, 0.08, "power2.out");
+      A("#left-eye", { scale: 1.15 }, B + 0.02, 0.2, "back.out(2)");
+      A("#right-eye", { scale: 1.15 }, B + 0.02, 0.2, "back.out(2)");
+      look(B + 0.02, 6, -7, 0.2);
+      head(B + 0.02, 8, -4, 0.3, "power2.out");
+      brows(B + 0.02, -8, -4, 0.2);
+      mouth(B + 0.02, "gasp", 0.08);
+      rig(B + 0.02, -4, 0.4, "power2.out");
+      arms(B + 0.02, 18, -18, 0.3, "back.out(2)");
+      A("#body-rim", { opacity: 1 }, B + 0.05, 0.7, "power2.out");
+      A("#head-rim", { opacity: 1 }, B + 0.05, 0.7, "power2.out");
+      A("#chest-reflect", { opacity: 0.6 }, B + 0.15, 0.8, "power2.out");
+      A("#left-eye", { opacity: 0 }, 13.38, 0.1, "power1.in");
+      A("#right-eye", { opacity: 0 }, 13.38, 0.1, "power1.in");
+      A("#happy-eyes", { opacity: 1, scale: 1 }, 13.4, 0.2, "back.out(3)");
+      mouth(13.4, "smile", 0.12);
+      brows(13.4, -6, -10, 0.2);
+      A("#cheeks", { opacity: 0.85 }, 13.45, 0.3, "power2.out");
+      // two little hops of joy
+      sq(13.45, 1.08, 0.9, 0.1, "power2.in");
+      hop(13.55, 1250, 26, 0.26, { arms: [18, -18] });
+      hop(13.97, 1250, 22, 0.24, { arms: [18, -18], recover: true });
+      head(14.4, -8, 0, 0.5, "sine.inOut");
+      rig(14.4, 0, 0.5, "sine.inOut");
+      breathe(14.6, 15.0, 1, 0.02);
+      // a tiny end title
+      A("#title", { opacity: 0.92, y: 0 }, 13.75, 0.7, "power2.out");
+
+      if (ISSUES.length) console.error("[last-spark] timeline issues:\n" + ISSUES.join("\n"));
+
+      // Register AFTER all tweens are added
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

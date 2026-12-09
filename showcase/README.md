@@ -26,6 +26,21 @@ All 10 identical prompts live in [`benchmarks/prompts.json`](benchmarks/prompts.
 
 ---
 
+## Live Video & Character Animation A/B Renders (HyperFrames 1080p 30fps)
+
+### 2D Character Animation (`Claude Opus 5.5` Control vs `Claude Opus 5.5` + `pixar-story-spine`)
+![Opus 5.5 Pixar Animation Comparison](animation-benchmark/preview.gif)
+- Side-by-side MP4: [`animation-benchmark/comparison-side-by-side.mp4`](animation-benchmark/comparison-side-by-side.mp4)
+- Keyframes: [4.8s Trying](animation-benchmark/frame-02.png) · [8.0s Low Point](animation-benchmark/frame-03.png) · [11.2s Choice](animation-benchmark/frame-04.png) · [14.0s Resolution](animation-benchmark/frame-05.png)
+- HyperFrames Sources: [Baseline](animation-benchmark/baseline/index.html) · [With Skill](animation-benchmark/with-skill/index.html)
+
+### Product Launch Motion Graphics (Control vs `mrbeast-retention-script` + `steve-jobs-keynote`)
+![RelayNote Motion Graphics Comparison](video-benchmark/preview.gif)
+- Side-by-side MP4: [`video-benchmark/comparison-side-by-side.mp4`](video-benchmark/comparison-side-by-side.mp4)
+- HyperFrames Sources: [Baseline](video-benchmark/baseline/index.html) · [With Skill](video-benchmark/with-skill/index.html)
+
+---
+
 ## Visual A/B Comparisons (5 HTML/SVG Skills Rendered in Headless Chrome)
 
 ### 1. `steve-jobs-keynote` (RelayNote 5-Slide Product Launch)

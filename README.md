@@ -52,6 +52,30 @@ Every skill automatically responds in the user's language (English, Korean, Japa
 
 ---
 
+## Live Video & Animation A/B Demos (Same Model, Same Prompt)
+
+We ran independent Control vs. Treatment video renders using **HyperFrames** (`1920x1080`, `30fps`, `15s`) so you can see the difference in motion.
+
+### 1. 2D Character Animation Short (`Claude Opus 5.5` Control vs. `Claude Opus 5.5` + `pixar-story-spine`)
+Same model, same 15-second prompt (*"The Last Spark"* - Milo the lantern-bot crossing a rainy windowsill to save a wilted seedling).
+- **Left (Baseline)**: Static egg-bot with blank dot eyes, opening title interruption, dark ending with a preachy subtitle (`"A LIGHT WORTH SHARING"`), and zero sacrifice.
+- **Right (`pixar-story-spine`)**: Determined furrowed brows wrapping arms around his chest flame -> exhausted rain low point -> opening his hinged glass chest to give away his last ember -> empty chest illuminated by a radiant golden bloom and fireflies.
+
+![Opus 5.5 Pixar Animation Comparison](showcase/animation-benchmark/preview.gif)
+
+Watch full-resolution side-by-side MP4: [`comparison-side-by-side.mp4`](showcase/animation-benchmark/comparison-side-by-side.mp4) | Sources: [Baseline](showcase/animation-benchmark/baseline/index.html) · [With Skill](showcase/animation-benchmark/with-skill/index.html)
+
+### 2. Product Launch Motion Graphics (Control vs. `mrbeast-retention-script` + `steve-jobs-keynote`)
+Same 15-second RelayNote prompt.
+- **Left (Baseline)**: Stays on one dark navy card background across all 15 seconds; delays the core payoff until second 11.
+- **Right (`mrbeast-retention-script` + `steve-jobs-keynote`)**: Instant Frame-0 `45 MIN -> 3 MIN` hook, alternating Obsidian/Light 3-second pattern resets, animated audio-to-neural-engine SVG pipeline, and blocked-cloud enclave reveal.
+
+![RelayNote Motion Graphics Comparison](showcase/video-benchmark/preview.gif)
+
+Watch full-resolution side-by-side MP4: [`comparison-side-by-side.mp4`](showcase/video-benchmark/comparison-side-by-side.mp4) | Sources: [Baseline](showcase/video-benchmark/baseline/index.html) · [With Skill](showcase/video-benchmark/with-skill/index.html)
+
+---
+
 ## Real A/B Benchmark: All 10 Skills (Same Model, Same Prompt)
 
 We tested **all 10 skills** in independent Control (no skill) vs. Treatment (with skill) sessions using identical prompts. Full benchmark methodology, verifier outputs, and all 20 raw deliverables live in **[`showcase/README.md`](showcase/README.md)**.

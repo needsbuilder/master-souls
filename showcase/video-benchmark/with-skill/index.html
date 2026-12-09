@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>RelayNote - Field Audio to Daily Report in 8 Seconds</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #0b0c10;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0b0c10;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      /* Stage Themes: Theatrical Dark Obsidian <-> Light Editorial Alternation */
+      .stage-dark {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(ellipse 68% 58% at 50% 42%, rgba(0, 113, 227, 0.22) 0%, rgba(0, 113, 227, 0.05) 45%, rgba(11, 12, 16, 0) 76%),
+          #0b0c10;
+        color: #ffffff;
+        padding: 96px 144px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .stage-light {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(ellipse 75% 65% at 50% 0%, rgba(0, 113, 227, 0.06) 0%, rgba(245, 246, 248, 0) 65%),
+          #f5f6f8;
+        color: #0b0c10;
+        padding: 96px 144px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* Subtle architectural grid texture on dark stages */
+      .stage-grid-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 96px 96px;
+        mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 80%);
+      }
+
+      /* Subtle top chapter micro-bar (restrained keynote index) */
+      .beat-topbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 36px;
+      }
+
+      .beat-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .stage-dark .beat-tag {
+        color: #94a3b8;
+      }
+
+      .stage-light .beat-tag {
+        color: #475569;
+      }
+
+      .beat-tag-accent {
+        color: #3898ff;
+      }
+
+      .stage-light .beat-tag-accent {
+        color: #005cc5;
+      }
+
+      /* ================================================================
+         BEAT 1: 0.0s - 3.0s | DARK OBSIDIAN — 45 MIN -> 3 MIN HOOK
+         ================================================================ */
+      .b1-body {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 48px;
+      }
+
+      .b1-hero-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 48px;
+      }
+
+      .b1-metric-stage {
+        position: relative;
+        display: flex;
+        align-items: baseline;
+        gap: 44px;
+      }
+
+      .b1-old-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 16px;
+      }
+
+      .b1-old-num {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 176px;
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+        display: inline-block;
+      }
+
+      .b1-old-unit {
+        font-family: "Inter", sans-serif;
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #cbd5e1;
+        display: inline-block;
+      }
+
+      .b1-slash-svg {
+        position: absolute;
+        left: -18px;
+        top: 10px;
+        width: 470px;
+        height: 155px;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      .b1-arrow-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 84px;
+        height: 84px;
+      }
+
+      .b1-new-wrap {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 16px;
+      }
+
+      .b1-new-num {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 204px;
+        line-height: 0.88;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+        display: inline-block;
+      }
+
+      .b1-new-unit {
+        font-family: "Inter", sans-serif;
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #3898ff;
+        display: inline-block;
+      }
+
+      .b1-speed-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 28px;
+        border-radius: 999px;
+        background: #0071e3;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        box-shadow: 0 14px 40px rgba(0, 113, 227, 0.45);
+      }
+
+      .b1-svg-panel {
+        width: 100%;
+        height: 280px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 28px;
+        padding: 28px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .b1-caption-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .b1-headline {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #f8fafc;
+      }
+
+      .b1-sub {
+        margin: 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 500;
+        color: #cbd5e1;
+      }
+
+      /* ================================================================
+         BEAT 2: 3.0s - 6.2s | LIGHT EDITORIAL — WAVEFORM -> CHIP -> DOC
+         ================================================================ */
+      .b2-header {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-top: 8px;
+      }
+
+      .b2-title {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 62px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        color: #0b0c10;
+      }
+
+      .b2-title-accent {
+        color: #0071e3;
+      }
+
+      .b2-subtitle {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .b2-canvas-card {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 610px;
+        background: #ffffff;
+        border-radius: 32px;
+        border: 1px solid rgba(11, 12, 16, 0.08);
+        box-shadow:
+          0 24px 60px rgba(11, 12, 16, 0.07),
+          0 4px 14px rgba(11, 12, 16, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 28px;
+      }
+
+      .b2-footer {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .b2-step-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        font-weight: 600;
+        color: #334155;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .b2-step-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #0071e3;
+        display: inline-block;
+      }
+
+      /* ================================================================
+         BEAT 3: 6.2s - 9.2s | DARK OBSIDIAN — COLOSSAL 8 SEC SLAM
+         ================================================================ */
+      .b3-body {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 44px;
+      }
+
+      .b3-spotlight {
+        position: absolute;
+        width: 960px;
+        height: 540px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 113, 227, 0.34) 0%, rgba(0, 113, 227, 0.08) 45%, rgba(0, 113, 227, 0) 72%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .b3-colossal-wrap {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .b3-colossal-num {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 248px;
+        line-height: 0.86;
+        letter-spacing: -0.045em;
+        color: #ffffff;
+        display: inline-block;
+        min-width: 190px;
+        text-align: right;
+      }
+
+      .b3-colossal-unit {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 164px;
+        line-height: 0.88;
+        letter-spacing: -0.03em;
+        color: #3898ff;
+        display: inline-block;
+      }
+
+      .b3-beam-card {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 210px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 26px;
+        padding: 26px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .b3-human-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .b3-human-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+        background: rgba(0, 113, 227, 0.22);
+        border: 1px solid rgba(56, 152, 255, 0.55);
+        padding: 10px 22px;
+        border-radius: 12px;
+      }
+
+      .b3-human-text {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #e2e8f0;
+      }
+
+      /* ================================================================
+         BEAT 4: 9.2s - 12.4s | LIGHT EDITORIAL — LOCAL ENCLAVE VS CLOUD
+         ================================================================ */
+      .b4-header {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+
+      .b4-title {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 58px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        color: #0b0c10;
+      }
+
+      .b4-sub {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .b4-bento {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 616px;
+        display: grid;
+        grid-template-columns: 1.95fr 0.95fr;
+        gap: 28px;
+      }
+
+      .b4-diagram-tile {
+        background: #ffffff;
+        border-radius: 32px;
+        border: 1px solid rgba(11, 12, 16, 0.08);
+        box-shadow:
+          0 24px 60px rgba(11, 12, 16, 0.07),
+          0 4px 12px rgba(11, 12, 16, 0.03);
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .b4-anchor-tile {
+        background:
+          radial-gradient(ellipse 90% 60% at 50% 10%, rgba(0, 113, 227, 0.25) 0%, rgba(11, 12, 16, 0) 70%),
+          #0b0c10;
+        color: #ffffff;
+        border-radius: 32px;
+        padding: 48px 44px;
+        box-shadow: 0 24px 60px rgba(11, 12, 16, 0.16);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .b4-anchor-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #3898ff;
+        text-transform: uppercase;
+      }
+
+      .b4-anchor-stat-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .b4-anchor-num {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 132px;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+      }
+
+      .b4-anchor-label {
+        font-family: "Inter", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #cbd5e1;
+      }
+
+      .b4-anchor-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .b4-anchor-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .b4-anchor-meta-line {
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .b4-anchor-meta-sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 500;
+        color: #94a3b8;
+      }
+
+      .b4-footer {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .b4-whisper {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #0b0c10;
+      }
+
+      .b4-whisper-muted {
+        margin: 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        font-weight: 600;
+        color: #475569;
+      }
+
+      /* ================================================================
+         BEAT 5: 12.4s - 15.0s | DARK OBSIDIAN — CLIMAX REVEAL & HOLD
+         ================================================================ */
+      .b5-stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(ellipse 62% 58% at 50% 45%, rgba(0, 113, 227, 0.3) 0%, rgba(0, 113, 227, 0.08) 42%, rgba(11, 12, 16, 0) 74%),
+          #0b0c10;
+        color: #ffffff;
+        padding: 96px 144px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 36px;
+      }
+
+      .b5-ring-glow {
+        position: absolute;
+        width: 780px;
+        height: 780px;
+        border-radius: 50%;
+        border: 1px solid rgba(56, 152, 255, 0.16);
+        pointer-events: none;
+      }
+
+      .b5-mark-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 34px;
+      }
+
+      .b5-logo-svg {
+        width: 132px;
+        height: 132px;
+        display: block;
+      }
+
+      .b5-wordmark {
+        margin: 0;
+        font-family: "Outfit", sans-serif;
+        font-size: 132px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+      }
+
+      .b5-price-pill {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 44px;
+        border-radius: 999px;
+        background: #0071e3;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        box-shadow:
+          0 18px 50px rgba(0, 113, 227, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .b5-tagline {
+        position: relative;
+        z-index: 2;
+        margin: 4px 0 0 0;
+        font-family: "Inter", sans-serif;
+        font-size: 46px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #e2e8f0;
+      }
+
+      .b5-spec-strip {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        margin-top: 8px;
+      }
+
+      .b5-spec-item {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 600;
+        color: #94a3b8;
+        letter-spacing: 0.04em;
+      }
+
+      .b5-spec-sep {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #3898ff;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="15"
+    >
+      <!-- ============================================================
+           BEAT 1 (0.0s - 3.0s): DARK OBSIDIAN — FRAME-0 INSTANT HOOK
+           45 MIN -> 3 MIN + 15x shrinking proportional bar
+           ============================================================ -->
+      <section id="beat-1" class="clip" data-start="0" data-duration="3.0" data-track-index="0">
+        <div id="b1-inner" class="stage-dark">
+          <div class="stage-grid-overlay"></div>
+
+          <div class="beat-topbar">
+            <span class="beat-tag">01 / <span class="beat-tag-accent">FIELD TIME RECLAIMED</span></span>
+            <span class="beat-tag">RELAYNOTE · OFFLINE VOICE-TO-DOC</span>
+          </div>
+
+          <div class="b1-body">
+            <div class="b1-hero-row">
+              <div class="b1-metric-stage">
+                <div id="b1-old-wrap" class="b1-old-wrap">
+                  <span id="b1-old-num" class="b1-old-num">45</span>
+                  <span class="b1-old-unit">MIN</span>
+                  <svg class="b1-slash-svg" viewBox="0 0 470 155" fill="none">
+                    <line
+                      id="b1-slash-line"
+                      x1="12"
+                      y1="138"
+                      x2="442"
+                      y2="20"
+                      stroke="#EF4444"
+                      stroke-width="16"
+                      stroke-linecap="round"
+                      stroke-dasharray="460"
+                      stroke-dashoffset="460"
+                    />
+                  </svg>
+                </div>
+
+                <div id="b1-arrow" class="b1-arrow-wrap">
+                  <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+                    <path
+                      d="M12 36H58M58 36L38 16M58 36L38 56"
+                      stroke="#3898FF"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <div id="b1-new-wrap" class="b1-new-wrap">
+                  <span id="b1-new-num" class="b1-new-num">3</span>
+                  <span class="b1-new-unit">MIN</span>
+                </div>
+              </div>
+
+              <div id="b1-badge" class="b1-speed-badge">15x FASTER</div>
+            </div>
+
+            <div id="b1-bar-panel" class="b1-svg-panel">
+              <svg viewBox="0 0 1560 220" width="100%" height="220" fill="none">
+                <!-- Scale header -->
+                <text x="0" y="24" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600" letter-spacing="2">
+                  DAILY REPORT DURATION SCALE
+                </text>
+                <text x="1560" y="24" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600">
+                  45 MIN MANUAL TYPING -> 3 MIN RELAYNOTE
+                </text>
+
+                <clipPath id="b1-track-clip">
+                  <rect x="0" y="54" width="1560" height="72" rx="18" />
+                </clipPath>
+
+                <!-- Background track -->
+                <rect x="0" y="54" width="1560" height="72" rx="18" fill="#181C26" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+
+                <!-- Ghost reference bar (old 45 min outline) -->
+                <rect id="b1-bar-ghost" x="0" y="54" width="1560" height="72" rx="18" fill="rgba(239, 68, 68, 0.18)" />
+
+                <!-- Live proportional animated fill bar -->
+                <g clip-path="url(#b1-track-clip)">
+                  <rect id="b1-bar-live" x="0" y="54" width="1560" height="72" rx="18" fill="#EF4444" />
+                </g>
+
+                <!-- Crisp 3-min snap highlight overlay -->
+                <rect id="b1-bar-hero" x="0" y="54" width="104" height="72" rx="18" fill="#0071E3" />
+
+                <!-- Threshold marker at 3 MIN (104px = 3/45 of 1560) -->
+                <g id="b1-threshold">
+                  <line x1="104" y1="44" x2="104" y2="146" stroke="#3898FF" stroke-width="3" stroke-dasharray="6 4" />
+                  <rect x="122" y="64" width="248" height="52" rx="12" fill="rgba(0, 113, 227, 0.22)" stroke="#3898FF" stroke-width="1.5" />
+                  <text x="246" y="97" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+                    42 MIN SAVED / DAY
+                  </text>
+                </g>
+
+                <!-- Axis ticks -->
+                <line x1="0" y1="154" x2="0" y2="168" stroke="#64748B" stroke-width="2" />
+                <text x="0" y="196" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600">0 MIN</text>
+
+                <line x1="104" y1="154" x2="104" y2="168" stroke="#3898FF" stroke-width="3" />
+                <text x="104" y="196" text-anchor="middle" fill="#3898FF" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700">3 MIN</text>
+
+                <line x1="520" y1="154" x2="520" y2="168" stroke="#475569" stroke-width="2" />
+                <text x="520" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="500">15 MIN</text>
+
+                <line x1="1040" y1="154" x2="1040" y2="168" stroke="#475569" stroke-width="2" />
+                <text x="1040" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="500">30 MIN</text>
+
+                <line x1="1558" y1="154" x2="1558" y2="168" stroke="#64748B" stroke-width="2" />
+                <text x="1560" y="196" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600">45 MIN</text>
+              </svg>
+            </div>
+          </div>
+
+          <div id="b1-footer" class="b1-caption-row">
+            <h2 class="b1-headline">Daily field reports.</h2>
+            <p class="b1-sub">From 45 minutes of evening paperwork to 3 minutes flat.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           BEAT 2 (3.0s - 6.2s): LIGHT EDITORIAL — WAVEFORM -> CHIP -> DOC
+           Bespoke 55%+ Animated SVG Pipeline Centerpiece
+           ============================================================ -->
+      <section id="beat-2" class="clip" data-start="3.0" data-duration="3.2" data-track-index="0">
+        <div id="b2-inner" class="stage-light">
+          <div class="beat-topbar">
+            <span class="beat-tag">02 / <span class="beat-tag-accent">ON-DEVICE VOICE PIPELINE</span></span>
+            <span class="beat-tag">NOISY JOB-SITE ENGINE</span>
+          </div>
+
+          <div id="b2-header" class="b2-header">
+            <h2 class="b2-title">Job-site noise in. <span class="b2-title-accent">Clean report out.</span></h2>
+            <p class="b2-subtitle">Runs locally on phone silicon.</p>
+          </div>
+
+          <div id="b2-card" class="b2-canvas-card">
+            <svg viewBox="0 0 1580 560" width="100%" height="560" fill="none">
+              <defs>
+                <linearGradient id="b2-chip-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#171A24" />
+                  <stop offset="100%" stop-color="#0B0C10" />
+                </linearGradient>
+                <linearGradient id="b2-pipe-blue" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#94A3B8" />
+                  <stop offset="50%" stop-color="#0071E3" />
+                  <stop offset="100%" stop-color="#3898FF" />
+                </linearGradient>
+              </defs>
+
+              <!-- STAGE 1: NOISY ACOUSTIC WAVEFORM PANEL (LEFT) -->
+              <g id="b2-wave-panel">
+                <rect x="18" y="64" width="446" height="432" rx="28" fill="#F5F6F8" stroke="#E2E8F0" stroke-width="2" />
+                <text x="52" y="114" fill="#475569" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.5">
+                  INPUT · 88 dB SITE NOISE
+                </text>
+                <text x="52" y="152" fill="#0B0C10" font-family="Inter, sans-serif" font-size="28" font-weight="800">
+                  60 MIN NOISY AUDIO
+                </text>
+
+                <!-- Center baseline -->
+                <line x1="52" y1="296" x2="430" y2="296" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6" />
+
+                <!-- 22 Deterministic Acoustic Waveform Bars -->
+                <g id="b2-wave-bars">
+                  <rect class="wf-bar" x="56" y="246" width="10" height="100" rx="5" fill="#475569" />
+                  <rect class="wf-bar" x="73" y="210" width="10" height="172" rx="5" fill="#0B0C10" />
+                  <rect class="wf-bar" x="90" y="256" width="10" height="80" rx="5" fill="#64748B" />
+                  <rect class="wf-bar" x="107" y="192" width="10" height="208" rx="5" fill="#0071E3" />
+                  <rect class="wf-bar" x="124" y="232" width="10" height="128" rx="5" fill="#0B0C10" />
+                  <rect class="wf-bar" x="141" y="178" width="10" height="236" rx="5" fill="#0071E3" />
+                  <rect class="wf-bar" x="158" y="220" width="10" height="152" rx="5" fill="#334155" />
+                  <rect class="wf-bar" x="175" y="186" width="10" height="220" rx="5" fill="#0B0C10" />
+                  <rect class="wf-bar" x="192" y="242" width="10" height="108" rx="5" fill="#64748B" />
+                  <rect class="wf-bar" x="209" y="198" width="10" height="196" rx="5" fill="#0071E3" />
+                  <rect class="wf-bar" x="226" y="228" width="10" height="136" rx="5" fill="#0B0C10" />
+                  <rect class="wf-bar" x="243" y="172" width="10" height="248" rx="5" fill="#0071E3" />
+                  <rect class="wf-bar" x="260" y="218" width="10" height="156" rx="5" fill="#334155" />
+                  <rect class="wf-bar" x="277" y="250" width="10" height="92" rx="5" fill="#64748B" />
+                  <rect class="wf-bar" x="294" y="190" width="10" height="212" rx="5" fill="#0071E3" />
+                  <rect class="wf-bar" x="311" y="224" width="10" height="144" rx="5" fill="#0B0C10" />
+                  <rect class="wf-bar" x="328" y="204" width="10" height="184" rx="5" fill="#334155" />
+                  <rect class="wf-bar" x="345" y="240" width="10" height="112" rx="5" fill="#64748B" />
+                  <rect class="wf-bar" x="362" y="196" width="10" height="200" rx="5" fill="#0071E3" />
+                  <rect class="wf-bar" x="379" y="230" width="10" height="132" rx="5" fill="#0B0C10" />
+                  <rect class="wf-bar" x="396" y="212" width="10" height="168" rx="5" fill="#334155" />
+                  <rect class="wf-bar" x="413" y="252" width="10" height="88" rx="5" fill="#64748B" />
+                </g>
+
+                <!-- Bottom audio tags -->
+                <rect x="52" y="434" width="178" height="36" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                <text x="141" y="458" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">
+                  DIESEL + WIND
+                </text>
+                <rect x="244" y="434" width="186" height="36" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                <text x="337" y="458" text-anchor="middle" fill="#0071E3" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">
+                  VOICE ISOLATED
+                </text>
+              </g>
+
+              <!-- FLOW CONDUIT 1: WAVEFORM -> CHIP -->
+              <g id="b2-conduit-1">
+                <line x1="464" y1="280" x2="588" y2="280" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="10 8" />
+                <line id="b2-flow-1" x1="464" y1="280" x2="588" y2="280" stroke="#0071E3" stroke-width="5" stroke-dasharray="124" stroke-dashoffset="124" />
+                <circle id="b2-packet-1" cx="468" cy="280" r="9" fill="#0071E3" />
+                <polygon points="586,271 602,280 586,289" fill="#0071E3" />
+              </g>
+
+              <!-- STAGE 2: DARK OBSIDIAN ON-DEVICE NEURAL ENGINE PILL (CENTER) -->
+              <g id="b2-chip">
+                <!-- Precision silicon pin leads -->
+                <g stroke="#94A3B8" stroke-width="4" stroke-linecap="round">
+                  <line x1="654" y1="126" x2="654" y2="154" />
+                  <line x1="696" y1="126" x2="696" y2="154" />
+                  <line x1="738" y1="126" x2="738" y2="154" />
+                  <line x1="780" y1="126" x2="780" y2="154" />
+                  <line x1="822" y1="126" x2="822" y2="154" />
+                  <line x1="864" y1="126" x2="864" y2="154" />
+                  <line x1="906" y1="126" x2="906" y2="154" />
+
+                  <line x1="654" y1="406" x2="654" y2="434" />
+                  <line x1="696" y1="406" x2="696" y2="434" />
+                  <line x1="738" y1="406" x2="738" y2="434" />
+                  <line x1="780" y1="406" x2="780" y2="434" />
+                  <line x1="822" y1="406" x2="822" y2="434" />
+                  <line x1="864" y1="406" x2="864" y2="434" />
+                  <line x1="906" y1="406" x2="906" y2="434" />
+                </g>
+
+                <!-- Outer chip chassis -->
+                <rect x="606" y="150" width="348" height="260" rx="34" fill="url(#b2-chip-grad)" stroke="#0071E3" stroke-width="3" />
+                <!-- Inner subtle bezel -->
+                <rect x="622" y="166" width="316" height="228" rx="24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+
+                <!-- Core pulse rings -->
+                <circle id="b2-core-ring" cx="780" cy="242" r="36" fill="none" stroke="#3898FF" stroke-width="3" />
+                <circle cx="780" cy="242" r="24" fill="rgba(0, 113, 227, 0.28)" stroke="#3898FF" stroke-width="2.5" />
+                <!-- Crisp wave icon inside core -->
+                <path d="M766 242H772L776 230L782 254L787 236L790 242H795" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <text x="780" y="316" text-anchor="middle" fill="#3898FF" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="2">
+                  ON-DEVICE
+                </text>
+                <text x="780" y="348" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.3">
+                  NEURAL ENGINE
+                </text>
+                <text x="780" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">
+                  DENOISE · TRANSCRIBE · FORMAT
+                </text>
+              </g>
+
+              <!-- FLOW CONDUIT 2: CHIP -> STRUCTURED DOC -->
+              <g id="b2-conduit-2">
+                <line x1="958" y1="280" x2="1082" y2="280" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="10 8" />
+                <line id="b2-flow-2" x1="958" y1="280" x2="1082" y2="280" stroke="#0071E3" stroke-width="5" stroke-dasharray="124" stroke-dashoffset="124" />
+                <circle id="b2-packet-2" cx="962" cy="280" r="9" fill="#0071E3" />
+                <polygon points="1080,271 1096,280 1080,289" fill="#0071E3" />
+              </g>
+
+              <!-- STAGE 3: STRUCTURED FIELD REPORT CARD (RIGHT) -->
+              <g id="b2-doc-card">
+                <rect x="1104" y="64" width="458" height="432" rx="28" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2.5" />
+                <!-- Header band -->
+                <rect x="1106" y="66" width="454" height="86" rx="26" fill="#0B0C10" />
+                <rect x="1106" y="122" width="454" height="30" fill="#0B0C10" />
+                <text x="1138" y="106" fill="#3898FF" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" letter-spacing="1.5">
+                  STRUCTURED REPORT · #408
+                </text>
+                <text x="1138" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="24" font-weight="800">
+                  Substation B · Daily Log
+                </text>
+
+                <!-- Structured row 1 -->
+                <g id="b2-doc-r1">
+                  <rect x="1136" y="176" width="394" height="74" rx="14" fill="#F5F6F8" />
+                  <circle cx="1166" cy="213" r="14" fill="#0071E3" />
+                  <path d="M1160 213L1164.5 217.5L1173 208.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="1194" y="206" fill="#0B0C10" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+                    Turbine #4 Bearing Check
+                  </text>
+                  <text x="1194" y="232" fill="#475569" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500">
+                    Torque 142 Nm · Temp 61 C (OK)
+                  </text>
+                </g>
+
+                <!-- Structured row 2 -->
+                <g id="b2-doc-r2">
+                  <rect x="1136" y="266" width="394" height="74" rx="14" fill="#F5F6F8" />
+                  <circle cx="1166" cy="303" r="14" fill="#0071E3" />
+                  <path d="M1160 303L1164.5 307.5L1173 298.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="1194" y="296" fill="#0B0C10" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+                    Intake Valve Gasket Swapped
+                  </text>
+                  <text x="1194" y="322" fill="#475569" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500">
+                    Part #VG-882 · Pressure Verified
+                  </text>
+                </g>
+
+                <!-- Structured row 3 -->
+                <g id="b2-doc-r3">
+                  <rect x="1136" y="356" width="394" height="74" rx="14" fill="#F5F6F8" />
+                  <circle cx="1166" cy="393" r="14" fill="#10B981" />
+                  <path d="M1160 393L1164.5 397.5L1173 388.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="1194" y="386" fill="#0B0C10" font-family="Inter, sans-serif" font-size="20" font-weight="700">
+                    Sign-Off Ready (PDF + CSV)
+                  </text>
+                  <text x="1194" y="412" fill="#475569" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500">
+                    Action items &amp; timestamps auto-filed
+                  </text>
+                </g>
+
+                <!-- Ready stamp -->
+                <text x="1526" y="468" text-anchor="end" fill="#0071E3" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">
+                  SAVED LOCALLY · READY TO SEND
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="b2-footer" class="b2-footer">
+            <span class="b2-step-label"><span class="b2-step-dot"></span>Filters 88 dB generators &amp; wind</span>
+            <span class="b2-step-label"><span class="b2-step-dot"></span>Extracts part numbers &amp; torque specs</span>
+            <span class="b2-step-label"><span class="b2-step-dot"></span>Exports structured PDF instantly</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           BEAT 3 (6.2s - 9.2s): DARK OBSIDIAN — COLOSSAL 8 SEC SLAM
+           ============================================================ -->
+      <section id="beat-3" class="clip" data-start="6.2" data-duration="3.0" data-track-index="0">
+        <div id="b3-inner" class="stage-dark">
+          <div class="stage-grid-overlay"></div>
+
+          <div class="beat-topbar">
+            <span class="beat-tag">03 / <span class="beat-tag-accent">TRANSCRIPTION VELOCITY</span></span>
+            <span class="beat-tag">450x REAL-TIME ON-DEVICE</span>
+          </div>
+
+          <div class="b3-body">
+            <div id="b3-glow" class="b3-spotlight"></div>
+
+            <div id="b3-hero" class="b3-colossal-wrap">
+              <span id="b3-num" class="b3-colossal-num">8</span>
+              <span class="b3-colossal-unit">SEC</span>
+            </div>
+
+            <div id="b3-beam-card" class="b3-beam-card">
+              <svg viewBox="0 0 1540 156" width="100%" height="156" fill="none">
+                <defs>
+                  <linearGradient id="b3-beam-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0052A8" />
+                    <stop offset="72%" stop-color="#0071E3" />
+                    <stop offset="100%" stop-color="#60B5FF" />
+                  </linearGradient>
+                </defs>
+
+                <text x="0" y="24" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600" letter-spacing="1.5">
+                  60-MINUTE SITE RECORDING · FULL TRANSCRIPTION SWEEP
+                </text>
+                <text id="b3-telemetry" x="1540" y="24" text-anchor="end" fill="#3898FF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">
+                  8.0s · COMPLETE
+                </text>
+
+                <!-- Beam track -->
+                <rect x="0" y="50" width="1540" height="36" rx="18" fill="#171B26" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+
+                <!-- Razor-sharp animated sweep beam -->
+                <rect id="b3-beam-fill" x="0" y="50" width="1540" height="36" rx="18" fill="url(#b3-beam-grad)" />
+
+                <!-- Glowing leading tip -->
+                <rect id="b3-beam-tip" x="1518" y="44" width="22" height="48" rx="11" fill="#FFFFFF" />
+
+                <!-- Ticks -->
+                <text x="0" y="128" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="17" font-weight="600">0 MIN</text>
+                <text x="385" y="128" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500">15 MIN</text>
+                <text x="770" y="128" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500">30 MIN</text>
+                <text x="1155" y="128" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="17" font-weight="500">45 MIN</text>
+                <text x="1540" y="128" text-anchor="end" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">60 MIN DONE</text>
+              </svg>
+            </div>
+
+            <div id="b3-human" class="b3-human-row">
+              <span class="b3-human-pill">60 min audio</span>
+              <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+                <path d="M2 12H32M32 12L22 3M32 12L22 21" stroke="#3898FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <p class="b3-human-text">transcribed before you start the truck.</p>
+            </div>
+          </div>
+
+          <div class="beat-topbar">
+            <span class="beat-tag">ZERO UPLOAD WAIT</span>
+            <span class="beat-tag">ZERO CELL SIGNAL REQUIRED</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           BEAT 4 (9.2s - 12.4s): LIGHT EDITORIAL — LOCAL ENCLAVE VS BLOCKED CLOUD
+           Bespoke 65% SVG Boundary Animation + Dark Obsidian 0 KB Tile
+           ============================================================ -->
+      <section id="beat-4" class="clip" data-start="9.2" data-duration="3.2" data-track-index="0">
+        <div id="b4-inner" class="stage-light">
+          <div class="beat-topbar">
+            <span class="beat-tag">04 / <span class="beat-tag-accent">AIR-GAPPED ARCHITECTURE</span></span>
+            <span class="beat-tag">OFFLINE-FIRST SECURITY</span>
+          </div>
+
+          <div id="b4-header" class="b4-header">
+            <h2 class="b4-title">Your audio never leaves your device.</h2>
+            <p class="b4-sub">Built for basements, rigs &amp; restricted sites.</p>
+          </div>
+
+          <div class="b4-bento">
+            <!-- LEFT 67%: BESPOKE ANIMATED BOUNDARY SVG -->
+            <div id="b4-diagram" class="b4-diagram-tile">
+              <svg viewBox="0 0 1000 540" width="100%" height="540" fill="none">
+                <!-- LOCAL DEVICE ENCLAVE ZONE -->
+                <g id="b4-local-zone">
+                  <rect x="16" y="34" width="500" height="472" rx="30" fill="#F5F6F8" stroke="#0071E3" stroke-width="3" />
+                  <!-- Top status pill inside local zone -->
+                  <rect x="42" y="62" width="236" height="40" rx="20" fill="#0B0C10" />
+                  <circle id="b4-status-dot" cx="66" cy="82" r="7" fill="#10B981" />
+                  <text x="86" y="88" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.2">
+                    LOCAL DEVICE
+                  </text>
+                  <text x="490" y="88" text-anchor="end" fill="#005CC5" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">
+                    SECURE ENCLAVE
+                  </text>
+
+                  <!-- Internal Closed-Loop Flow Track -->
+                  <rect x="66" y="142" width="400" height="252" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+
+                  <!-- Internal loop path (Audio -> AI -> Doc -> Vault) -->
+                  <path
+                    id="b4-loop-track"
+                    d="M152 214 H382 Q406 214 406 238 V302 Q406 326 382 326 H152 Q128 326 128 302 V238 Q128 214 152 214 Z"
+                    stroke="#0071E3"
+                    stroke-width="4"
+                    stroke-dasharray="10 8"
+                    fill="none"
+                  />
+
+                  <!-- Animated pulse packets circulating inside local device -->
+                  <circle id="b4-pulse-1" cx="152" cy="214" r="11" fill="#10B981" />
+                  <circle id="b4-pulse-2" cx="382" cy="326" r="11" fill="#0071E3" />
+
+                  <!-- Node 1: Mic / Audio -->
+                  <rect x="90" y="176" width="144" height="74" rx="16" fill="#0B0C10" />
+                  <text x="162" y="208" text-anchor="middle" fill="#3898FF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">
+                    AUDIO
+                  </text>
+                  <text x="162" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">
+                    60m Capture
+                  </text>
+
+                  <!-- Node 2: Neural Core -->
+                  <rect x="300" y="176" width="144" height="74" rx="16" fill="#005CC5" />
+                  <text x="372" y="208" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">
+                    NPU CORE
+                  </text>
+                  <text x="372" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">
+                    8s Transcribe
+                  </text>
+
+                  <!-- Node 3: Local Encrypted Doc -->
+                  <rect x="194" y="290" width="146" height="74" rx="16" fill="#0B0C10" />
+                  <text x="267" y="322" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">
+                    STORAGE
+                  </text>
+                  <text x="267" y="346" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">
+                    Report Vault
+                  </text>
+
+                  <!-- Local verified footer -->
+                  <text x="266" y="454" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="22" font-weight="700">
+                    100% Processing Contained Locally
+                  </text>
+                  <text x="266" y="482" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">
+                    AIRPLANE MODE VERIFIED · ZERO LATENCY
+                  </text>
+                </g>
+
+                <!-- ANIMATED FIREWALL BARRIER SLAMMING DOWN -->
+                <g id="b4-firewall">
+                  <line
+                    id="b4-wall-line"
+                    x1="628"
+                    y1="26"
+                    x2="628"
+                    y2="514"
+                    stroke="#DC2626"
+                    stroke-width="7"
+                    stroke-dasharray="16 12"
+                    stroke-linecap="round"
+                  />
+                  <!-- Shield badge in center of firewall -->
+                  <g id="b4-wall-badge">
+                    <rect x="546" y="226" width="164" height="88" rx="18" fill="#B91C1C" />
+                    <text x="628" y="262" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="17" font-weight="800" letter-spacing="1.2">
+                      BLOCKED
+                    </text>
+                    <text x="628" y="290" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">
+                      0 KB OUT
+                    </text>
+                  </g>
+                </g>
+
+                <!-- DIMMED CROSSED-OUT CLOUD ZONE (RIGHT) -->
+                <g id="b4-cloud-zone">
+                  <rect x="742" y="102" width="236" height="336" rx="28" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 8" />
+                  <!-- Cloud vector icon -->
+                  <path
+                    d="M812 288H910C931 288 948 271 948 250C948 231 934 215 916 212C911 182 885 160 854 160C822 160 796 184 792 215C775 219 762 234 762 252C762 272 778 288 798 288H812Z"
+                    fill="#E2E8F0"
+                    stroke="#94A3B8"
+                    stroke-width="4"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Bold crimson cross-out over cloud -->
+                  <line
+                    id="b4-cloud-x1"
+                    x1="782"
+                    y1="156"
+                    x2="938"
+                    y2="306"
+                    stroke="#DC2626"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="220"
+                    stroke-dashoffset="220"
+                  />
+                  <line
+                    id="b4-cloud-x2"
+                    x1="938"
+                    y1="156"
+                    x2="782"
+                    y2="306"
+                    stroke="#DC2626"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="220"
+                    stroke-dashoffset="220"
+                  />
+                  <text x="860" y="362" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="24" font-weight="800" letter-spacing="1">
+                    CLOUD
+                  </text>
+                  <text x="860" y="394" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">
+                    NO UPLOAD · NO API
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- RIGHT 33%: DARK OBSIDIAN 0 KB ANCHOR TILE -->
+            <div id="b4-anchor" class="b4-anchor-tile">
+              <div class="b4-anchor-kicker">DATA EGRESS</div>
+              <div class="b4-anchor-stat-wrap">
+                <div class="b4-anchor-num">0 KB</div>
+                <div class="b4-anchor-label">Uploaded to Cloud</div>
+              </div>
+              <div class="b4-anchor-divider"></div>
+              <div class="b4-anchor-meta">
+                <div class="b4-anchor-meta-line">Works 100% offline.</div>
+                <div class="b4-anchor-meta-sub">Zero servers · Zero leaks</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="b4-footer" class="b4-footer">
+            <p class="b4-whisper">Zero cloud upload. Works offline.</p>
+            <p class="b4-whisper-muted">COMPLIANT FOR DEFENSE · ENERGY · INFRASTRUCTURE</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           BEAT 5 (12.4s - 15.0s): DARK OBSIDIAN — CLIMAX REVEAL & HOLD
+           Lands cleanly by 13.6s, crisp punchy hold to 15.0s
+           ============================================================ -->
+      <section id="beat-5" class="clip" data-start="12.4" data-duration="2.6" data-track-index="0">
+        <div id="b5-inner" class="b5-stage">
+          <div class="stage-grid-overlay"></div>
+          <div id="b5-ring" class="b5-ring-glow"></div>
+
+          <div id="b5-brand-row" class="b5-mark-row">
+            <!-- Bespoke Luminous RelayNote Geometric Mark -->
+            <svg id="b5-logo" class="b5-logo-svg" viewBox="0 0 132 132" fill="none">
+              <defs>
+                <linearGradient id="b5-mark-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E88FF" />
+                  <stop offset="100%" stop-color="#0055B8" />
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="124" height="124" rx="30" fill="url(#b5-mark-bg)" />
+              <rect x="6" y="6" width="120" height="120" rx="28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+              <!-- Acoustic bars morphing into structured doc lines -->
+              <rect x="30" y="48" width="11" height="36" rx="5.5" fill="#FFFFFF" />
+              <rect x="48" y="30" width="11" height="72" rx="5.5" fill="#FFFFFF" />
+              <rect x="66" y="42" width="11" height="48" rx="5.5" fill="#BFDBFE" />
+              <!-- Clean structured document lines -->
+              <rect x="86" y="42" width="18" height="9" rx="4.5" fill="#FFFFFF" />
+              <rect x="86" y="61" width="18" height="9" rx="4.5" fill="#FFFFFF" />
+              <rect x="86" y="80" width="12" height="9" rx="4.5" fill="#BFDBFE" />
+            </svg>
+
+            <h1 id="b5-wordmark" class="b5-wordmark">RelayNote</h1>
+          </div>
+
+          <div id="b5-price" class="b5-price-pill">$12 / month</div>
+
+          <p id="b5-tagline" class="b5-tagline">Speak on site. Home on time.</p>
+
+          <div id="b5-specs" class="b5-spec-strip">
+            <span class="b5-spec-item">60 MIN IN 8 SEC</span>
+            <span class="b5-spec-sep"></span>
+            <span class="b5-spec-item">45 MIN -> 3 MIN</span>
+            <span class="b5-spec-sep"></span>
+            <span class="b5-spec-item">0 KB CLOUD UPLOAD</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // ================================================================
+      // BEAT 1 (0.0s - 3.0s): FRAME-0 INSTANT HOOK — 45 MIN -> 3 MIN
+      // ================================================================
+      // Frame 0 starts ALREADY hot & legible (zero slow fade-in from black!)
+      tl.fromTo(
+        "#b1-old-wrap",
+        { scale: 1.06, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" },
+        0
+      );
+      tl.fromTo(
+        "#b1-bar-panel",
+        { y: 12, opacity: 1 },
+        { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" },
+        0
+      );
+      tl.fromTo(
+        "#b1-footer",
+        { y: 10, opacity: 1 },
+        { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" },
+        0
+      );
+
+      // Hide future Beat-1 reveal elements cleanly until slash hit
+      tl.fromTo(
+        "#b1-arrow",
+        { x: -24, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" },
+        0.72
+      );
+      tl.fromTo(
+        "#b1-new-wrap",
+        { scale: 1.24, y: 18, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.6)" },
+        0.82
+      );
+      tl.fromTo(
+        "#b1-badge",
+        { scale: 0.78, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.8)" },
+        1.15
+      );
+      tl.fromTo(
+        "#b1-bar-hero",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.25, ease: "power2.out" },
+        1.18
+      );
+      tl.fromTo(
+        "#b1-threshold",
+        { x: -16, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" },
+        1.32
+      );
+
+      // Slash across 45 MIN at 0.42s, then dim it to villain background status
+      tl.fromTo(
+        "#b1-slash-line",
+        { strokeDashoffset: 460 },
+        { strokeDashoffset: 0, duration: 0.32, ease: "power4.inOut" },
+        0.42
+      );
+      tl.fromTo(
+        "#b1-old-wrap",
+        { opacity: 1, scale: 1 },
+        { opacity: 0.42, scale: 0.92, duration: 0.35, ease: "power2.out", immediateRender: false },
+        0.78
+      );
+
+      // Proportional bar shrinks 15x (from 100% -> 6.67% = 3/45)
+      tl.fromTo(
+        "#b1-bar-live",
+        { scaleX: 1, svgOrigin: "0 90" },
+        { scaleX: 0.0667, svgOrigin: "0 90", duration: 0.72, ease: "expo.inOut" },
+        0.82
+      );
+      tl.fromTo(
+        "#b1-bar-live",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false },
+        1.55
+      );
+      tl.fromTo(
+        "#b1-bar-ghost",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "power2.out" },
+        0.85
+      );
+
+      // ================================================================
+      // BEAT 2 (3.0s - 6.2s): WAVEFORM -> ON-DEVICE NEURAL ENGINE -> DOC
+      // ================================================================
+      tl.fromTo(
+        "#b2-header",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" },
+        3.02
+      );
+      tl.fromTo(
+        "#b2-card",
+        { y: 26, scale: 0.98, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "power3.out" },
+        3.06
+      );
+      tl.fromTo(
+        "#b2-wave-panel",
+        { x: -24, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.38, ease: "power3.out" },
+        3.12
+      );
+
+      // Deterministic oscillating acoustic waveform bars (finite cycles, zero repeat:-1)
+      const wfBars = document.querySelectorAll(".wf-bar");
+      wfBars.forEach((bar, i) => {
+        const minS = 0.42 + ((i * 19) % 30) / 100;
+        const maxS = 0.92 + ((i * 13) % 24) / 100;
+        tl.fromTo(
+          bar,
+          { scaleY: minS, transformOrigin: "50% 50%" },
+          {
+            scaleY: maxS,
+            transformOrigin: "50% 50%",
+            duration: 0.24,
+            repeat: 9,
+            yoyo: true,
+            ease: "sine.inOut",
+          },
+          3.15 + (i % 6) * 0.04
+        );
+      });
+
+      // Signal sweeps from waveform into chip
+      tl.fromTo(
+        "#b2-flow-1",
+        { strokeDashoffset: 124 },
+        { strokeDashoffset: 0, duration: 0.42, ease: "power2.inOut" },
+        3.52
+      );
+      tl.fromTo(
+        "#b2-packet-1",
+        { x: 0, opacity: 0 },
+        { x: 118, opacity: 1, duration: 0.48, ease: "power2.inOut" },
+        3.54
+      );
+      tl.fromTo(
+        "#b2-packet-1",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.14, immediateRender: false },
+        4.04
+      );
+
+      // On-device neural chip pops & pulses
+      tl.fromTo(
+        "#b2-chip",
+        { scale: 0.88, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.5)", svgOrigin: "780 280" },
+        3.62
+      );
+      tl.fromTo(
+        "#b2-core-ring",
+        { scale: 0.88, opacity: 0.95, svgOrigin: "780 242" },
+        {
+          scale: 1.38,
+          opacity: 0.15,
+          svgOrigin: "780 242",
+          duration: 0.46,
+          repeat: 3,
+          yoyo: true,
+          ease: "sine.inOut",
+        },
+        3.95
+      );
+
+      // Processed stream snaps out to Field Report Card
+      tl.fromTo(
+        "#b2-flow-2",
+        { strokeDashoffset: 124 },
+        { strokeDashoffset: 0, duration: 0.38, ease: "power2.inOut" },
+        4.15
+      );
+      tl.fromTo(
+        "#b2-packet-2",
+        { x: 0, opacity: 0 },
+        { x: 118, opacity: 1, duration: 0.44, ease: "power2.inOut" },
+        4.18
+      );
+      tl.fromTo(
+        "#b2-packet-2",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.14, immediateRender: false },
+        4.64
+      );
+
+      tl.fromTo(
+        "#b2-doc-card",
+        { x: 34, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+        4.22
+      );
+      tl.fromTo(
+        "#b2-doc-r1",
+        { x: 18, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.26, ease: "power2.out" },
+        4.4
+      );
+      tl.fromTo(
+        "#b2-doc-r2",
+        { x: 18, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.26, ease: "power2.out" },
+        4.54
+      );
+      tl.fromTo(
+        "#b2-doc-r3",
+        { x: 18, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.26, ease: "power2.out" },
+        4.68
+      );
+      tl.fromTo(
+        "#b2-footer",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.32, ease: "power2.out" },
+        4.52
+      );
+
+      // ================================================================
+      // BEAT 3 (6.2s - 9.2s): COLOSSAL 8 SEC SLAM + PROGRESS BEAM SWEEP
+      // ================================================================
+      tl.fromTo(
+        "#b3-glow",
+        { scale: 0.65, opacity: 0 },
+        { scale: 1.05, opacity: 1, duration: 0.65, ease: "power3.out" },
+        6.22
+      );
+      tl.fromTo(
+        "#b3-hero",
+        { scale: 1.24, y: 20, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, duration: 0.44, ease: "expo.out" },
+        6.22
+      );
+
+      // Seek-safe deterministic count-up 0 -> 8 + telemetry 0.0s -> 8.0s
+      const b3NumEl = document.getElementById("b3-num");
+      const b3TelEl = document.getElementById("b3-telemetry");
+      const b3Counter = { val: 0 };
+      tl.fromTo(
+        b3Counter,
+        { val: 0 },
+        {
+          val: 8,
+          duration: 0.92,
+          ease: "power3.out",
+          onUpdate: () => {
+            const v = b3Counter.val;
+            b3NumEl.textContent = String(Math.min(8, Math.max(1, Math.round(v))));
+            b3TelEl.textContent =
+              v >= 7.95 ? "8.0s · COMPLETE" : v.toFixed(1) + "s · TRANSCRIBING";
+          },
+        },
+        6.35
+      );
+
+      // Razor-sharp horizontal progress beam sweep
+      tl.fromTo(
+        "#b3-beam-card",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" },
+        6.32
+      );
+      tl.fromTo(
+        "#b3-beam-fill",
+        { scaleX: 0.01, svgOrigin: "0 68" },
+        { scaleX: 1, svgOrigin: "0 68", duration: 0.96, ease: "power3.inOut" },
+        6.45
+      );
+      tl.fromTo(
+        "#b3-beam-tip",
+        { x: -1518, opacity: 1 },
+        { x: 0, opacity: 1, duration: 0.96, ease: "power3.inOut" },
+        6.45
+      );
+      tl.fromTo(
+        "#b3-beam-tip",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.26, immediateRender: false },
+        7.45
+      );
+      tl.fromTo(
+        "#b3-human",
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+        7.15
+      );
+
+      // ================================================================
+      // BEAT 4 (9.2s - 12.4s): LOCAL ENCLAVE VS BLOCKED CLOUD + 0 KB TILE
+      // ================================================================
+      tl.fromTo(
+        "#b4-header",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" },
+        9.22
+      );
+      tl.fromTo(
+        "#b4-diagram",
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+        9.28
+      );
+      tl.fromTo(
+        "#b4-anchor",
+        { x: 32, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+        9.42
+      );
+
+      // Local enclave pulses circling deterministically inside LOCAL DEVICE
+      tl.fromTo(
+        "#b4-pulse-1",
+        { x: 0, y: 0 },
+        { x: 230, y: 0, duration: 0.62, ease: "sine.inOut", repeat: 3, yoyo: true },
+        9.45
+      );
+      tl.fromTo(
+        "#b4-pulse-2",
+        { x: 0, y: 0 },
+        { x: -230, y: 0, duration: 0.62, ease: "sine.inOut", repeat: 3, yoyo: true },
+        9.45
+      );
+      tl.fromTo(
+        "#b4-status-dot",
+        { scale: 0.85, svgOrigin: "66 82" },
+        { scale: 1.25, svgOrigin: "66 82", duration: 0.4, repeat: 5, yoyo: true, ease: "sine.inOut" },
+        9.45
+      );
+
+      // Firewall slams down dramatically at 9.75s
+      tl.fromTo(
+        "#b4-wall-line",
+        { scaleY: 0, svgOrigin: "628 26" },
+        { scaleY: 1, svgOrigin: "628 26", duration: 0.38, ease: "expo.out" },
+        9.72
+      );
+      tl.fromTo(
+        "#b4-wall-badge",
+        { scale: 1.32, opacity: 0, svgOrigin: "628 270" },
+        { scale: 1, opacity: 1, svgOrigin: "628 270", duration: 0.34, ease: "back.out(1.7)" },
+        9.92
+      );
+
+      // Dim and cross out the CLOUD icon
+      tl.fromTo(
+        "#b4-cloud-zone",
+        { opacity: 1 },
+        { opacity: 0.58, duration: 0.36, ease: "power2.out" },
+        10.05
+      );
+      tl.fromTo(
+        "#b4-cloud-x1",
+        { strokeDashoffset: 220 },
+        { strokeDashoffset: 0, duration: 0.26, ease: "power3.out" },
+        10.12
+      );
+      tl.fromTo(
+        "#b4-cloud-x2",
+        { strokeDashoffset: 220 },
+        { strokeDashoffset: 0, duration: 0.26, ease: "power3.out" },
+        10.28
+      );
+      tl.fromTo(
+        "#b4-footer",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" },
+        10.25
+      );
+
+      // ================================================================
+      // BEAT 5 (12.4s - 15.0s): CLIMAX REVEAL & ABRUPT HIGH-ENERGY HOLD
+      // Lands cleanly by 13.4s, holds crisp and bright to 15.0s
+      // ================================================================
+      tl.fromTo(
+        "#b5-ring",
+        { scale: 0.72, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" },
+        12.42
+      );
+      tl.fromTo(
+        "#b5-logo",
+        { scale: 0.72, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.6)" },
+        12.42
+      );
+      tl.fromTo(
+        "#b5-wordmark",
+        { x: 28, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" },
+        12.46
+      );
+      tl.fromTo(
+        "#b5-price",
+        { scale: 0.84, y: 18, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.7)" },
+        12.64
+      );
+      tl.fromTo(
+        "#b5-tagline",
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+        12.78
+      );
+      tl.fromTo(
+        "#b5-specs",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.32, ease: "power2.out" },
+        13.02
+      );
+
+      // Register timeline AFTER all tweens are added
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

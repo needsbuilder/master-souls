@@ -5,3 +5,9 @@ dist/
 tmp/
 .env
 .env.*
+showcase/animation-benchmark/baseline.mp4
+showcase/animation-benchmark/with-skill.mp4
+showcase/animation-benchmark/threads-comparison-4x5.mp4
+showcase/animation-benchmark/threads-preview-frame.png
+showcase/video-benchmark/baseline.mp4
+showcase/video-benchmark/with-skill.mp4

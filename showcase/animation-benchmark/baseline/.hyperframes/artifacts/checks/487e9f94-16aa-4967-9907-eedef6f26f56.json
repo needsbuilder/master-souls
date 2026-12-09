@@ -1,0 +1,3352 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 757 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ybg/projects/products/master-souls/showcase/animation-benchmark/baseline/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 72,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#moonhaze",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1194.75,
+          "top": -98.94,
+          "right": 1909.1,
+          "bottom": 431.72,
+          "width": 714.35,
+          "height": 530.66
+        },
+        "containerSelector": "#glass",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 123.23,
+          "top": 23.52,
+          "right": 1796.85,
+          "bottom": 697.05,
+          "width": 1673.62,
+          "height": 673.53
+        },
+        "overflow": {
+          "right": 112.25,
+          "top": 122.46
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1194.75,
+          "y": -98.94,
+          "width": 714.35,
+          "height": 530.66
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 14.167,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          0.833,
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#skyline > div:nth-of-type(9)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1798.89,
+          "top": 483.76,
+          "right": 2008.09,
+          "bottom": 697.05,
+          "width": 209.2,
+          "height": 213.28
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 88.09
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1798.89,
+          "y": 483.76,
+          "width": 209.2,
+          "height": 213.28
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 14.167,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          0.833,
+          4.167,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1631.9,
+          "top": -27.85,
+          "right": 1645.24,
+          "bottom": 27.76,
+          "width": 13.34,
+          "height": 55.61
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 27.85
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1631.9,
+          "y": -27.85,
+          "width": 13.34,
+          "height": 55.61
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 0.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(15)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1226.91,
+          "top": -60.24,
+          "right": 1248.6,
+          "bottom": 41.33,
+          "width": 21.69,
+          "height": 101.57
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 60.24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1226.91,
+          "y": -60.24,
+          "width": 21.69,
+          "height": 101.57
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 2.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.833,
+          2.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(23)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1712.12,
+          "top": -34.04,
+          "right": 1728.6,
+          "bottom": 37.6,
+          "width": 16.49,
+          "height": 71.64
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 34.04
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1712.12,
+          "y": -34.04,
+          "width": 16.49,
+          "height": 71.64
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.833,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(62)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1502.62,
+          "top": -74.68,
+          "right": 1526.14,
+          "bottom": 34.96,
+          "width": 23.53,
+          "height": 109.64
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 74.68
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1502.62,
+          "y": -74.68,
+          "width": 23.53,
+          "height": 109.64
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 0.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(68)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 934.32,
+          "top": 1011.47,
+          "right": 955.77,
+          "bottom": 1108.17,
+          "width": 21.45,
+          "height": 96.7
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 28.17
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 934.32,
+          "y": 1011.47,
+          "width": 21.45,
+          "height": 96.7
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 0.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(93)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 364.06,
+          "top": -62.34,
+          "right": 383.29,
+          "bottom": 25.26,
+          "width": 19.23,
+          "height": 87.6
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 62.34
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 364.06,
+          "y": -62.34,
+          "width": 19.23,
+          "height": 87.6
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 0.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(111)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 946.91,
+          "top": -28,
+          "right": 970.46,
+          "bottom": 80.68,
+          "width": 23.55,
+          "height": 108.68
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 946.91,
+          "y": -28,
+          "width": 23.55,
+          "height": 108.68
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 7.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.833,
+          7.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.833,
+        "selector": "#rainRot > div:nth-of-type(147)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1660.9,
+          "top": 1044.06,
+          "right": 1678.86,
+          "bottom": 1124.66,
+          "width": 17.96,
+          "height": 80.6
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 44.66
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1660.9,
+          "y": 1044.06,
+          "width": 17.96,
+          "height": 80.6
+        },
+        "firstSeen": 0.833,
+        "lastSeen": 4.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.833,
+          4.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#rainRot > div:nth-of-type(30)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1742.53,
+          "top": 1170.21,
+          "right": 1770.91,
+          "bottom": 1304.56,
+          "width": 28.38,
+          "height": 134.35
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -307.76,
+          "top": -671.18,
+          "right": 2581.69,
+          "bottom": 1178.82,
+          "width": 2889.45,
+          "height": 1850
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1742.53,
+          "y": 1170.21,
+          "width": 28.38,
+          "height": 134.35
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 2.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#glass",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 120.16,
+          "top": -155.38,
+          "right": 2153.76,
+          "bottom": 663.02,
+          "width": 2033.6,
+          "height": 818.4
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 233.76,
+          "top": 155.38
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120.16,
+          "y": -155.38,
+          "width": 2033.6,
+          "height": 818.4
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#skyline > div:nth-of-type(8)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1849.96,
+          "top": 370.38,
+          "right": 2120.28,
+          "bottom": 663.02,
+          "width": 270.32,
+          "height": 292.64
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 200.28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1849.96,
+          "y": 370.38,
+          "width": 270.32,
+          "height": 292.64
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 2.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#rainRot > div:nth-of-type(18)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1363.98,
+          "top": 1065.26,
+          "right": 1389.24,
+          "bottom": 1179.1,
+          "width": 25.26,
+          "height": 113.83
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 99.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1363.98,
+          "y": 1065.26,
+          "width": 25.26,
+          "height": 113.83
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 2.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#rainRot > div:nth-of-type(19)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1484.79,
+          "top": 1079.79,
+          "right": 1498.3,
+          "bottom": 1142.15,
+          "width": 13.51,
+          "height": 62.36
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 62.15
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1484.79,
+          "y": 1079.79,
+          "width": 13.51,
+          "height": 62.36
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 2.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#rainRot > div:nth-of-type(72)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1338.77,
+          "top": 1079.2,
+          "right": 1360.14,
+          "bottom": 1172.37,
+          "width": 21.37,
+          "height": 93.17
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 92.37
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1338.77,
+          "y": 1079.2,
+          "width": 21.37,
+          "height": 93.17
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 2.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#rainRot > div:nth-of-type(135)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 201.48,
+          "top": -29.57,
+          "right": 223.3,
+          "bottom": 69.54,
+          "width": 21.83,
+          "height": 99.11
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 29.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 201.48,
+          "y": -29.57,
+          "width": 21.83,
+          "height": 99.11
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 5.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          5.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#rainRot > div:nth-of-type(146)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1489.52,
+          "top": -81.39,
+          "right": 1512.87,
+          "bottom": 26.22,
+          "width": 23.35,
+          "height": 107.61
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 81.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1489.52,
+          "y": -81.39,
+          "width": 23.35,
+          "height": 107.61
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 5.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          5.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#world > div:nth-of-type(4)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 82.96,
+          "top": -204.98,
+          "right": 125.12,
+          "bottom": 712.62,
+          "width": 42.16,
+          "height": 917.6
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 204.98
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 82.96,
+          "y": -204.98,
+          "width": 42.16,
+          "height": 917.6
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 5.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          5.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#world > div:nth-of-type(6)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1115.88,
+          "top": -155.38,
+          "right": 1158.04,
+          "bottom": 663.02,
+          "width": 42.16,
+          "height": 818.4
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 155.38
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1115.88,
+          "y": -155.38,
+          "width": 42.16,
+          "height": 818.4
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#world > div:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 120.16,
+          "top": 231.5,
+          "right": 2153.76,
+          "bottom": 263.74,
+          "width": 2033.6,
+          "height": 32.24
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 233.76
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120.16,
+          "y": 231.5,
+          "width": 2033.6,
+          "height": 32.24
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#world > div:nth-of-type(8)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 82.96,
+          "top": 655.58,
+          "right": 2190.96,
+          "bottom": 717.58,
+          "width": 2108,
+          "height": 62
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 270.96
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 82.96,
+          "y": 655.58,
+          "width": 2108,
+          "height": 62
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#sillTop",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 8.56,
+          "top": 712.62,
+          "right": 2265.36,
+          "bottom": 801.9,
+          "width": 2256.8,
+          "height": 89.28
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 345.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 8.56,
+          "y": 712.62,
+          "width": 2256.8,
+          "height": 89.28
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#sillLip",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -8.8,
+          "top": 794.46,
+          "right": 2282.72,
+          "bottom": 811.82,
+          "width": 2291.52,
+          "height": 17.36
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 362.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -8.8,
+          "y": 794.46,
+          "width": 2291.52,
+          "height": 17.36
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.5,
+        "selector": "#sillFront",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -8.8,
+          "top": 809.34,
+          "right": 2282.72,
+          "bottom": 1134.22,
+          "width": 2291.52,
+          "height": 324.88
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 362.72,
+          "bottom": 54.22
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -8.8,
+          "y": 809.34,
+          "width": 2291.52,
+          "height": 324.88
+        },
+        "firstSeen": 2.5,
+        "lastSeen": 14.167,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.5,
+          4.167,
+          5.833,
+          7.5,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(48)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1711.93,
+          "top": 1413.31,
+          "right": 1742.8,
+          "bottom": 1546.29,
+          "width": 30.88,
+          "height": 132.98
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -1761.88,
+          "top": -1304.59,
+          "right": 2529.19,
+          "bottom": 1442.81,
+          "width": 4291.07,
+          "height": 2747.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1711.93,
+          "y": 1413.31,
+          "width": 30.88,
+          "height": 132.98
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(57)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1945.63,
+          "top": 1519.95,
+          "right": 1981.5,
+          "bottom": 1685.21,
+          "width": 35.87,
+          "height": 165.26
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -1761.88,
+          "top": -1304.59,
+          "right": 2529.19,
+          "bottom": 1442.81,
+          "width": 4291.07,
+          "height": 2747.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1945.63,
+          "y": 1519.95,
+          "width": 35.87,
+          "height": 165.26
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(77)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -1039.69,
+          "top": -1422.03,
+          "right": -1002.87,
+          "bottom": -1254.85,
+          "width": 36.82,
+          "height": 167.18
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -1761.88,
+          "top": -1304.59,
+          "right": 2529.19,
+          "bottom": 1442.81,
+          "width": 4291.07,
+          "height": 2747.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1039.69,
+          "y": -1422.03,
+          "width": 36.82,
+          "height": 167.18
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#skyline > div:nth-of-type(4)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -98.82,
+          "top": 240.37,
+          "right": 228.97,
+          "bottom": 676.8,
+          "width": 327.79,
+          "height": 436.44
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 98.82
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -98.82,
+          "y": 240.37,
+          "width": 327.79,
+          "height": 436.44
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(30)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1597.37,
+          "top": -187.45,
+          "right": 1639.52,
+          "bottom": 12.07,
+          "width": 42.15,
+          "height": 199.52
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 187.45
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1597.37,
+          "y": -187.45,
+          "width": 42.15,
+          "height": 199.52
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(32)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 35.19,
+          "top": -79.08,
+          "right": 70.8,
+          "bottom": 77.43,
+          "width": 35.61,
+          "height": 156.51
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 79.08
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 35.19,
+          "y": -79.08,
+          "width": 35.61,
+          "height": 156.51
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(37)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 315.4,
+          "top": 1010.28,
+          "right": 337.93,
+          "bottom": 1115.54,
+          "width": 22.53,
+          "height": 105.26
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 35.54
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 315.4,
+          "y": 1010.28,
+          "width": 22.53,
+          "height": 105.26
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 12.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(44)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 181.28,
+          "top": -128.56,
+          "right": 214.84,
+          "bottom": 20.59,
+          "width": 33.56,
+          "height": 149.15
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 128.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 181.28,
+          "y": -128.56,
+          "width": 33.56,
+          "height": 149.15
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(53)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 419.72,
+          "top": -118.69,
+          "right": 450.89,
+          "bottom": 19.56,
+          "width": 31.17,
+          "height": 138.25
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 118.69
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 419.72,
+          "y": -118.69,
+          "width": 31.17,
+          "height": 138.25
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(94)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1091.97,
+          "top": 1028.17,
+          "right": 1114.85,
+          "bottom": 1135.23,
+          "width": 22.88,
+          "height": 107.07
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 55.23
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1091.97,
+          "y": 1028.17,
+          "width": 22.88,
+          "height": 107.07
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#rainRot > div:nth-of-type(96)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1658.41,
+          "top": 1049.24,
+          "right": 1687.15,
+          "bottom": 1174.84,
+          "width": 28.74,
+          "height": 125.6
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 94.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1658.41,
+          "y": 1049.24,
+          "width": 28.74,
+          "height": 125.6
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#world > div:nth-of-type(5)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1886.32,
+          "top": -612.25,
+          "right": 1948.93,
+          "bottom": 750.46,
+          "width": 62.61,
+          "height": 1362.71
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 28.93,
+          "top": 612.25
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1886.32,
+          "y": -612.25,
+          "width": 62.61,
+          "height": 1362.71
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          9.167,
+          10.833,
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#puddleHi",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -95.13,
+          "top": 824.12,
+          "right": 162.68,
+          "bottom": 835.17,
+          "width": 257.81,
+          "height": 11.05
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 95.13
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -95.13,
+          "y": 824.12,
+          "width": 257.81,
+          "height": 11.05
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.167,
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 4.167,
+        "selector": "#ring2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -50.69,
+          "top": 823.02,
+          "right": 210.31,
+          "bottom": 869.42,
+          "width": 261,
+          "height": 46.4
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 50.69
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -50.69,
+          "y": 823.02,
+          "width": 261,
+          "height": 46.4
+        },
+        "firstSeen": 4.167,
+        "lastSeen": 4.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#rainRot > div:nth-of-type(147)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 2380.13,
+          "top": 1160.31,
+          "right": 2406.52,
+          "bottom": 1278.79,
+          "width": 26.39,
+          "height": 118.47
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -379.19,
+          "top": -1058.95,
+          "right": 3116.12,
+          "bottom": 1178.95,
+          "width": 3495.31,
+          "height": 2237.91
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2380.13,
+          "y": 1160.31,
+          "width": 26.39,
+          "height": 118.47
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#skyline > div:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1875.47,
+          "top": 231,
+          "right": 2215.97,
+          "bottom": 555,
+          "width": 340.5,
+          "height": 324
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 295.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1875.47,
+          "y": 231,
+          "width": 340.5,
+          "height": 324
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 7.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5.833,
+          7.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#bokehLayer > div:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1910.2,
+          "top": 149.88,
+          "right": 1960.4,
+          "bottom": 200.09,
+          "width": 50.2,
+          "height": 50.2
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 40.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1910.2,
+          "y": 149.88,
+          "width": 50.2,
+          "height": 50.2
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#rainRot > div:nth-of-type(104)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 975.81,
+          "top": -118.51,
+          "right": 1005.38,
+          "bottom": 13.33,
+          "width": 29.57,
+          "height": 131.84
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 118.51
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 975.81,
+          "y": -118.51,
+          "width": 29.57,
+          "height": 131.84
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 5.833,
+        "selector": "#rainRot > div:nth-of-type(115)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1629.95,
+          "top": 1042.28,
+          "right": 1646.87,
+          "bottom": 1120.66,
+          "width": 16.92,
+          "height": 78.38
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 40.66
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1629.95,
+          "y": 1042.28,
+          "width": 16.92,
+          "height": 78.38
+        },
+        "firstSeen": 5.833,
+        "lastSeen": 5.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#rainRot > div:nth-of-type(38)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 2593.88,
+          "top": 1316.53,
+          "right": 2633.89,
+          "bottom": 1497.22,
+          "width": 40.01,
+          "height": 180.69
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -891.04,
+          "top": -1421.86,
+          "right": 3417.97,
+          "bottom": 1337.03,
+          "width": 4309.01,
+          "height": 2758.89
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2593.88,
+          "y": 1316.53,
+          "width": 40.01,
+          "height": 180.69
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 7.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#rainRot > div:nth-of-type(86)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 2744.03,
+          "top": 1393.8,
+          "right": 2768.24,
+          "bottom": 1499.81,
+          "width": 24.21,
+          "height": 106.01
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -891.04,
+          "top": -1421.86,
+          "right": 3417.97,
+          "bottom": 1337.03,
+          "width": 4309.01,
+          "height": 2758.89
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2744.03,
+          "y": 1393.8,
+          "width": 24.21,
+          "height": 106.01
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 7.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#rainRot > div:nth-of-type(98)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -362.85,
+          "top": -1569.24,
+          "right": -321.33,
+          "bottom": -1376.02,
+          "width": 41.51,
+          "height": 193.21
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -891.04,
+          "top": -1421.86,
+          "right": 3417.97,
+          "bottom": 1337.03,
+          "width": 4309.01,
+          "height": 2758.89
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -362.85,
+          "y": -1569.24,
+          "width": 41.51,
+          "height": 193.21
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 7.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#skyline > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -289.86,
+          "top": 369.95,
+          "right": 87.37,
+          "bottom": 567.82,
+          "width": 377.24,
+          "height": 197.86
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 289.86
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -289.86,
+          "y": 369.95,
+          "width": 377.24,
+          "height": 197.86
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#rainRot > div:nth-of-type(9)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 645.67,
+          "top": 957.86,
+          "right": 678.69,
+          "bottom": 1111,
+          "width": 33.01,
+          "height": 153.14
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 31
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 645.67,
+          "y": 957.86,
+          "width": 33.01,
+          "height": 153.14
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 7.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#rainRot > div:nth-of-type(123)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1484.16,
+          "top": -131.56,
+          "right": 1520.44,
+          "bottom": 34.44,
+          "width": 36.28,
+          "height": 166
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 131.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1484.16,
+          "y": -131.56,
+          "width": 36.28,
+          "height": 166
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 7.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.5,
+        "selector": "#rainRot > div:nth-of-type(137)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 567.91,
+          "top": -72.19,
+          "right": 591.62,
+          "bottom": 28.48,
+          "width": 23.72,
+          "height": 100.68
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 72.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 567.91,
+          "y": -72.19,
+          "width": 23.72,
+          "height": 100.68
+        },
+        "firstSeen": 7.5,
+        "lastSeen": 7.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#skyline > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -241.53,
+          "top": 232.38,
+          "right": 61.69,
+          "bottom": 600.15,
+          "width": 303.22,
+          "height": 367.77
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 241.53
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -241.53,
+          "y": 232.38,
+          "width": 303.22,
+          "height": 367.77
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 12.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.167,
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#rainRot > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1117.76,
+          "top": -52.18,
+          "right": 1132.11,
+          "bottom": 12.99,
+          "width": 14.35,
+          "height": 65.18
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 52.18
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1117.76,
+          "y": -52.18,
+          "width": 14.35,
+          "height": 65.18
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#rainRot > div:nth-of-type(57)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1793.81,
+          "top": 1073.6,
+          "right": 1823.05,
+          "bottom": 1208.31,
+          "width": 29.24,
+          "height": 134.71
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 128.31
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1793.81,
+          "y": 1073.6,
+          "width": 29.24,
+          "height": 134.71
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#rainRot > div:nth-of-type(122)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 975.27,
+          "top": -45.74,
+          "right": 1006.52,
+          "bottom": 93.62,
+          "width": 31.25,
+          "height": 139.35
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 45.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 975.27,
+          "y": -45.74,
+          "width": 31.25,
+          "height": 139.35
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 10.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.167,
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 9.167,
+        "selector": "#rainRot > div:nth-of-type(129)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1918.62,
+          "top": 554.44,
+          "right": 1948.37,
+          "bottom": 692.08,
+          "width": 29.75,
+          "height": 137.64
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 28.37
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1918.62,
+          "y": 554.44,
+          "width": 29.75,
+          "height": 137.64
+        },
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#rainRot > div:nth-of-type(51)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1549.44,
+          "top": 1403.44,
+          "right": 1583.04,
+          "bottom": 1557.68,
+          "width": 33.61,
+          "height": 154.23
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -1731.8,
+          "top": -1222.65,
+          "right": 2272.42,
+          "bottom": 1341.1,
+          "width": 4004.22,
+          "height": 2563.75
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1549.44,
+          "y": 1403.44,
+          "width": 33.61,
+          "height": 154.23
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#rainRot > div:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1186.22,
+          "top": 1047.53,
+          "right": 1207.57,
+          "bottom": 1147.44,
+          "width": 21.35,
+          "height": 99.91
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 67.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1186.22,
+          "y": 1047.53,
+          "width": 21.35,
+          "height": 99.91
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#rainRot > div:nth-of-type(39)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 754.87,
+          "top": 983.1,
+          "right": 783.93,
+          "bottom": 1115.35,
+          "width": 29.05,
+          "height": 132.25
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 35.35
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 754.87,
+          "y": 983.1,
+          "width": 29.05,
+          "height": 132.25
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#rainRot > div:nth-of-type(107)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1025.51,
+          "top": 1040.14,
+          "right": 1047.94,
+          "bottom": 1137.02,
+          "width": 22.43,
+          "height": 96.88
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 57.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1025.51,
+          "y": 1040.14,
+          "width": 22.43,
+          "height": 96.88
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#rainRot > div:nth-of-type(116)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1515.76,
+          "top": 983.95,
+          "right": 1544.51,
+          "bottom": 1109.64,
+          "width": 28.74,
+          "height": 125.7
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 29.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1515.76,
+          "y": 983.95,
+          "width": 28.74,
+          "height": 125.7
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#rainRot > div:nth-of-type(90)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1766.18,
+          "top": 1257.12,
+          "right": 1792.35,
+          "bottom": 1373.01,
+          "width": 26.17,
+          "height": 115.88
+        },
+        "containerSelector": "#rainRot",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -1012.64,
+          "top": -793.04,
+          "right": 2203.04,
+          "bottom": 1265.84,
+          "width": 3215.68,
+          "height": 2058.87
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1766.18,
+          "y": 1257.12,
+          "width": 26.17,
+          "height": 115.88
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#bokehLayer > div:nth-of-type(11)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -34.19,
+          "top": 289.59,
+          "right": 18.51,
+          "bottom": 342.29,
+          "width": 52.7,
+          "height": 52.7
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 34.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -34.19,
+          "y": 289.59,
+          "width": 52.7,
+          "height": 52.7
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#rainRot > div:nth-of-type(27)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 794.98,
+          "top": -49.92,
+          "right": 821.24,
+          "bottom": 69.89,
+          "width": 26.26,
+          "height": 119.81
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 49.92
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 794.98,
+          "y": -49.92,
+          "width": 26.26,
+          "height": 119.81
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#rainRot > div:nth-of-type(50)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 553.59,
+          "top": 1069.4,
+          "right": 580.66,
+          "bottom": 1195.89,
+          "width": 27.07,
+          "height": 126.48
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 115.89
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 553.59,
+          "y": 1069.4,
+          "width": 27.07,
+          "height": 126.48
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#rainRot > div:nth-of-type(74)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 420.29,
+          "top": -29.9,
+          "right": 444.31,
+          "bottom": 73.83,
+          "width": 24.01,
+          "height": 103.73
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 29.9
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 420.29,
+          "y": -29.9,
+          "width": 24.01,
+          "height": 103.73
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#rainRot > div:nth-of-type(102)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 95.02,
+          "top": 993.54,
+          "right": 125.32,
+          "bottom": 1132.39,
+          "width": 30.31,
+          "height": 138.84
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 52.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 95.02,
+          "y": 993.54,
+          "width": 30.31,
+          "height": 138.84
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 12.5,
+        "selector": "#rainRot > div:nth-of-type(126)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1871.51,
+          "top": -50.46,
+          "right": 1900.4,
+          "bottom": 78.98,
+          "width": 28.89,
+          "height": 129.44
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 50.46
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1871.51,
+          "y": -50.46,
+          "width": 28.89,
+          "height": 129.44
+        },
+        "firstSeen": 12.5,
+        "lastSeen": 14.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.5,
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 14.167,
+        "selector": "#rainRot > div:nth-of-type(75)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 854.22,
+          "top": 1006.35,
+          "right": 876.89,
+          "bottom": 1107.3,
+          "width": 22.67,
+          "height": 100.95
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 27.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 854.22,
+          "y": 1006.35,
+          "width": 22.67,
+          "height": 100.95
+        },
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 14.167,
+        "selector": "#rainRot > div:nth-of-type(131)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1672.39,
+          "top": 991.64,
+          "right": 1698.58,
+          "bottom": 1115.46,
+          "width": 26.18,
+          "height": 123.82
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 35.46
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1672.39,
+          "y": 991.64,
+          "width": 26.18,
+          "height": 123.82
+        },
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 14.167,
+        "selector": "#rainRot > div:nth-of-type(132)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 493.05,
+          "top": -43.62,
+          "right": 509.61,
+          "bottom": 28.4,
+          "width": 16.56,
+          "height": 72.02
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 43.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 493.05,
+          "y": -43.62,
+          "width": 16.56,
+          "height": 72.02
+        },
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 14.167,
+        "selector": "#rainRot > div:nth-of-type(150)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1174.65,
+          "top": 1006.8,
+          "right": 1197.53,
+          "bottom": 1108.9,
+          "width": 22.88,
+          "height": 102.1
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 28.9
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1174.65,
+          "y": 1006.8,
+          "width": 22.88,
+          "height": 102.1
+        },
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      }
+    ],
+    "duration": 15,
+    "samples": [
+      0.833,
+      2.5,
+      4.167,
+      5.833,
+      7.5,
+      9.167,
+      10.833,
+      12.5,
+      14.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 72,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.833,
+      4.167,
+      7.5,
+      10.833,
+      14.167
+    ],
+    "checked": 3,
+    "passed": 3
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 120
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
