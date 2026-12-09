@@ -52,11 +52,11 @@ Every skill automatically responds in the user's language (English, Korean, Japa
 
 ---
 
-## Real A/B Benchmark: Before vs After (Same Model, Same Prompt)
+## Real A/B Benchmark: All 10 Skills (Same Model, Same Prompt)
 
-We tested **all 10 skills** in independent Control (no skill) vs. Treatment (with skill) sessions using identical prompts. See the complete 10-skill report, verifier logs, and all 20 raw deliverables in **[`showcase/README.md`](showcase/README.md)**.
+We tested **all 10 skills** in independent Control (no skill) vs. Treatment (with skill) sessions using identical prompts. Full benchmark methodology, verifier outputs, and all 20 raw deliverables live in **[`showcase/README.md`](showcase/README.md)**.
 
-### Visual Proof (Rendered in Headless Chrome)
+### Visual & Document Skills (5 / 5 Rendered in Headless Chrome)
 
 #### 1. `steve-jobs-keynote` - **-68% text bloat** (Baseline FAIL: 91.8 avg words/slide -> With-Skill PASS: 29.4 avg words/slide)
 | Baseline (No Skill) | With `steve-jobs-keynote` |
@@ -68,24 +68,32 @@ We tested **all 10 skills** in independent Control (no skill) vs. Treatment (wit
 | :---: | :---: |
 | ![McKinsey Baseline](showcase/assets/mckinsey-deck-baseline.png) | ![McKinsey With Skill](showcase/assets/mckinsey-deck-with-skill.png) |
 
-#### 3. `dieter-rams-ui` - Deletes fake sidebar, 4 KPI cards & pill clutter; exposes all controls + 5 logs cleanly in one calm sheet
+#### 3. `dieter-rams-ui` - Deletes fake sidebar, 4 KPI cards & pill clutter; fits all controls + 5 logs cleanly in one calm sheet
 | Baseline (No Skill) | With `dieter-rams-ui` |
 | :---: | :---: |
 | ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
 
-#### 4. `amazon-6pager` & `edward-tufte-charts` - Automated Verifier Results
-- **`amazon-6pager`**: Baseline **FAIL** (`39.5%` bullet ratio across 17 bullets, 1 weasel word) -> With-Skill **PASS** (`0.0%` bullets across 33 narrative paragraphs, `0` weasel words).
-- **`edward-tufte-charts`**: Baseline **FAIL** (`6` SVG/integrity violations) -> With-Skill **PASS** (`0` violations across 7 SVGs, <=1 focal hue, direct labels & `Lie Factor = 1.00`).
+#### 4. `amazon-6pager` - Baseline FAIL (**39.5% bullets**, 1 weasel word) -> With-Skill PASS (**0.0% bullets**, 33 prose paragraphs, 0 weasel words)
+| Baseline (No Skill) | With `amazon-6pager` |
+| :---: | :---: |
+| ![Amazon 6-Pager Baseline](showcase/assets/amazon-6pager-baseline.png) | ![Amazon 6-Pager With Skill](showcase/assets/amazon-6pager-with-skill.png) |
 
-### Text Craft Proof (Verbatim Benchmark Excerpts)
+#### 5. `edward-tufte-charts` - Baseline FAIL (**6 SVG/integrity violations**) -> With-Skill PASS (**0 violations** across 7 SVGs, <=1 focal hue, Lie Factor = 1.00)
+| Baseline (No Skill) | With `edward-tufte-charts` |
+| :---: | :---: |
+| ![Tufte Charts Baseline](showcase/assets/edward-tufte-charts-baseline.png) | ![Tufte Charts With Skill](showcase/assets/edward-tufte-charts-with-skill.png) |
 
-| Skill | Baseline (No Skill) | With Master Souls Skill |
-| :--- | :--- | :--- |
-| **`david-ogilvy-copy`** | *"Protect Your Pharmacy's Biologics Before a Silent Freezer Failure Costs You $38,400."* (1-shot draft) | *"The $49/Month Cellular Sensor That Caught 19 Pharmacy Freezer Failures in 2026, Saving an Average of $38,400 Per Incident"* (selected from 10 formula candidates + zero fabricated claims) |
-| **`paul-graham-essay`** | *"Legacy software fails at AI productivity for three structural reasons: ... First ... Second ... Third ..."* (5-paragraph essay) | *"Before they type a word, their mouse drifts to the corner and clicks the tiny X to close the new AI assistant."* -> mid-essay self-interrogation -> *"Small tools win not because they have smarter models, but because they have nothing old to defend."* |
-| **`mrbeast-retention-script`** | *"I Tried to Make $500 With a Micro-SaaS in 48 Hours ($0 Ads, 0 Followers)"* (67 chars, truncated on mobile) | *"Build a $500 SaaS in 48 Hours or Lose $1,000"* (44 chars, 3-element thumbnail, 0:00-0:15 Click-to-Payoff, <=30s resets & live $1,000 climax) |
+### Copy, Strategy, Video & Writing Skills (5 / 5 Verbatim Benchmark Excerpts)
 
--> Explore all 10 side-by-side results (including `april-dunford-positioning`, `pixar-story-spine`, `amazon-6pager`, and `edward-tufte-charts` PNGs) in **[`showcase/README.md`](showcase/README.md)**.
+| # | Skill | Baseline (No Skill) | With Master Souls Skill | Raw Files |
+| :-: | :--- | :--- | :--- | :--- |
+| 6 | **`david-ogilvy-copy`** | *"Protect Your Pharmacy's Biologics Before a Silent Freezer Failure Costs You $38,400."* (1-shot draft with generic filler) | *"The $49/Month Cellular Sensor That Caught 19 Pharmacy Freezer Failures in 2026, Saving an Average of $38,400 Per Incident"* (selected from 10 formula candidates + `[INSERT VERIFIED]` guardrails) | [Before](showcase/benchmarks/david-ogilvy-copy/baseline.md) · [After](showcase/benchmarks/david-ogilvy-copy/with-skill.md) |
+| 7 | **`april-dunford-positioning`** | Jumps straight into a 1990s Mad-Libs statement (*"For ... who ... SQLGuard is ... Unlike ..."*) mixing guesses with facts | Enforces strict 5-component dependency order (`Alternatives -> Capabilities -> Value -> Fit -> Category`), 3-style category stress-test, 5 discovery questions & 5-beat sales narrative | [Before](showcase/benchmarks/april-dunford-positioning/baseline.md) · [After](showcase/benchmarks/april-dunford-positioning/with-skill.md) |
+| 8 | **`mrbeast-retention-script`** | *"I Tried to Make $500 With a Micro-SaaS in 48 Hours ($0 Ads, 0 Followers)"* (67 chars, truncated on mobile) + standard 30s intro | *"Build a $500 SaaS in 48 Hours or Lose $1,000"* (44 chars, 3-element thumbnail, 0:00-0:15 Click-to-Payoff, <=30s resets, 48.6% twist & live $1,000 climax) | [Before](showcase/benchmarks/mrbeast-retention-script/baseline.md) · [After](showcase/benchmarks/mrbeast-retention-script/with-skill.md) |
+| 9 | **`pixar-story-spine`** | Warm chronological documentary VO (*"When my dad's health changed, our whole family showed up..."*) with no internal character flaw | Flawed human protagonist (martyr-control belief), Rule #12 cliché purge, 8-beat `THEREFORE / BUT` causal spine, physical setup/payoff & ~8s restrained UI reveal | [Before](showcase/benchmarks/pixar-story-spine/baseline.md) · [After](showcase/benchmarks/pixar-story-spine/with-skill.md) |
+| 10 | **`paul-graham-essay`** | *"Legacy software fails at AI productivity for three structural reasons: ... First ... Second ... Third ..."* (5-paragraph essay) | *"Before they type a word, their mouse drifts to the corner and clicks the tiny X to close the new AI assistant."* -> mid-essay self-interrogation -> *"Small tools win not because they have smarter models, but because they have nothing old to defend."* | [Before](showcase/benchmarks/paul-graham-essay/baseline.md) · [After](showcase/benchmarks/paul-graham-essay/with-skill.md) |
+
+-> Full reproduction commands and detailed per-skill analysis in **[`showcase/README.md`](showcase/README.md)**.
 
 ---
 

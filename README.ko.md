@@ -52,11 +52,11 @@ npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 
 ---
 
-## 실전 A/B 벤치마크: 같은 모델 · 같은 프롬프트 Before vs After
+## 실전 A/B 벤치마크: 10개 스킬 전체 Before vs After
 
-10개 스킬 전부를 **독립된 Control(스킬 미적용) vs Treatment(스킬 적용) 세션**에서 동일한 프롬프트로 실행해 비교했습니다. 10종 전체 비교 리포트, 검증 로그, 20개 원본 산출물은 **[`showcase/README.md`](showcase/README.md)** 에서 확인할 수 있습니다.
+10개 스킬 전부를 **독립된 Control(스킬 미적용) vs Treatment(스킬 적용) 세션**에서 동일한 모델·동일한 프롬프트로 실행해 비교했습니다. 상세 리포트와 검증 재현 명령은 **[`showcase/README.md`](showcase/README.md)** 에서 확인할 수 있습니다.
 
-### 시각 렌더링 비교 (Headless Chrome 실제 캡처)
+### 시각 · 문서 스킬 5종 (Headless Chrome 실제 렌더링 비교)
 
 #### 1. `steve-jobs-keynote` - 슬라이드당 텍스트 **-68% 감축** (미적용 FAIL 91.8단어 -> 적용 PASS 29.4단어)
 | 미적용 (Baseline) | `steve-jobs-keynote` 적용 |
@@ -73,17 +73,27 @@ npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 | :---: | :---: |
 | ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
 
-### 자동 검증기 & 텍스트 실전 비교 요약
+#### 4. `amazon-6pager` - 미적용 FAIL (불릿 **39.5%**, 모호어 1건) -> 적용 PASS (불릿 **0.0%**, 33개 서사 문단, 모호어 0건)
+| 미적용 (Baseline) | `amazon-6pager` 적용 |
+| :---: | :---: |
+| ![Amazon 6-Pager Baseline](showcase/assets/amazon-6pager-baseline.png) | ![Amazon 6-Pager With Skill](showcase/assets/amazon-6pager-with-skill.png) |
 
-| 스킬 | 미적용 (Baseline) | `master-souls` 적용 (With Skill) |
-| :--- | :--- | :--- |
-| **`amazon-6pager`** | **FAIL** (불릿 비율 `39.5%` / 17개 불릿, 모호어 `"quickly"` 검출) | **PASS** (불릿 `0.0%` / 33개 서사 문단, 모호어 `0`건, 단일 책임자 지표표) |
-| **`edward-tufte-charts`** | **FAIL** (SVG 접근성·출처 누락 등 `6`건 위반) | **PASS** (SVG 7종 `0`건 위반, 단일 강조색, 직접 라벨·`Lie Factor = 1.00`) |
-| **`david-ogilvy-copy`** | 단일 헤드라인 + 추상적 마무리 | 7공식 10안 탐색 후 팩트 집약 헤드라인 선정 + 미확인 근거 `[INSERT VERIFIED]` 격리 |
-| **`paul-graham-essay`** | 전형적 5단 학교 에세이(`First... Second... Third...`) | 구체적 행동 반사로 시작 + 중반 자기 반박 + 평서문 리듬·각주 2개 |
-| **`mrbeast-retention-script`** | 67자 설명형 제목(모바일 잘림) + 일반 30초 인트로 | 44자 고긴장 제목 + 3요소 썸네일 + 0:00~0:15 계약 + 30초 리셋 + 라이브 클라이맥스 |
+#### 5. `edward-tufte-charts` - 미적용 FAIL (SVG 접근성·출처 등 **6건 위반**) -> 적용 PASS (SVG 7종 **0건 위반**, 단일 강조색, Lie Factor = 1.00)
+| 미적용 (Baseline) | `edward-tufte-charts` 적용 |
+| :---: | :---: |
+| ![Tufte Charts Baseline](showcase/assets/edward-tufte-charts-baseline.png) | ![Tufte Charts With Skill](showcase/assets/edward-tufte-charts-with-skill.png) |
 
--> `april-dunford-positioning`, `pixar-story-spine`, `amazon-6pager`, `edward-tufte-charts` PNG 포함 전체 10종 비교는 **[`showcase/README.md`](showcase/README.md)** 참고.
+### 카피 · 포지셔닝 · 영상 · 글쓰기 스킬 5종 (실제 벤치마크 결과 비교)
+
+| # | 스킬 | 미적용 (Baseline) | `master-souls` 적용 (With Skill) | 원본 파일 |
+| :-: | :--- | :--- | :--- | :--- |
+| 6 | **`david-ogilvy-copy`** | 단일 즉흥 헤드라인 + 추상적 마무리 문장 | 7공식 10안 탐색 후 팩트 집약 헤드라인 선정(`$49/mo` vs `$38,400` 손실) + 미확인 근거 `[INSERT VERIFIED]` 격리 | [Before](showcase/benchmarks/david-ogilvy-copy/baseline.md) · [After](showcase/benchmarks/david-ogilvy-copy/with-skill.md) |
+| 7 | **`april-dunford-positioning`** | 1990년대식 빈칸 채우기 포지셔닝 문장(`For... who...`) + 추측 혼재 | 경쟁 대안 -> 차별 속성 -> 가치 -> 타깃 -> 카테고리 5단계 순차 캔버스 + 3종 카테고리 스트레스 테스트 + 5비트 세일즈 스크립트 | [Before](showcase/benchmarks/april-dunford-positioning/baseline.md) · [After](showcase/benchmarks/april-dunford-positioning/with-skill.md) |
+| 8 | **`mrbeast-retention-script`** | 67자 설명형 제목(모바일 잘림) + 일반 30초 인트로 | 44자 이진 고긴장 제목 + 3요소 썸네일 + 0:00~0:15 클릭-페이오프 + 30초 패턴 리셋 + 48.6% 트위스트 + 라이브 $1,000 결말 | [Before](showcase/benchmarks/mrbeast-retention-script/baseline.md) · [After](showcase/benchmarks/mrbeast-retention-script/with-skill.md) |
+| 9 | **`pixar-story-spine`** | 평면적인 시간순 다큐 내레이션(내면 결함·인과 갈등 부재) | 결함 있는 주인공(통제 강박) + 12번 원칙 클리셰 폐기 + 8비트 `THEREFORE / BUT` 인과 스파인 + 물리적 셋업/페이오프(UI 8초 절제) | [Before](showcase/benchmarks/pixar-story-spine/baseline.md) · [After](showcase/benchmarks/pixar-story-spine/with-skill.md) |
+| 10 | **`paul-graham-essay`** | 전형적 5단 학교 에세이(`First... Second... Third...`) | 구체적 행동 반사로 시작 + 1900년 전기모터 비유 + 중반 자기 반박(`Wait - does that mean...`) + 각주 2개 + 짧은 구어체 리듬 | [Before](showcase/benchmarks/paul-graham-essay/baseline.md) · [After](showcase/benchmarks/paul-graham-essay/with-skill.md) |
+
+-> 전체 검증 재현 명령과 상세 분석은 **[`showcase/README.md`](showcase/README.md)** 참고.
 
 ---
 
