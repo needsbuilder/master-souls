@@ -57,15 +57,21 @@ Use this skill whenever the user wants to plan, write, or rewrite a YouTube vide
      - `Last 3-8 Seconds`: Abrupt Cut or Binge Bridge (zero outro fluff)
    - Explicitly tag `[OPEN LOOP]` and `[PAYOFF]` markers to prove no gap stays empty.
 
-6. **Write the Two-Column Script & Strip Every Second of Fluff**
+6. **Write the Two-Column Script, Strip Fluff & Run the Automated Verifier**
    - Format the full script as a production-ready two-column table:
      - Column 1: **Timestamp + Visual / Edit / SFX Cue**
      - Column 2: **Spoken Script + Pacing / Energy Note**
    - Run a ruthless cut pass: delete every greeting, transition cliché, repeated explanation, and line that merely narrates what is already visible on screen.
+   - Save the draft and execute the bundled verifier (`scripts/check-retention-script.mjs`) before finalizing:
+     ```bash
+     node scripts/check-retention-script.mjs <script.md>
+     ```
+   - Fix any title-length (`<= 50` chars), beat-pacing (`>= 10` timestamps, max gap `<= 45s`), intro/outro slop, AI buzzword, or leaked meta-rubric failures until the script exits with code `0`.
 
-7. **Run the Section 4 Self-Scoring Rubric**
-   - Grade the completed packaging, beat map, and two-column script against all 5 criteria below.
-   - If the total score is below **85/100** or any single criterion scores below **16/20**, rewrite the weak sections before presenting the final output.
+7. **Run the Section 4 Self-Scoring Rubric (Strictly Internal)**
+   - Grade the completed packaging, beat map, and two-column script privately against all 5 criteria below.
+   - If the total score is below **85/100** or any single criterion scores below **16/20**, rewrite the weak sections and re-run `scripts/check-retention-script.mjs` before presenting the final output.
+   - **Keep the Self-Scoring Rubric strictly internal**: never append "Self-Scoring Audit", "Self-Scoring Rubric", "Rubric Breakdown", or `/100` score tables into the final user deliverable.
 
 ## 3. Banned AI Slop Patterns
 
@@ -81,7 +87,7 @@ Use this skill whenever the user wants to plan, write, or rewrite a YouTube vide
 
 ## 4. Self-Scoring Rubric
 
-Score the draft out of 100 before delivering. Minimum passing score: **85/100** (no single criterion below 15). Rewrite any failing beat before showing the final script.
+Score the draft out of 100 privately before delivering. Minimum passing score: **85/100** (no single criterion below 15). Rewrite any failing beat and re-run `scripts/check-retention-script.mjs` before showing the final script. **Keep this rubric strictly internal** - never append "Self-Scoring Audit", "Rubric Breakdown", or `/100` score tables into the final deliverable.
 
 | Criterion | Weight | Pass Standard (17-20) | Fail Signal (0-12) |
 | --- | :---: | --- | --- |

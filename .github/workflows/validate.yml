@@ -22,3 +22,6 @@ jobs:
 
       - name: Run visual and document skill verifier scripts
         run: npm run test:scripts
+
+      - name: Verify all 10 skill A/B benchmarks
+        run: npm run benchmark:verify

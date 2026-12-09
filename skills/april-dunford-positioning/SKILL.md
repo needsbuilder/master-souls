@@ -69,8 +69,14 @@ Deliver two structured artifacts:
    - **Beat 4 - Value Proof (Product Introduction)**: Introduce your product inside its chosen Market Category and map each Value Theme to concrete proof and a live demo moment.
    - **Beat 5 - Objection Handling & Concrete Next Step**: Pre-empt the top switching objection and propose a low-friction verification step.
 
-### Step 6: Self-Scoring Audit
-Audit the completed canvas and narrative against Section 3 (Banned AI Slop Patterns) and score honestly against Section 4 (Self-Scoring Rubric). If the score is below **85/100** or any banned pattern remains, tighten the failing component before presenting the final output. Include a brief scorecard summary at the end.
+### Step 6: Automated Verification and Internal Self-Scoring Audit
+1. Save the completed positioning document to a Markdown file (e.g., `positioning.md`) and run the bundled CLI verifier:
+   ```bash
+   node scripts/check-positioning-canvas.mjs <positioning.md>
+   ```
+   Verify zero 1990s Mad-Libs positioning templates, strict 5-component dependency order (`Competitive Alternatives` -> `Differentiated Capabilities` / `Unique Attributes` -> `Differentiated Value` -> `Target Customer` / `Best-Fit` -> `Market Category`), real status-quo awareness, zero banned SaaS buzzwords, and zero leaked meta-rubric lines. Revise until the script exits with code `0`.
+2. Audit the completed canvas and narrative against Section 3 (Banned AI Slop Patterns) and score honestly against Section 4 (Self-Scoring Rubric). If the score is below **85/100** or any banned pattern remains, tighten the failing component and re-run `node scripts/check-positioning-canvas.mjs <positioning.md>` before presenting the final output.
+3. **Keep the Rubric Strictly Internal**: Never append a "Self-Scoring Scorecard", "Rubric Breakdown", "Banned AI Slop Audit", or `/100` score table into the user deliverable. Quoting banned buzzwords inside an audit table pollutes the deliverable and fails verification. Present only the clean positioning canvas, category stress-test, and sales narrative.
 
 ## 3. Banned AI Slop Patterns
 
@@ -86,7 +92,7 @@ Audit the completed canvas and narrative against Section 3 (Banned AI Slop Patte
 
 ## 4. Self-Scoring Rubric
 
-Score every positioning deliverable out of **100 points** before presenting it. **Pass threshold: 85/100.** If the total is below 85, or any single criterion scores under 15, revise the weak component and re-score before delivering.
+Score every positioning deliverable out of **100 points** internally before presenting it. **Pass threshold: 85/100.** If the total is below 85, or any single criterion scores under 15, revise the weak component, re-run `scripts/check-positioning-canvas.mjs`, and re-score before delivering. **Never append this rubric, a slop audit table, or any `/100` score lines into the user deliverable.**
 
 | Criterion | Weight | Scoring Standard |
 | :--- | :---: | :--- |
@@ -94,6 +100,6 @@ Score every positioning deliverable out of **100 points** before presenting it. 
 | **2. Capability-to-Value Causal Chain** | 20 pts | Every listed capability is strictly differentiated against Component 1 (zero table stakes) and chains cleanly into 2 to 4 value themes backed by provable outcomes. |
 | **3. Sharp Best-Fit Customer Definition** | 20 pts | Target buyers are defined by concrete, observable organizational triggers, constraints, and urgency signals rather than generic firmographics or "everyone". |
 | **4. Defensible Market Category Selection** | 20 pts | Category frame triggers helpful buyer assumptions and budget alignment. Explicitly pressure-tested across Head-to-Head vs. Small Pond vs. Category Creation with clear rationale. |
-| **5. Sales Narrative Translation & Zero Slop** | 20 pts | The 5-component canvas translates cleanly into the 5-beat sales narrative (Setup, Insight, Alternatives, Perfect World, Value Proof) with zero slogans-as-positioning or buzzword fluff. |
+| **5. Sales Narrative Translation & Zero Slop** | 20 pts | The 5-component canvas translates cleanly into the 5-beat sales narrative (Setup, Insight, Alternatives, Perfect World, Value Proof) with zero Mad-Libs templates, buzzword fluff, or leaked internal rubric tables. |
 
-**Mandatory Rewrite Rule**: Never deliver a positioning canvas scoring under 85/100 or containing any pattern from Section 3. Because the 5 components depend on one another sequentially, fixing an early component (such as Competitive Alternatives) requires re-verifying every downstream component before re-scoring.
+**Mandatory Rewrite Rule**: Never deliver a positioning canvas scoring under 85/100, failing `scripts/check-positioning-canvas.mjs`, or containing any pattern from Section 3. Because the 5 components depend on one another sequentially, fixing an early component (such as Competitive Alternatives) requires re-verifying every downstream component before re-scoring. Deliver only the clean positioning document with zero internal rubric tables appended.

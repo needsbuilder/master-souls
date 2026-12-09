@@ -59,9 +59,14 @@ Use this skill whenever the user needs a narrative that earns genuine emotion ra
    - Translate the verified 8-beat spine into the user's requested format (timestamped launch-film visual storyboard, spoken keynote beat sheet, or narrative pitch deck outline).
    - Pair every beat with concrete visual actions, emotional subtext, and lean spoken lines. Show the theme through behavior and detail rather than stating the moral out loud.
 
-6. **Run the Section 4 Self-Scoring Rubric**
-   - Score the complete spine and expanded storyboard/narrative out of 100.
-   - If the total score is below **85/100** or any single criterion scores below **16/20**, revise the weak beats before presenting the final output.
+6. **Run the Automated Verifier & Internal Self-Scoring Rubric**
+   - Save the draft and execute the bundled verifier (`scripts/check-story-spine.mjs`) before finalizing:
+     ```bash
+     node scripts/check-story-spine.mjs <story.md>
+     ```
+   - Fix any missing protagonist flaw/stakes, weak causal spine (`< 3` distinct markers), banned preachy/AI slop patterns, or leaked meta-rubric findings until the script exits with code `0`.
+   - Grade the complete spine and expanded storyboard/narrative privately against all 5 criteria in Section 4. If the total score is below **85/100** or any single criterion scores below **16/20**, revise the weak beats and re-run `scripts/check-story-spine.mjs` before presenting the final output.
+   - **Keep the Self-Scoring Rubric strictly internal**: never print "Self-Scoring Audit", "Self-Scoring Rubric", "Rubric Breakdown", or `/100` self-score tables into the final user deliverable.
 
 ## 3. Banned AI Slop Patterns
 
@@ -77,7 +82,7 @@ Use this skill whenever the user needs a narrative that earns genuine emotion ra
 
 ## 4. Self-Scoring Rubric
 
-Score the draft out of 100 before delivering. Minimum passing score: **85/100** (no single criterion below 15). Rewrite any failing beat before presenting the final deliverable.
+Score the draft out of 100 privately before delivering. Minimum passing score: **85/100** (no single criterion below 15). Rewrite any failing beat and re-run `scripts/check-story-spine.mjs` before presenting the final deliverable. **Keep this rubric strictly internal** - never print rubric breakdowns or `/100` self-scores into the deliverable.
 
 | Criterion | Weight | Pass Standard (17-20) | Fail Signal (0-12) |
 | --- | :---: | --- | --- |

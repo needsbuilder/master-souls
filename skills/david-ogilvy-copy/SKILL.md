@@ -62,8 +62,14 @@ Build the piece from top to bottom with zero throat-clearing:
 3. **Fascinating, Proof-Dense Body**: Open paragraph one directly inside the buyer's problem or the core news fact. Back every claim with a number, a "reason-why" mechanism explanation, or a specific customer quote. Keep sentences crisp (vary short and medium lengths) and paragraphs under 4 lines.
 4. **Concrete, Low-Friction CTA**: State exactly what happens when the reader clicks or replies, how long it takes, and what risk is removed (for example: "Run a free 90-second cluster scan - no credit card, read-only IAM role").
 
-### Step 5: Slop Purge and Self-Scoring Audit
-Audit the draft against Section 3 (Banned AI Slop Patterns) and score it honestly against Section 4 (Self-Scoring Rubric). If the score is below **85/100** or any banned pattern remains, rewrite the weak sections before presenting the final copy. Include a brief 3-line summary of the chosen Big Idea and final rubric score after the deliverable.
+### Step 5: Automated Verification, Slop Purge, and Internal Self-Scoring Audit
+1. Save the drafted copy to a Markdown file (e.g., `copy.md`) and run the bundled CLI verifier:
+   ```bash
+   node scripts/check-ogilvy-copy.mjs <copy.md>
+   ```
+   Verify that headline exploration (`>= 2` headline options, ideally 3 selected from 10) and numeric proof in the primary headline pass, with zero banned SaaS buzzwords, zero weak generic CTAs, and zero leaked meta-rubric lines. Revise until the script exits with code `0`.
+2. Audit the draft against Section 3 (Banned AI Slop Patterns) and score it honestly against Section 4 (Self-Scoring Rubric). If the score is below **85/100** or any banned pattern remains, rewrite the weak sections and re-run `node scripts/check-ogilvy-copy.mjs <copy.md>` before presenting the final copy.
+3. **Keep All Audits Strictly Internal**: Never append a "Slop Purge Audit", "Banned AI Slop Check", "Rubric Breakdown", "Self-Scoring" section, or `/100` score lines into the user deliverable. Quoting banned buzzwords inside a self-audit table pollutes the deliverable and fails verification. Present only the clean copy deliverable (and, when helpful, the Top 3 headline candidates).
 
 ## 3. Banned AI Slop Patterns
 
@@ -79,7 +85,7 @@ Audit the draft against Section 3 (Banned AI Slop Patterns) and score it honestl
 
 ## 4. Self-Scoring Rubric
 
-Score every draft out of **100 points** before delivering it. **Pass threshold: 85/100.** If the draft scores below 85, or scores under 15 on any single criterion, rewrite the failing sections and re-score before responding.
+Score every draft out of **100 points** internally before delivering it. **Pass threshold: 85/100.** If the draft scores below 85, or scores under 15 on any single criterion, rewrite the failing sections, re-run `scripts/check-ogilvy-copy.mjs`, and re-score before responding. **Never include this rubric, a Slop Purge checklist, or any `/100` score table in the final deliverable shown to the user.**
 
 | Criterion | Weight | Scoring Standard |
 | :--- | :---: | :--- |
@@ -87,6 +93,6 @@ Score every draft out of **100 points** before delivering it. **Pass threshold: 
 | **2. Fact Density and Proof Specificity** | 20 pts | Claims are backed by exact figures, mechanisms, benchmarks, or customer quotes (or explicit `[INSERT VERIFIED METRIC]` markers). No hollow adjectives carry an argument alone. |
 | **3. One Big Idea Discipline** | 20 pts | The entire piece hammers one unmistakable selling proposition. Every subhead and paragraph reinforces that central argument rather than wandering across side features. |
 | **4. Scannability and Fascinating Flow** | 20 pts | Zero throat-clearing. Short, crisp paragraphs with informative subheads that tell a coherent story to skimmers. Length matches buyer consideration without filler. |
-| **5. Concrete CTA and Zero AI Slop** | 20 pts | The CTA specifies exact action, outcome, and friction removal. Zero banned buzzwords, fake urgency, or generic phrasing remain anywhere in the draft. |
+| **5. Concrete CTA and Zero AI Slop** | 20 pts | The CTA specifies exact action, outcome, and friction removal. Zero banned buzzwords, fake urgency, generic phrasing, or leaked internal rubric lines remain anywhere in the draft. |
 
-**Mandatory Rewrite Rule**: Never deliver a draft scoring under 85/100 or containing any row from Section 3. Tighten the weakest criterion first, verify every claim traces back to a real fact or marked verification slot, and present only the passing version.
+**Mandatory Rewrite Rule**: Never deliver a draft scoring under 85/100, failing `scripts/check-ogilvy-copy.mjs`, or containing any row from Section 3. Tighten the weakest criterion first, verify every claim traces back to a real fact or marked verification slot, and present only the clean passing deliverable (with zero internal audit tables appended).

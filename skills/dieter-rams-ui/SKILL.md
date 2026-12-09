@@ -59,8 +59,9 @@ Deliver the exact artifact requested by the user:
 - **For UI Build / Redesign Requests**: Provide clean, semantic HTML+CSS (or component spec) with explicit design tokens, complete state styling, and a brief **Subtraction Summary** listing what was intentionally omitted and why.
 - **For UI Audit Requests**: Provide a **Ten-Principle Audit Scorecard** (using the template in `references/ten-principles-ui-audit.md`), a severity-ranked list of exact deletions/replacements, and a revised markup or wireframe snippet demonstrating the cleaned layout.
 
-### Stage 6: Self-Score and Revise
-Score the deliverable using **Section 4: Self-Scoring Rubric**. If the score is below **85/100** or any single criterion scores below **14/20**, perform a second subtraction pass and fix all weak points before presenting the final output.
+### Stage 6: Run Automated Verifier, Self-Score, and Revise
+- For HTML/CSS deliverables, run `node scripts/check-ui-restraint.mjs <ui.html>` (`scripts/check-ui-restraint.mjs`) to audit fake-app chrome, pill-badge clutter, `tabular-nums` and `:focus-visible` rigor, banned thick `border-left` / heavy `box-shadow` slop, and color economy. Resolve all failures until the script exits `0`.
+- Score the deliverable internally using **Section 4: Self-Scoring Rubric**. If the score is below **85/100** or any single criterion scores below **14/20**, perform a second subtraction pass and fix all weak points before presenting the final output. Keep internal rubric scoring out of the finished UI artifact.
 
 ## 3. Banned AI Slop Patterns
 

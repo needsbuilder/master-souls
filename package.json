@@ -15,6 +15,7 @@
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
     "scaffold": "node scripts/scaffold-skill.mjs",
-    "test:scripts": "node scripts/test-skill-scripts.mjs"
+    "test:scripts": "node scripts/test-skill-scripts.mjs",
+    "benchmark:verify": "node scripts/verify-benchmarks.mjs"
   }
 }

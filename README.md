@@ -83,17 +83,26 @@ We tested **all 10 skills** in independent Control (no skill) vs. Treatment (wit
 | :---: | :---: |
 | ![Tufte Charts Baseline](showcase/assets/edward-tufte-charts-baseline.png) | ![Tufte Charts With Skill](showcase/assets/edward-tufte-charts-with-skill.png) |
 
-### Copy, Strategy, Video & Writing Skills (5 / 5 Verbatim Benchmark Excerpts)
+### Video, Copy, Strategy & Writing Skills (5 / 5 Automated Verifier Diff Cards)
 
-| # | Skill | Baseline (No Skill) | With Master Souls Skill | Raw Files |
-| :-: | :--- | :--- | :--- | :--- |
-| 6 | **`david-ogilvy-copy`** | *"Protect Your Pharmacy's Biologics Before a Silent Freezer Failure Costs You $38,400."* (1-shot draft with generic filler) | *"The $49/Month Cellular Sensor That Caught 19 Pharmacy Freezer Failures in 2026, Saving an Average of $38,400 Per Incident"* (selected from 10 formula candidates + `[INSERT VERIFIED]` guardrails) | [Before](showcase/benchmarks/david-ogilvy-copy/baseline.md) · [After](showcase/benchmarks/david-ogilvy-copy/with-skill.md) |
-| 7 | **`april-dunford-positioning`** | Jumps straight into a 1990s Mad-Libs statement (*"For ... who ... SQLGuard is ... Unlike ..."*) mixing guesses with facts | Enforces strict 5-component dependency order (`Alternatives -> Capabilities -> Value -> Fit -> Category`), 3-style category stress-test, 5 discovery questions & 5-beat sales narrative | [Before](showcase/benchmarks/april-dunford-positioning/baseline.md) · [After](showcase/benchmarks/april-dunford-positioning/with-skill.md) |
-| 8 | **`mrbeast-retention-script`** | *"I Tried to Make $500 With a Micro-SaaS in 48 Hours ($0 Ads, 0 Followers)"* (67 chars, truncated on mobile) + standard 30s intro | *"Build a $500 SaaS in 48 Hours or Lose $1,000"* (44 chars, 3-element thumbnail, 0:00-0:15 Click-to-Payoff, <=30s resets, 48.6% twist & live $1,000 climax) | [Before](showcase/benchmarks/mrbeast-retention-script/baseline.md) · [After](showcase/benchmarks/mrbeast-retention-script/with-skill.md) |
-| 9 | **`pixar-story-spine`** | Warm chronological documentary VO (*"When my dad's health changed, our whole family showed up..."*) with no internal character flaw | Flawed human protagonist (martyr-control belief), Rule #12 cliché purge, 8-beat `THEREFORE / BUT` causal spine, physical setup/payoff & ~8s restrained UI reveal | [Before](showcase/benchmarks/pixar-story-spine/baseline.md) · [After](showcase/benchmarks/pixar-story-spine/with-skill.md) |
-| 10 | **`paul-graham-essay`** | *"Legacy software fails at AI productivity for three structural reasons: ... First ... Second ... Third ..."* (5-paragraph essay) | *"Before they type a word, their mouse drifts to the corner and clicks the tiny X to close the new AI assistant."* -> mid-essay self-interrogation -> *"Small tools win not because they have smarter models, but because they have nothing old to defend."* | [Before](showcase/benchmarks/paul-graham-essay/baseline.md) · [After](showcase/benchmarks/paul-graham-essay/with-skill.md) |
+Every non-HTML skill also ships a zero-dependency Node.js verifier (`npm run benchmark:verify`: **Baseline FAIL 10/10 -> With-Skill PASS 10/10**).
 
--> Full reproduction commands and detailed per-skill analysis in **[`showcase/README.md`](showcase/README.md)**.
+#### 6. `mrbeast-retention-script` - Baseline FAIL (0/5 titles <=50 chars, `"Hey guys"` slop) -> With-Skill PASS (3/3 titles 40-43 chars, 19 beats <=28s gap) - [Before](showcase/benchmarks/mrbeast-retention-script/baseline.md) · [After](showcase/benchmarks/mrbeast-retention-script/with-skill.md)
+![MrBeast Retention Script Diff](showcase/assets/mrbeast-retention-script-diff.png)
+
+#### 7. `pixar-story-spine` - Baseline FAIL (0 flaw anchors, 0/6 causal markers) -> With-Skill PASS (5 flaw anchors, 6/6 `Therefore/But` markers) - [Before](showcase/benchmarks/pixar-story-spine/baseline.md) · [After](showcase/benchmarks/pixar-story-spine/with-skill.md)
+![Pixar Story Spine Diff](showcase/assets/pixar-story-spine-diff.png)
+
+#### 8. `david-ogilvy-copy` - Baseline FAIL (0 headline candidates explored) -> With-Skill PASS (3 winners from 10 formulas, 9 audited facts, 0 buzzwords) - [Before](showcase/benchmarks/david-ogilvy-copy/baseline.md) · [After](showcase/benchmarks/david-ogilvy-copy/with-skill.md)
+![David Ogilvy Copy Diff](showcase/assets/david-ogilvy-copy-diff.png)
+
+#### 9. `april-dunford-positioning` - Baseline FAIL (1990s Mad-Libs formula) -> With-Skill PASS (5/5 strict dependency canvas + 3-style category stress-test) - [Before](showcase/benchmarks/april-dunford-positioning/baseline.md) · [After](showcase/benchmarks/april-dunford-positioning/with-skill.md)
+![April Dunford Positioning Diff](showcase/assets/april-dunford-positioning-diff.png)
+
+#### 10. `paul-graham-essay` - Baseline FAIL (5-paragraph scaffolding, 0 questions) -> With-Skill PASS (2 self-interrogations, 18.2% short punches) - [Before](showcase/benchmarks/paul-graham-essay/baseline.md) · [After](showcase/benchmarks/paul-graham-essay/with-skill.md)
+![Paul Graham Essay Diff](showcase/assets/paul-graham-essay-diff.png)
+
+-> Full reproduction commands and 10/10 verifier scoreboard in **[`showcase/README.md`](showcase/README.md)**.
 
 ---
 
@@ -113,13 +122,19 @@ skills/<skill-name>/
 └── scripts/                   # Zero-dependency Node.js linters (visual & doc skills)
 ```
 
-### Bundled Verification Scripts
+### Bundled Verification Scripts (10 / 10 Skills)
 
-Four visual and document skills ship runnable Node.js (`>=18`) verifiers that agents execute on generated deliverables before handing them to the user:
+Every single skill ships a runnable, zero-dependency Node.js (`>=18`) craft verifier that agents run before delivering final output (`npm run benchmark:verify` verifies all 10 pairs: **Baseline FAIL 10/10 -> With-Skill PASS 10/10**):
 
 - `skills/steve-jobs-keynote/scripts/check-slide-overflow.mjs` - Enforces 1-Slide-1-Message word ceiling, bullet cap, and zero thick-`border-left` slop CSS.
-- `skills/mckinsey-deck/scripts/check-deck-structure.mjs` - Verifies complete-sentence Action Titles, source footers on exhibit slides, and prints the Dot-Dash Storyline.
+- `skills/mckinsey-deck/scripts/check-deck-structure.mjs` - Class-agnostic check for Action Titles, exhibits, source footers, executive word density, and zero floating nav widgets.
+- `skills/david-ogilvy-copy/scripts/check-ogilvy-copy.mjs` - Audits headline exploration, quantified hero proof, zero SaaS buzzwords, zero weak CTAs, and zero leaked meta-rubrics.
+- `skills/april-dunford-positioning/scripts/check-positioning-canvas.mjs` - Bans 1990s Mad-Libs templates and enforces all 5 Dunford components in strict dependency order.
+- `skills/mrbeast-retention-script/scripts/check-retention-script.mjs` - Audits <=50-char mobile titles, timestamped pacing gaps (<=45s), zero intro slop, and zero outro decay.
+- `skills/pixar-story-spine/scripts/check-story-spine.mjs` - Verifies explicit protagonist flaw/tension anchors, `Therefore / But` causal spine markers, and zero preachy clichés.
 - `skills/amazon-6pager/scripts/check-narrative-density.mjs` - Flags bullet-to-prose ratio violations (>25%), unquantified weasel words, and core 6-page word-budget drift.
+- `skills/paul-graham-essay/scripts/check-pg-essay.mjs` - Rejects 5-paragraph scaffolding (`First/Second/Third`), checks mid-essay self-interrogation, and verifies short-punch spoken rhythm.
+- `skills/dieter-rams-ui/scripts/check-ui-restraint.mjs` - Audits fake-app chrome bloat, pill-badge clutter, `tabular-nums`, `:focus-visible`, and restrained signal-color economy.
 - `skills/edward-tufte-charts/scripts/check-svg-chartjunk.mjs` - Audits inline SVGs for `viewBox`/accessibility, drop shadows, heavy grids, rainbow palettes, pie charts, and detached legends.
 
 ---

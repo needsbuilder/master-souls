@@ -49,8 +49,9 @@ Always write the finished essay in the user's language while preserving this spo
    - Move useful side qualifications or historical asides into numbered footnotes (`[1]`, `[2]`) only when keeping them inline would slow down the main thread.
    - Check transitions: each paragraph should feel pulled forward by a question raised in the previous paragraph.
 
-5. **Run the Section 4 Self-Scoring Rubric**:
-   - Score the draft strictly against all five criteria below. Rewrite until the essay hits 85/100 or higher before presenting it.
+5. **Run the Automated Verifier and Internal Self-Scoring Rubric**:
+   - Run `node scripts/check-pg-essay.mjs <essay.md>` (`scripts/check-pg-essay.mjs`) to verify zero 5-paragraph scaffolding, zero corporate/academic jargon, genuine mid-essay self-interrogation paired with a concession/pivot, spoken sentence rhythm, and zero leaked rubric metadata. Fix every failure until the verifier exits `0`.
+   - Score the draft internally against Section 4 below and rewrite until the essay hits 85/100 or higher before presenting it. **Keep the Self-Scoring Rubric strictly internal** - never append rubric scores, score tables, `/100` totals, or self-evaluation commentary into the final essay.
 
 ## 3. Banned AI Slop Patterns
 
@@ -65,7 +66,7 @@ Always write the finished essay in the user's language while preserving this spo
 
 ## 4. Self-Scoring Rubric
 
-Score the completed essay out of 100 points before showing it to the user. **Pass threshold: 85/100**, with **no single criterion below 15/20**. If the draft scores below 85 or fails any single criterion, perform another compression and voice pass before final delivery.
+Score the completed essay internally out of 100 points before showing it to the user, and verify it passes `scripts/check-pg-essay.mjs` (`node scripts/check-pg-essay.mjs <essay.md>`). **Keep the Self-Scoring Rubric strictly internal** - never append rubric scores, "Rubric Breakdown" sections, or `/100` tallies into the final essay. **Pass threshold: 85/100**, with **no single criterion below 15/20**. If the draft scores below 85 or fails any single criterion, perform another compression and voice pass before final delivery.
 
 | Criterion | Weight | Full-Marks Standard (18-20 pts) |
 | :--- | :---: | :--- |
