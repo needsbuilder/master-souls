@@ -1,190 +1,171 @@
 # Master Souls
 
-> **Infuse your AI agent with the souls of masters.**  
-> Stop prompting *"make it good"*. Work like the masters.
+> **Stop prompting *"make it good"*. Ship craft-verified slides, UIs, charts, memos, and copy.**
 
-**English** | [한국어](README.ko.md)
+**English** | [한국어](README.ko.md) | **[Live Interactive Demo (Drag Before/After + Real HTML Previews)](https://needsbuilder.github.io/master-souls/)**
 
-`master-souls` is an open-source, multi-domain collection of [`skills.sh`](https://skills.sh) / [Agent Skills](https://agentskills.io) modules. Instead of asking an AI agent to "make a sleek deck" or "write persuasive copy" and getting generic AI slop, you install the documented craft systems, structural workflows, anti-slop filters, scoring rubrics, and runnable HTML/SVG verifiers of ten iconic masters across five domains.
+![One Identical Prompt - Three Completely Different Worlds](docs/hero-3way.png)
+
+**Master Souls** is not another list of vague persona prompts. Every skill in this [`skills.sh`](https://skills.sh) / [Agent Skills](https://agentskills.io) collection pairs **four concrete engineering artifacts** to kill AI slop deterministically:
+
+1. **1600x1000 Visual & Structural Reference Plate** (`assets/reference-sheet.png`) - multimodal agents open and match exact grid proportions, color ratios, typography scales, and hierarchy.
+2. **Zero-CDN Golden HTML/SVG Blueprints** (`assets/*.html`) - production-ready templates for decks, charts, UIs, and printable monographs.
+3. **Executable Automated Craft Verifiers** (`scripts/check-*.mjs`) - 10 zero-dependency Node.js linters (`npm run benchmark:verify`: **Baseline FAIL 10/10 -> With-Skill PASS 10/10**).
+4. **Quality-Gated PDF Exporter CLI** (`npm run export:pdf`) - runs the matching craft verifier as a blocking gate before exporting print-ready PDFs via headless Chrome.
 
 ---
 
 ## Quick Install
 
-Install the full 10-skill collection with the `skills` CLI (works with Claude Code, Cursor, Codex, Windsurf, Gemini CLI, and other Agent Skills compatible tools):
+Works out of the box with Claude Code, Cursor, Codex, Windsurf, Gemini CLI, and any Agent Skills compatible tool:
 
 ```bash
+# Install all 10 skills
 npx skills add needsbuilder/master-souls
-```
 
-List available skills before installing:
-
-```bash
-npx skills add needsbuilder/master-souls --list
-```
-
-Install a single master skill:
-
-```bash
+# Or install a single flagship skill
+npx skills add needsbuilder/master-souls --skill dieter-rams-ui
 npx skills add needsbuilder/master-souls --skill steve-jobs-keynote
-npx skills add needsbuilder/master-souls --skill amazon-6pager
+npx skills add needsbuilder/master-souls --skill mckinsey-deck
 npx skills add needsbuilder/master-souls --skill edward-tufte-charts
 ```
 
 ---
 
-## The v1 Roster (5 Domains x 2 Masters = 10 Skills)
+## Try the Live Interactive Showcase
 
-| Domain | Skill | Inspired By (Unofficial) | Core Craft | Extras Included |
-| :--- | :--- | :--- | :--- | :--- |
-| **Presentation & Slides** | [`steve-jobs-keynote`](skills/steve-jobs-keynote/SKILL.md) | Steve Jobs & Apple Keynote | 1 Slide 1 Message, 3-act villain/hero arc, 60:30:10 Bento & cinematic visuals | 16:9 HTML->PDF template + overflow linter |
-| **Presentation & Slides** | [`mckinsey-deck`](skills/mckinsey-deck/SKILL.md) | McKinsey & Company | Pyramid Principle, Action Titles, SCQA storyline, MECE exhibits | 16:9 HTML->PDF deck + structure linter |
-| **Marketing & Copy** | [`david-ogilvy-copy`](skills/david-ogilvy-copy/SKILL.md) | David Ogilvy | Fact-first research, 80% headline rule, specific proof over adjectives | 12 headline formulas + 3 annotated rewrites |
-| **Marketing & Copy** | [`april-dunford-positioning`](skills/april-dunford-positioning/SKILL.md) | April Dunford | 5-component positioning canvas (Alternatives -> Capabilities -> Value -> Fit -> Category) | Positioning canvas + sales narrative guide |
-| **Video & Storytelling** | [`mrbeast-retention-script`](skills/mrbeast-retention-script/SKILL.md) | MrBeast (Jimmy Donaldson) | Packaging-first click gap, 5-second payoff contract, 30-second pattern resets | Pacing playbook + 2-column retention scripts |
-| **Video & Storytelling** | [`pixar-story-spine`](skills/pixar-story-spine/SKILL.md) | Pixar & Emma Coats' 22 Rules | 8-beat Story Spine, "Therefore / But" causality, setup-payoff emotional arcs | 22-rules filter + launch/founder beat sheets |
-| **Planning & Writing** | [`amazon-6pager`](skills/amazon-6pager/SKILL.md) | Amazon Working Backwards | Continuous narrative prose (no bullet soup), PR/FAQ, weasel-word purge | Print-ready monochrome HTML + narrative linter |
-| **Planning & Writing** | [`paul-graham-essay`](skills/paul-graham-essay/SKILL.md) | Paul Graham | Counter-intuitive opening, spoken-plain prose, self-interrogating discovery arc | Plain-English swap table + annotated essays |
-| **Design & Data** | [`dieter-rams-ui`](skills/dieter-rams-ui/SKILL.md) | Dieter Rams (10 Principles) | Less-but-better UI subtraction, honest affordance, monochrome + 1 signal hue | 10-principle UI scorecard + HTML/CSS diffs |
-| **Design & Data** | [`edward-tufte-charts`](skills/edward-tufte-charts/SKILL.md) | Edward Tufte | Max Data-Ink Ratio, zero chartjunk, direct labels, slopegraphs & small multiples | Pure-SVG chart kit + SVG chartjunk linter |
+Don't trust static claims - drag the Before/After split curtain and inspect the **actual generated HTML files** directly in your browser:
 
-Every skill automatically responds in the user's language (English, Korean, Japanese, etc.) while preserving the underlying structural craft.
+-> **[https://needsbuilder.github.io/master-souls/](https://needsbuilder.github.io/master-souls/)**
+
+- Interactive Before/After drag sliders for UI, Keynote, McKinsey, Tufte Charts, and Amazon 6-Pager
+- Live clickable HTML previews (browse full 5-slide decks and interactive control panels)
+- All 10 Visual Reference Plates (`1600x1000`) + 1-click install copy per skill
 
 ---
 
-## Live Video & Animation A/B Demos (Same Model, Same Prompt)
+## Flagship Visual & Output Craft Engines (5 Core Skills)
 
-We ran independent Control vs. Treatment video renders using **HyperFrames** (`1920x1080`, `30fps`, `15s`) so you can see the difference in motion.
+Tested in independent Control (no skill) vs. Treatment (with skill) sessions on identical prompts.
 
-### 1. 2D Character Animation Short (`Claude Opus 5.5` Control vs. `Claude Opus 5.5` + `pixar-story-spine`)
-Same model, same 15-second prompt (*"The Last Spark"* - Milo the lantern-bot crossing a rainy windowsill to save a wilted seedling). Driven by our bundled [`assets/reference-sheet.png`](skills/pixar-story-spine/assets/reference-sheet.png) (4-panel Pixar Color Script + 4-plane atmospheric depth blueprint):
-- **Left (Baseline)**: Static egg-bot with blank dot eyes, opening title interruption, sparse flat buildings, and a preachy subtitle (`"A LIGHT WORTH SHARING"`).
-- **Right (`pixar-story-spine` + Visual Reference Sheet)**: 3-layer glowing city skyline with bokeh & moonlit rain, warm shelter glow, expressive eyebrows & protective posture -> exhausted storm low point -> opening his hinged glass chest to give his last ember -> deep `#0E0C16` dark corners preserved while a localized golden bloom casts crisp rim highlights on Milo, the clay pot, and wet puddles amid rising fireflies.
+### 1. `dieter-rams-ui` - Braun Single-Sheet Minimalism vs. AI SaaS Clutter
+- **Verifier (`check-ui-restraint.mjs`)**: Baseline **FAIL** (fake sidebar + 4 unrequested KPI cards + 6 pill badges + 25px shadows pushing core settings below the fold) -> With-Skill **PASS** (single `#FFFFFF` sheet on `#F7F7F5` paper, 0 KPI cards, 0 pills, single `#D9480F` functional signal color).
 
-![Opus 5.5 Pixar Animation Comparison](showcase/animation-benchmark/preview.gif)
-
-Watch full-resolution side-by-side MP4: [`comparison-side-by-side.mp4`](showcase/animation-benchmark/comparison-side-by-side.mp4) | Sources: [Baseline](showcase/animation-benchmark/baseline/index.html) · [With Skill](showcase/animation-benchmark/with-skill/index.html)
-
-### 2. Product Launch Motion Graphics (Control vs. `mrbeast-retention-script` + `steve-jobs-keynote`)
-Same 15-second RelayNote prompt.
-- **Left (Baseline)**: Stays on one dark navy card background across all 15 seconds; delays the core payoff until second 11.
-- **Right (`mrbeast-retention-script` + `steve-jobs-keynote`)**: Instant Frame-0 `45 MIN -> 3 MIN` hook, alternating Obsidian/Light 3-second pattern resets, animated audio-to-neural-engine SVG pipeline, and blocked-cloud enclave reveal.
-
-![RelayNote Motion Graphics Comparison](showcase/video-benchmark/preview.gif)
-
-Watch full-resolution side-by-side MP4: [`comparison-side-by-side.mp4`](showcase/video-benchmark/comparison-side-by-side.mp4) | Sources: [Baseline](showcase/video-benchmark/baseline/index.html) · [With Skill](showcase/video-benchmark/with-skill/index.html)
-
----
-
-## Real A/B Benchmark: All 10 Skills (Same Model, Same Prompt)
-
-We tested **all 10 skills** in independent Control (no skill) vs. Treatment (with skill) sessions using identical prompts. Full benchmark methodology, verifier outputs, and all 20 raw deliverables live in **[`showcase/README.md`](showcase/README.md)**.
-
-### Visual & Document Skills (5 / 5 Rendered in Headless Chrome)
-
-#### 1. `steve-jobs-keynote` - **-71% text bloat** (Baseline FAIL: 91.8 avg words/slide -> With-Skill PASS: 26.8 avg words/slide + 65% bespoke enclave diagram)
-| Baseline (No Skill) | With `steve-jobs-keynote` |
-| :---: | :---: |
-| ![Keynote Baseline](showcase/assets/steve-jobs-keynote-baseline.png) | ![Keynote With Skill](showcase/assets/steve-jobs-keynote-with-skill.png) |
-
-#### 2. `mckinsey-deck` - **-47% text bloat** (Baseline FAIL: floating nav overlay + 368w slide -> With-Skill PASS: 133.3 avg words/slide, Partner dual-exhibit grid)
-| Baseline (No Skill) | With `mckinsey-deck` |
-| :---: | :---: |
-| ![McKinsey Baseline](showcase/assets/mckinsey-deck-baseline.png) | ![McKinsey With Skill](showcase/assets/mckinsey-deck-with-skill.png) |
-
-#### 3. `dieter-rams-ui` - Deletes fake sidebar, 4 KPI cards & pill clutter; fits all controls + 5 logs cleanly in one calm sheet
 | Baseline (No Skill) | With `dieter-rams-ui` |
 | :---: | :---: |
 | ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
 
-#### 4. `amazon-6pager` - Baseline FAIL (**39.5% bullets**, 1 weasel word) -> With-Skill PASS (**0.0% bullets**, 38 prose paragraphs, 0 weasel words)
+### 2. `edward-tufte-charts` - Archival Broadsheet vs. Dual-Axis Clutter (1-Line Korean Prompt)
+- **Verifier (`check-svg-chartjunk.mjs`)**: Eliminates dual-axis distortion via a unified `Jan = 100` index, pairs it with zero-baseline Tufte white-grid-cut bars (`Lie Factor = 1.00`) and an inline sparkline scorecard with IQR bands - **7/7 SVGs PASS (0 violations)**.
+
+| Baseline (No Skill) | With `edward-tufte-charts` |
+| :---: | :---: |
+| ![Korean Chart Baseline](showcase/experiments/exp3-korean-chart/baseline.png) | ![Korean Chart Tufte](showcase/experiments/exp3-korean-chart/tufte.png) |
+
+### 3. `steve-jobs-keynote` & `mckinsey-deck` - One 1-Line Prompt, Two Master Lenses
+Given the exact same 1-sentence Korean pitch deck prompt (`"Build a 5-slide HTML investor pitch deck for NotePulse"`):
+- **Default AI**: Purple gradient cards, pink `1, 2, 3` badges, thick red `border-left` quotes, 175 words of body copy (**7 verifier fails**).
+- **`steve-jobs-keynote`**: 35-word stage slide with a 60%+ obsidian workflow bezel (`42 min -> 3 sec`) (**0 errors**).
+- **`mckinsey-deck`**: Executive Action Title, anchored `3.4%` / `-4.6h` Navy hero callouts, competitive WER bar chart, MECE waterfall bridge, 3-column So-What strip, and source footer (**0 errors**).
+- Full 10-skill visual comparisons (including English `RelayNote` Keynote, SaaS NDR McKinsey Deck, and `amazon-6pager`) live in **[`showcase/README.md`](showcase/README.md)** and the **[Live Demo](https://needsbuilder.github.io/master-souls/)**.
+
+### 4. `amazon-6pager` - Continuous Narrative Monograph vs. Bullet Soup
+- **Verifier (`check-narrative-density.mjs`)**: Baseline **FAIL** (`39.5%` bullet ratio across 17 bullets, unquantified weasel word `"quickly"`) -> With-Skill **PASS** (`0.0%` bullets across 38 narrative paragraphs, `0` weasel words, non-wrapping headline metrics strip, Single-Threaded Owners).
+
 | Baseline (No Skill) | With `amazon-6pager` |
 | :---: | :---: |
 | ![Amazon 6-Pager Baseline](showcase/assets/amazon-6pager-baseline.png) | ![Amazon 6-Pager With Skill](showcase/assets/amazon-6pager-with-skill.png) |
 
-#### 5. `edward-tufte-charts` - Baseline FAIL (**6 SVG/integrity violations**) -> With-Skill PASS (**0 violations** across 11 SVGs, 4-figure Tufte broadsheet with white-cut bars & small multiples)
-| Baseline (No Skill) | With `edward-tufte-charts` |
-| :---: | :---: |
-| ![Tufte Charts Baseline](showcase/assets/edward-tufte-charts-baseline.png) | ![Tufte Charts With Skill](showcase/assets/edward-tufte-charts-with-skill.png) |
+---
 
-### Video, Copy, Strategy & Writing Skills (5 / 5 Automated Verifier Diff Cards)
+## Complete v1 Roster (5 Domains x 2 Masters = 10 Skills)
 
-Every non-HTML skill also ships a zero-dependency Node.js verifier (`npm run benchmark:verify`: **Baseline FAIL 10/10 -> With-Skill PASS 10/10**).
+Every skill automatically responds in the user's language (English, Korean, Japanese, etc.), bundles a `1600x1000` Visual Reference Plate (`assets/reference-sheet.png`), and ships a zero-dependency Node.js verifier.
 
-#### 6. `mrbeast-retention-script` - Baseline FAIL (0/5 titles <=50 chars, `"Hey guys"` slop) -> With-Skill PASS (3/3 titles 40-43 chars, 19 beats <=28s gap) - [Before](showcase/benchmarks/mrbeast-retention-script/baseline.md) · [After](showcase/benchmarks/mrbeast-retention-script/with-skill.md)
-![MrBeast Retention Script Diff](showcase/assets/mrbeast-retention-script-diff.png)
+| Domain | Skill | Inspired By (Unofficial) | Reference Plate | Automated Verifier (`Baseline -> Skill`) |
+| :--- | :--- | :--- | :---: | :--- |
+| **Design & Data** | [`dieter-rams-ui`](skills/dieter-rams-ui/SKILL.md) | Dieter Rams (10 Principles) | [Plate](skills/dieter-rams-ui/assets/reference-sheet.png) | `check-ui-restraint.mjs` (`FAIL -> PASS`) |
+| **Design & Data** | [`edward-tufte-charts`](skills/edward-tufte-charts/SKILL.md) | Edward Tufte | [Plate](skills/edward-tufte-charts/assets/reference-sheet.png) | `check-svg-chartjunk.mjs` (`FAIL -> PASS`) |
+| **Presentation** | [`steve-jobs-keynote`](skills/steve-jobs-keynote/SKILL.md) | Steve Jobs & Apple Keynote | [Plate](skills/steve-jobs-keynote/assets/reference-sheet.png) | `check-slide-overflow.mjs` (`FAIL -> PASS`) |
+| **Presentation** | [`mckinsey-deck`](skills/mckinsey-deck/SKILL.md) | McKinsey & Company | [Plate](skills/mckinsey-deck/assets/reference-sheet.png) | `check-deck-structure.mjs` (`FAIL -> PASS`) |
+| **Planning & Writing** | [`amazon-6pager`](skills/amazon-6pager/SKILL.md) | Amazon Working Backwards | [Plate](skills/amazon-6pager/assets/reference-sheet.png) | `check-narrative-density.mjs` (`FAIL -> PASS`) |
+| **Planning & Writing** | [`paul-graham-essay`](skills/paul-graham-essay/SKILL.md) | Paul Graham | [Plate](skills/paul-graham-essay/assets/reference-sheet.png) | `check-pg-essay.mjs` (`FAIL -> PASS`) |
+| **Marketing & Copy** | [`david-ogilvy-copy`](skills/david-ogilvy-copy/SKILL.md) | David Ogilvy | [Plate](skills/david-ogilvy-copy/assets/reference-sheet.png) | `check-ogilvy-copy.mjs` (`FAIL -> PASS`) |
+| **Marketing & Copy** | [`april-dunford-positioning`](skills/april-dunford-positioning/SKILL.md) | April Dunford | [Plate](skills/april-dunford-positioning/assets/reference-sheet.png) | `check-positioning-canvas.mjs` (`FAIL -> PASS`) |
+| **Video & Story** | [`mrbeast-retention-script`](skills/mrbeast-retention-script/SKILL.md) | MrBeast (Jimmy Donaldson) | [Plate](skills/mrbeast-retention-script/assets/reference-sheet.png) | `check-retention-script.mjs` (`FAIL -> PASS`) |
+| **Video & Story** | [`pixar-story-spine`](skills/pixar-story-spine/SKILL.md) | Pixar & 22 Rules | [Plate](skills/pixar-story-spine/assets/reference-sheet.png) | `check-story-spine.mjs` (`FAIL -> PASS`) |
 
-#### 7. `pixar-story-spine` - Baseline FAIL (0 flaw anchors, 0/6 causal markers) -> With-Skill PASS (5 flaw anchors, 6/6 `Therefore/But` markers) - [Before](showcase/benchmarks/pixar-story-spine/baseline.md) · [After](showcase/benchmarks/pixar-story-spine/with-skill.md)
-![Pixar Story Spine Diff](showcase/assets/pixar-story-spine-diff.png)
+---
 
-#### 8. `david-ogilvy-copy` - Baseline FAIL (0 headline candidates explored) -> With-Skill PASS (3 winners from 10 formulas, 9 audited facts, 0 buzzwords) - [Before](showcase/benchmarks/david-ogilvy-copy/baseline.md) · [After](showcase/benchmarks/david-ogilvy-copy/with-skill.md)
+## Copy, Positioning, Video & Essay Benchmark Cards (5 / 5 Verified)
+
+<details>
+<summary>Expand all 5 automated A/B diff cards (<code>david-ogilvy-copy</code>, <code>april-dunford-positioning</code>, <code>paul-graham-essay</code>, <code>mrbeast-retention-script</code>, <code>pixar-story-spine</code>)</summary>
+
+#### `david-ogilvy-copy` - [Before](showcase/benchmarks/david-ogilvy-copy/baseline.md) · [After](showcase/benchmarks/david-ogilvy-copy/with-skill.md)
 ![David Ogilvy Copy Diff](showcase/assets/david-ogilvy-copy-diff.png)
 
-#### 9. `april-dunford-positioning` - Baseline FAIL (1990s Mad-Libs formula) -> With-Skill PASS (5/5 strict dependency canvas + 3-style category stress-test) - [Before](showcase/benchmarks/april-dunford-positioning/baseline.md) · [After](showcase/benchmarks/april-dunford-positioning/with-skill.md)
+#### `april-dunford-positioning` - [Before](showcase/benchmarks/april-dunford-positioning/baseline.md) · [After](showcase/benchmarks/april-dunford-positioning/with-skill.md)
 ![April Dunford Positioning Diff](showcase/assets/april-dunford-positioning-diff.png)
 
-#### 10. `paul-graham-essay` - Baseline FAIL (5-paragraph scaffolding, 0 questions) -> With-Skill PASS (2 self-interrogations, 18.2% short punches) - [Before](showcase/benchmarks/paul-graham-essay/baseline.md) · [After](showcase/benchmarks/paul-graham-essay/with-skill.md)
+#### `paul-graham-essay` - [Before](showcase/benchmarks/paul-graham-essay/baseline.md) · [After](showcase/benchmarks/paul-graham-essay/with-skill.md)
 ![Paul Graham Essay Diff](showcase/assets/paul-graham-essay-diff.png)
 
--> Full reproduction commands and 10/10 verifier scoreboard in **[`showcase/README.md`](showcase/README.md)**.
+#### `mrbeast-retention-script` - [Before](showcase/benchmarks/mrbeast-retention-script/baseline.md) · [After](showcase/benchmarks/mrbeast-retention-script/with-skill.md)
+![MrBeast Retention Script Diff](showcase/assets/mrbeast-retention-script-diff.png)
+
+#### `pixar-story-spine` - [Before](showcase/benchmarks/pixar-story-spine/baseline.md) · [After](showcase/benchmarks/pixar-story-spine/with-skill.md)
+![Pixar Story Spine Diff](showcase/assets/pixar-story-spine-diff.png)
+
+</details>
 
 ---
 
-## Not Another Prompt List: The 4-Part Architecture
-
-Every skill in `skills/<skill-name>/` is engineered to the [Master Souls Skill Specification](docs/skill-spec.md):
-
-```text
-skills/<skill-name>/
-├── SKILL.md                   # Concise operational guide (progressive disclosure)
-│   ├── 1. Core Philosophy     # 3-5 falsifiable domain rules (no vague platitudes)
-│   ├── 2. Execution Workflow  # Step-by-step deterministic build pipeline
-│   ├── 3. Banned AI Slop      # Named LLM habits paired with exact replacements
-│   └── 4. Self-Scoring Rubric # 100-point rubric (pass >= 85 before final output)
-├── references/                # Deep playbooks + line-by-line Before/After rewrites
-├── assets/                    # Zero-CDN HTML/SVG templates (visual & doc skills)
-└── scripts/                   # Zero-dependency Node.js linters (visual & doc skills)
-```
-
-### Bundled Verification Scripts (10 / 10 Skills)
-
-Every single skill ships a runnable, zero-dependency Node.js (`>=18`) craft verifier that agents run before delivering final output (`npm run benchmark:verify` verifies all 10 pairs: **Baseline FAIL 10/10 -> With-Skill PASS 10/10**):
-
-- `skills/steve-jobs-keynote/scripts/check-slide-overflow.mjs` - Enforces 1-Slide-1-Message word ceiling, bullet cap, and zero thick-`border-left` slop CSS.
-- `skills/mckinsey-deck/scripts/check-deck-structure.mjs` - Class-agnostic check for Action Titles, exhibits, source footers, executive word density, and zero floating nav widgets.
-- `skills/david-ogilvy-copy/scripts/check-ogilvy-copy.mjs` - Audits headline exploration, quantified hero proof, zero SaaS buzzwords, zero weak CTAs, and zero leaked meta-rubrics.
-- `skills/april-dunford-positioning/scripts/check-positioning-canvas.mjs` - Bans 1990s Mad-Libs templates and enforces all 5 Dunford components in strict dependency order.
-- `skills/mrbeast-retention-script/scripts/check-retention-script.mjs` - Audits <=50-char mobile titles, timestamped pacing gaps (<=45s), zero intro slop, and zero outro decay.
-- `skills/pixar-story-spine/scripts/check-story-spine.mjs` - Verifies explicit protagonist flaw/tension anchors, `Therefore / But` causal spine markers, and zero preachy clichés.
-- `skills/amazon-6pager/scripts/check-narrative-density.mjs` - Flags bullet-to-prose ratio violations (>25%), unquantified weasel words, and core 6-page word-budget drift.
-- `skills/paul-graham-essay/scripts/check-pg-essay.mjs` - Rejects 5-paragraph scaffolding (`First/Second/Third`), checks mid-essay self-interrogation, and verifies short-punch spoken rhythm.
-- `skills/dieter-rams-ui/scripts/check-ui-restraint.mjs` - Audits fake-app chrome bloat, pill-badge clutter, `tabular-nums`, `:focus-visible`, and restrained signal-color economy.
-- `skills/edward-tufte-charts/scripts/check-svg-chartjunk.mjs` - Audits inline SVGs for `viewBox`/accessibility, drop shadows, heavy grids, rainbow palettes, pie charts, and detached legends.
-
----
-
-## Local Development & Verification
-
-Clone the repository and run the automated quality gates (Node.js >= 18, zero external dependencies):
+## Real Engineering Tooling (Zero Dependencies, Node >= 18)
 
 ```bash
-# Validate all 10 skills against the skills.sh & Master Souls 4-Part Standard
+# 1. Validate all 10 skills (frontmatter, 4-part structure, reference-sheet.png, verifiers)
 npm run validate
 
-# Smoke-test all 4 HTML/SVG verification scripts against their bundled golden templates
+# 2. Smoke-test bundled golden HTML/SVG templates against their craft verifiers
 npm run test:scripts
 
-# Scaffold a new community master skill
+# 3. Reproduce the full 10/10 A/B benchmark scoreboard (Baseline FAIL 10/10 -> Skill PASS 10/10)
+npm run benchmark:verify
+
+# 4. Run the quality-gated HTML-to-PDF exporter (blocks export if craft verifier fails!)
+npm run export:pdf -- showcase/experiments/exp1-korean-deck/steve-jobs.html out.pdf
+
+# 5. Scaffold a new community master skill
 npm run scaffold -- <skill-name> <domain> "<Master Name>"
+```
+
+```text
+=== Master Souls 10-Skill Automated A/B Verification ===
+
+Skill                        | Baseline   | With Skill
+-----------------------------+------------+-----------
+steve-jobs-keynote           | FAIL       | PASS
+mckinsey-deck                | FAIL       | PASS
+david-ogilvy-copy            | FAIL       | PASS
+april-dunford-positioning    | FAIL       | PASS
+mrbeast-retention-script     | FAIL       | PASS
+pixar-story-spine            | FAIL       | PASS
+amazon-6pager                | FAIL       | PASS
+paul-graham-essay            | FAIL       | PASS
+dieter-rams-ui               | FAIL       | PASS
+edward-tufte-charts          | FAIL       | PASS
+
+Summary: Baseline FAIL = 10/10 | With-Skill PASS = 10/10
 ```
 
 ---
 
 ## Contributing
 
-Want to add a new master soul (e.g., *Richard Feynman Explaining*, *Jony Ive Industrial Critique*, *Don Norman Usability*, *Robert McKee Screenplay*)?
+Want to contribute a new craft engine (e.g., *Richard Feynman Explaining*, *Josef Muller-Brockmann Grid*, *Don Norman Usability*, *Stripe API Docs*)?
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/skill-spec.md](docs/skill-spec.md), scaffold from `templates/skill-template/`, and make sure `npm run validate` passes with zero errors before opening a PR.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/skill-spec.md](docs/skill-spec.md), scaffold with `npm run scaffold`, include an `assets/reference-sheet.png` plate and a `scripts/check-*.mjs` verifier, and make sure `npm run validate` passes before opening a PR.
 
 ---
 
@@ -192,5 +173,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/skill-spec.md](docs/skill-spec
 
 All skills in **Master Souls** are **unofficial, independent, community-authored guides** inspired by the publicly documented principles, books, lectures, and craft methodologies of the named masters and institutions.
 
-- This project is **not affiliated with, sponsored by, or endorsed by** Apple Inc., McKinsey & Company, Ogilvy, April Dunford, MrBeast, Pixar Animation Studios, Amazon, Paul Graham, Braun / Dieter Rams, or Edward Tufte.
-- No proprietary slide decks, commercial fonts, copyrighted original works, or confidential materials are included. Every template, example, and verifier script in this repository is original and released under the [MIT License](LICENSE).
+- Not affiliated with, sponsored by, or endorsed by Apple Inc., McKinsey & Company, Ogilvy, April Dunford, MrBeast, Pixar Animation Studios, Amazon, Paul Graham, Braun / Dieter Rams, or Edward Tufte.
+- No proprietary slide decks, commercial fonts, copyrighted original works, or confidential materials are included. All code, reference plates, templates, and verifiers are original works under the [MIT License](LICENSE).

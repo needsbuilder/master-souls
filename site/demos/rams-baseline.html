@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webhook Delivery &amp; Retry Settings - Developer Console</title>
+  <style>
+    :root {
+      --bg-app: #f7f8fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f2f4f7;
+      --bg-hover: #f9fafb;
+      --border-default: #e2e6ec;
+      --border-strong: #cdd4de;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --status-ok: #15803d;
+      --status-ok-bg: #f0fdf4;
+      --status-ok-border: #bbf7d0;
+      --status-warn: #b45309;
+      --status-warn-bg: #fffbeb;
+      --status-warn-border: #fde68a;
+      --status-err: #b91c1c;
+      --status-err-bg: #fef2f2;
+      --status-err-border: #fecaca;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.03);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 16px;
+      border-bottom: 1px solid var(--border-default);
+      margin-bottom: 16px;
+    }
+
+    .workspace-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .workspace-meta {
+      min-width: 0;
+    }
+
+    .workspace-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .workspace-env {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .env-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-ok);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 18px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 10px 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item a:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active a {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-default);
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .api-version {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Workspace */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text-primary);
+    }
+
+    .breadcrumb .current {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unsaved-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--status-warn);
+      background: var(--status-warn-bg);
+      border: 1px solid var(--status-warn-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .unsaved-pill.visible {
+      display: inline-flex;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: #9ca3af;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0.5px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger-outline {
+      color: var(--status-err);
+      border-color: var(--status-err-border);
+      background: var(--bg-surface);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--status-err-bg);
+      border-color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .btn-icon {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Content Container */
+    .content {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 32px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .endpoint-id {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .page-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Metric Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-ok {
+      color: var(--status-ok);
+      background: var(--status-ok-bg);
+      border-color: var(--status-ok-border);
+    }
+
+    .status-ok .status-dot {
+      background: var(--status-ok);
+    }
+
+    .status-warn {
+      color: var(--status-warn);
+      background: var(--status-warn-bg);
+      border-color: var(--status-warn-border);
+    }
+
+    .status-warn .status-dot {
+      background: var(--status-warn);
+    }
+
+    .status-err {
+      color: var(--status-err);
+      background: var(--status-err-bg);
+      border-color: var(--status-err-border);
+    }
+
+    .status-err .status-dot {
+      background: var(--status-err);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .card-body {
+      padding: 20px 22px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .input-group {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      overflow: hidden;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .input-group:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .input-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      background: var(--bg-subtle);
+      border-right: 1px solid var(--border-default);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .input-group .text-input {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .text-input:focus,
+    .select-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .input-group .text-input:focus {
+      box-shadow: none;
+    }
+
+    .endpoint-status-bar {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .endpoint-status-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-meta-item {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 14px;
+      background: var(--border-strong);
+    }
+
+    /* Toggle Switch */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .toggle-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      width: 36px;
+      height: 20px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      position: relative;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-thumb {
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease;
+    }
+
+    .toggle-input:checked + .toggle-track {
+      background: var(--accent);
+    }
+
+    .toggle-input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(16px);
+    }
+
+    .toggle-input:focus-visible + .toggle-track {
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Retry Backoff Policy Selector */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .policy-option {
+      position: relative;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      background: var(--bg-surface);
+      transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .policy-option:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .policy-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .policy-radio {
+      margin-top: 2px;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .policy-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .policy-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .policy-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .policy-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #dbeafe;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .policy-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .policy-formula {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .retry-schedule-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .schedule-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .schedule-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .schedule-summary {
+      color: var(--text-secondary);
+    }
+
+    .schedule-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .schedule-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 12px;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .schedule-chip span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .schedule-arrow {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .policy-controls-row {
+      display: grid;
+      grid-template-columns: 200px 200px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-default);
+    }
+
+    /* Signing Secret Section */
+    .secret-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .secret-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      min-width: 0;
+    }
+
+    .secret-value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .secret-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-default);
+      font-size: 12.5px;
+    }
+
+    .secret-meta-label {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+
+    .secret-meta-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .rotate-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--status-warn-bg);
+      border: 1px solid var(--status-warn-border);
+      border-radius: var(--radius-md);
+    }
+
+    .rotate-panel.open {
+      display: block;
+    }
+
+    .rotate-panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--status-warn);
+      margin-bottom: 4px;
+    }
+
+    .rotate-panel-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .rotate-panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Recent Delivery Logs Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 11px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      white-space: nowrap;
+    }
+
+    tbody tr.log-row {
+      border-bottom: 1px solid var(--border-default);
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+    }
+
+    tbody tr.log-row:hover {
+      background: var(--bg-hover);
+    }
+
+    tbody tr.log-row.expanded {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-primary);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .http-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+    }
+
+    .http-2xx {
+      color: var(--status-ok);
+      background: var(--status-ok-bg);
+      border-color: var(--status-ok-border);
+    }
+
+    .http-4xx {
+      color: var(--status-warn);
+      background: var(--status-warn-bg);
+      border-color: var(--status-warn-border);
+    }
+
+    .http-5xx {
+      color: var(--status-err);
+      background: var(--status-err-bg);
+      border-color: var(--status-err-border);
+    }
+
+    .event-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .event-type {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .event-id {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .latency-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .latency-slow {
+      color: var(--status-err);
+      font-weight: 600;
+    }
+
+    .log-detail-row {
+      display: none;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .log-detail-row.open {
+      display: table-row;
+    }
+
+    .log-detail-cell {
+      padding: 0 22px 16px;
+      white-space: normal;
+    }
+
+    .log-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 12px;
+    }
+
+    .code-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-pane-head {
+      padding: 7px 11px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-pane pre {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    /* Footer Save Bar */
+    .save-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .save-footer-info {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .save-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+      .policy-controls-row {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .log-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Developer Console Navigation">
+      <div class="workspace-header">
+        <div class="workspace-mark">NV</div>
+        <div class="workspace-meta">
+          <div class="workspace-name">Northstar Cloud</div>
+          <div class="workspace-env"><span class="env-dot"></span>Production</div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Platform</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#overview">
+              <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+              Overview
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#api-keys">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+              API Keys
+            </a>
+          </li>
+          <li class="nav-item active">
+            <a href="#webhooks" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"></path><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"></path><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"></path></svg>
+              Webhooks
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#events">
+              <svg class="nav-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              Event Stream
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Observability</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#logs">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+              Request Logs
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#alerts">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              Failure Alerts
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="api-version">
+          <span>API Version</span>
+          <span class="mono">2026-10-01</span>
+        </div>
+        <div>Region: us-east-1</div>
+      </div>
+    </aside>
+
+    <!-- Main Panel -->
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#developers">Developers</a>
+          <span>/</span>
+          <a href="#webhooks">Webhooks</a>
+          <span>/</span>
+          <span class="current">Billing &amp; Checkout Sink</span>
+        </nav>
+
+        <div class="topbar-actions">
+          <span class="unsaved-pill" id="unsavedIndicator">
+            <span class="status-dot" style="background: var(--status-warn);"></span>
+            Unsaved changes
+          </span>
+          <button type="button" class="btn" id="testPingBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Send Test Event
+          </button>
+          <button type="button" class="btn btn-primary" id="topSaveBtn">
+            Save Changes
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Page Title -->
+        <section class="page-header">
+          <div>
+            <div class="page-title-row">
+              <h1 class="page-title">Webhook Delivery &amp; Retry Settings</h1>
+              <span class="endpoint-id mono">we_01J9K4M8X2Q7P</span>
+            </div>
+            <p class="page-subtitle">Configure endpoint health, retry backoff schedule, HMAC signing secrets, and inspect recent delivery attempts.</p>
+          </div>
+          <label class="toggle-wrap" title="Toggle webhook delivery">
+            <input type="checkbox" class="toggle-input" id="endpointEnabledToggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span id="endpointToggleLabel">Deliveries Active</span>
+          </label>
+        </section>
+
+        <!-- Summary Metrics -->
+        <section class="metrics-strip" aria-label="24 Hour Delivery Metrics">
+          <div class="metric-card">
+            <div class="metric-label">Endpoint Status</div>
+            <div class="metric-value">
+              <span class="status-badge status-ok" id="headerStatusBadge">
+                <span class="status-dot"></span>
+                <span id="headerStatusText">Healthy</span>
+              </span>
+            </div>
+            <div class="metric-sub" id="lastVerifiedText">TLS 1.3 verified 2m ago</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">24h Success Rate</div>
+            <div class="metric-value tabular">99.42%</div>
+            <div class="metric-sub tabular">1,894 succeeded / 11 failed</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Median Latency (p50)</div>
+            <div class="metric-value tabular">148 ms</div>
+            <div class="metric-sub tabular">p95: 382 ms</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Pending Retries</div>
+            <div class="metric-value tabular">1</div>
+            <div class="metric-sub">Next attempt in 11m 40s</div>
+          </div>
+        </section>
+
+        <!-- 1. Endpoint URL & Status -->
+        <section class="card" aria-labelledby="endpoint-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="endpoint-heading">Endpoint URL &amp; Status</h2>
+              <p class="card-desc">Subscribed events are delivered via HTTP POST with a JSON payload and signature header.</p>
+            </div>
+            <span class="status-badge status-ok" id="endpointCardStatus">
+              <span class="status-dot"></span>
+              Reachable (200 OK)
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="endpointUrl">
+                  Destination URL
+                  <span class="field-hint">HTTPS required in Production</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-prefix mono">POST</span>
+                  <input
+                    type="url"
+                    id="endpointUrl"
+                    class="text-input mono"
+                    value="https://api.acme-payments.io/v2/webhooks/billing"
+                    spellcheck="false"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="requestTimeout">Request Timeout</label>
+                <select id="requestTimeout" class="select-input">
+                  <option value="5000">5 seconds</option>
+                  <option value="10000" selected>10 seconds (Default)</option>
+                  <option value="15000">15 seconds</option>
+                  <option value="30000">30 seconds</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="endpoint-status-bar">
+              <div class="endpoint-status-left">
+                <div class="status-meta-item">
+                  <strong>TLS Certificate:</strong> Valid until Aug 14, 2027
+                </div>
+                <span class="divider-v"></span>
+                <div class="status-meta-item">
+                  <strong>Subscribed Events:</strong> 8 billing &amp; payout events
+                </div>
+                <span class="divider-v"></span>
+                <div class="status-meta-item">
+                  <strong>IP Allowlist:</strong> Static egress enabled
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm" id="verifyEndpointBtn">Verify Endpoint</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Retry Backoff Policy Selector -->
+        <section class="card" aria-labelledby="retry-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="retry-heading">Retry Backoff Policy</h2>
+              <p class="card-desc">Define how failed deliveries (timeouts, 429, or 5xx responses) are retried before moving to the dead-letter queue.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="policy-grid" role="radiogroup" aria-label="Retry backoff policy">
+              <label class="policy-option selected" data-policy="exponential">
+                <input type="radio" name="backoffPolicy" value="exponential" class="policy-radio" checked />
+                <div class="policy-content">
+                  <div class="policy-top">
+                    <span class="policy-name">Exponential Backoff with Jitter</span>
+                    <span class="policy-tag">Recommended</span>
+                  </div>
+                  <p class="policy-desc">Doubles delay between attempts with +/-15% jitter to prevent thundering herds during outages.</p>
+                  <div class="policy-formula">delay = base * 2^(n-1) +/- 15%</div>
+                </div>
+              </label>
+
+              <label class="policy-option" data-policy="linear">
+                <input type="radio" name="backoffPolicy" value="linear" class="policy-radio" />
+                <div class="policy-content">
+                  <div class="policy-top">
+                    <span class="policy-name">Linear Fixed Interval</span>
+                  </div>
+                  <p class="policy-desc">Retries at steady, predictable intervals. Suitable for consumers with fixed maintenance windows.</p>
+                  <div class="policy-formula">delay = 15m * attempt</div>
+                </div>
+              </label>
+
+              <label class="policy-option" data-policy="fast">
+                <input type="radio" name="backoffPolicy" value="fast" class="policy-radio" />
+                <div class="policy-content">
+                  <div class="policy-top">
+                    <span class="policy-name">Rapid Burst Retry</span>
+                  </div>
+                  <p class="policy-desc">Short retry cycle for latency-sensitive workflows that only experience brief transient blips.</p>
+                  <div class="policy-formula">delays = 10s, 30s, 90s, 3m</div>
+                </div>
+              </label>
+
+              <label class="policy-option" data-policy="none">
+                <input type="radio" name="backoffPolicy" value="none" class="policy-radio" />
+                <div class="policy-content">
+                  <div class="policy-top">
+                    <span class="policy-name">No Automatic Retries</span>
+                  </div>
+                  <p class="policy-desc">Deliver each event once. Failed deliveries are logged immediately for manual replay only.</p>
+                  <div class="policy-formula">attempts = 1 (manual replay)</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="retry-schedule-box">
+              <div class="schedule-header">
+                <span class="schedule-title">Effective Retry Schedule Preview</span>
+                <span class="schedule-summary tabular" id="scheduleSummary">Up to 5 retries over ~15 hours</span>
+              </div>
+              <div class="schedule-steps" id="scheduleSteps">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="policy-controls-row">
+              <div class="field">
+                <label class="field-label" for="maxAttempts">Max Retry Attempts</label>
+                <select id="maxAttempts" class="select-input">
+                  <option value="3">3 retries</option>
+                  <option value="5" selected>5 retries</option>
+                  <option value="7">7 retries</option>
+                  <option value="10">10 retries</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="retryCodes">Retryable Responses</label>
+                <select id="retryCodes" class="select-input">
+                  <option value="5xx-429" selected>Timeouts, 429, 5xx</option>
+                  <option value="non-2xx">All non-2xx responses</option>
+                  <option value="5xx-only">Timeouts &amp; 5xx only</option>
+                </select>
+              </div>
+
+              <label class="toggle-wrap" style="padding-top: 20px;">
+                <input type="checkbox" class="toggle-input" id="autoDisableToggle" checked />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span>Auto-pause endpoint after 48h of consecutive failures</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Signing Secret Reveal / Rotate Control -->
+        <section class="card" aria-labelledby="secret-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="secret-heading">Signing Secret</h2>
+              <p class="card-desc">Verify incoming requests using the <code class="mono">X-Northstar-Signature</code> HMAC-SHA256 header.</p>
+            </div>
+            <span class="status-badge status-ok" id="secretStatusBadge">
+              <span class="status-dot"></span>
+              <span id="secretStatusText">Single Active Key</span>
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="secret-row">
+              <div class="secret-box" aria-live="polite">
+                <span class="secret-value" id="secretValueDisplay">whsec_••••••••••••••••••••••••••••••••••••</span>
+              </div>
+              <button type="button" class="btn" id="revealSecretBtn">
+                <svg class="btn-icon" id="revealIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span id="revealSecretLabel">Reveal</span>
+              </button>
+              <button type="button" class="btn" id="copySecretBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+              </button>
+              <button type="button" class="btn btn-danger-outline" id="openRotateBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Rotate Secret
+              </button>
+            </div>
+
+            <div class="rotate-panel" id="rotatePanel" role="region" aria-label="Rotate signing secret confirmation">
+              <div class="rotate-panel-title">Rotate webhook signing secret</div>
+              <p class="rotate-panel-desc">
+                Generating a new secret keeps the current secret valid during the grace period so you can deploy without dropping events.
+              </p>
+              <div class="rotate-panel-actions">
+                <select id="graceWindowSelect" class="select-input" style="width: 220px;">
+                  <option value="24h" selected>Keep old secret valid for 24 hours</option>
+                  <option value="72h">Keep old secret valid for 72 hours</option>
+                  <option value="immediate">Expire old secret immediately</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="confirmRotateBtn">Generate New Secret</button>
+                <button type="button" class="btn btn-sm" id="cancelRotateBtn">Cancel</button>
+              </div>
+            </div>
+
+            <div class="secret-meta-grid">
+              <div>
+                <div class="secret-meta-label">Algorithm</div>
+                <div class="secret-meta-value mono">HMAC-SHA256</div>
+              </div>
+              <div>
+                <div class="secret-meta-label">Last Rotated</div>
+                <div class="secret-meta-value" id="secretRotatedAt">Nov 12, 2026 (27 days ago)</div>
+              </div>
+              <div>
+                <div class="secret-meta-label">Grace Window</div>
+                <div class="secret-meta-value" id="secretGraceInfo">None active</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Recent 5 Delivery Logs -->
+        <section class="card" aria-labelledby="logs-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="logs-heading">Recent Delivery Logs</h2>
+              <p class="card-desc">Last 5 webhook delivery attempts to this endpoint. Click any row to inspect response details.</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="refreshLogsBtn">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>HTTP Status</th>
+                  <th>Event &amp; Delivery ID</th>
+                  <th>Attempt</th>
+                  <th>Latency</th>
+                  <th>Timestamp</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="deliveryLogsBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Primary Save Changes Action Bar -->
+        <section class="save-footer" aria-label="Save configuration">
+          <div class="save-footer-info" id="saveFooterStatus">
+            All webhook delivery settings are synced with Production.
+          </div>
+          <div class="save-footer-actions">
+            <button type="button" class="btn" id="discardBtn" disabled>Discard</button>
+            <button type="button" class="btn btn-primary" id="bottomSaveBtn">Save Changes</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // Initial configuration state
+      const savedState = {
+        enabled: true,
+        url: "https://api.acme-payments.io/v2/webhooks/billing",
+        timeout: "10000",
+        policy: "exponential",
+        maxAttempts: "5",
+        retryCodes: "5xx-429",
+        autoDisable: true
+      };
+
+      let currentSecret = "whsec_8f4c2a91e7b04d65a3c8192f5d0e7b41a9c3e6f2";
+      let secretRevealed = false;
+
+      const schedulePresets = {
+        exponential: {
+          steps: ["1m", "5m", "30m", "2h", "12h", "24h", "36h", "48h", "60h", "72h"],
+          summary: (n) => `Up to ${n} retries with +/-15% jitter`
+        },
+        linear: {
+          steps: ["15m", "30m", "45m", "60m", "75m", "90m", "105m", "120m", "135m", "150m"],
+          summary: (n) => `${n} retries at fixed 15-minute intervals`
+        },
+        fast: {
+          steps: ["10s", "30s", "90s", "3m", "5m", "10m", "15m", "20m", "30m", "45m"],
+          summary: (n) => `${n} rapid burst retries for transient errors`
+        },
+        none: {
+          steps: [],
+          summary: () => "Single delivery attempt; no automatic retries"
+        }
+      };
+
+      const deliveryLogs = [
+        {
+          id: "dlv_01J9M8P2K4Q1",
+          event: "invoice.payment_succeeded",
+          status: 200,
+          statusText: "OK",
+          attempt: "1 / 5",
+          latencyMs: 142,
+          time: "2 mins ago",
+          timestamp: "2026-12-09 01:19:14 UTC",
+          requestHeaders: "POST /v2/webhooks/billing HTTP/2\nX-Northstar-Event: invoice.payment_succeeded\nX-Northstar-Delivery: dlv_01J9M8P2K4Q1\nX-Northstar-Signature: t=1796779154,v1=9f4a...81c2",
+          responseBody: '{\n  "received": true,\n  "invoice_id": "in_9284102",\n  "processed_ms": 18\n}'
+        },
+        {
+          id: "dlv_01J9M7X8R9V2",
+          event: "customer.subscription.updated",
+          status: 200,
+          statusText: "OK",
+          attempt: "1 / 5",
+          latencyMs: 164,
+          time: "14 mins ago",
+          timestamp: "2026-12-09 01:07:03 UTC",
+          requestHeaders: "POST /v2/webhooks/billing HTTP/2\nX-Northstar-Event: customer.subscription.updated\nX-Northstar-Delivery: dlv_01J9M7X8R9V2\nX-Northstar-Signature: t=1796778423,v1=3b1e...40d9",
+          responseBody: '{\n  "received": true,\n  "subscription_id": "sub_441098"\n}'
+        },
+        {
+          id: "dlv_01J9M6L3T5W8",
+          event: "charge.failed",
+          status: 502,
+          statusText: "Bad Gateway",
+          attempt: "3 / 5 (Retrying)",
+          latencyMs: 5012,
+          time: "38 mins ago",
+          timestamp: "2026-12-09 00:43:29 UTC",
+          requestHeaders: "POST /v2/webhooks/billing HTTP/2\nX-Northstar-Event: charge.failed\nX-Northstar-Delivery: dlv_01J9M6L3T5W8\nX-Northstar-Signature: t=1796777009,v1=c712...e21a",
+          responseBody: '502 Bad Gateway\nUpstream billing-worker timed out after 5000ms.\nScheduled next retry #4 in 11m 40s.'
+        },
+        {
+          id: "dlv_01J9M5D0N7Y4",
+          event: "checkout.session.completed",
+          status: 429,
+          statusText: "Too Many Requests",
+          attempt: "2 / 5 (Succeeded on #2)",
+          latencyMs: 318,
+          time: "1 hr ago",
+          timestamp: "2026-12-09 00:16:51 UTC",
+          requestHeaders: "POST /v2/webhooks/billing HTTP/2\nX-Northstar-Event: checkout.session.completed\nX-Northstar-Delivery: dlv_01J9M5D0N7Y4\nX-Northstar-Signature: t=1796775411,v1=7a91...0b55",
+          responseBody: '{\n  "error": "rate_limit_exceeded",\n  "retry_after": 60\n}'
+        },
+        {
+          id: "dlv_01J9M3H6B1Z9",
+          event: "payout.paid",
+          status: 200,
+          statusText: "OK",
+          attempt: "1 / 5",
+          latencyMs: 129,
+          time: "2 hrs ago",
+          timestamp: "2026-12-08 23:21:08 UTC",
+          requestHeaders: "POST /v2/webhooks/billing HTTP/2\nX-Northstar-Event: payout.paid\nX-Northstar-Delivery: dlv_01J9M3H6B1Z9\nX-Northstar-Signature: t=1796772068,v1=52d4...99f0",
+          responseBody: '{\n  "received": true,\n  "payout_id": "po_778210"\n}'
+        }
+      ];
+
+      // DOM refs
+      const endpointEnabledToggle = document.getElementById("endpointEnabledToggle");
+      const endpointToggleLabel = document.getElementById("endpointToggleLabel");
+      const headerStatusBadge = document.getElementById("headerStatusBadge");
+      const headerStatusText = document.getElementById("headerStatusText");
+      const endpointCardStatus = document.getElementById("endpointCardStatus");
+      const endpointUrlInput = document.getElementById("endpointUrl");
+      const requestTimeoutSelect = document.getElementById("requestTimeout");
+      const maxAttemptsSelect = document.getElementById("maxAttempts");
+      const retryCodesSelect = document.getElementById("retryCodes");
+      const autoDisableToggle = document.getElementById("autoDisableToggle");
+      const policyOptions = document.querySelectorAll(".policy-option");
+      const scheduleStepsEl = document.getElementById("scheduleSteps");
+      const scheduleSummaryEl = document.getElementById("scheduleSummary");
+      const unsavedIndicator = document.getElementById("unsavedIndicator");
+      const saveFooterStatus = document.getElementById("saveFooterStatus");
+      const discardBtn = document.getElementById("discardBtn");
+      const topSaveBtn = document.getElementById("topSaveBtn");
+      const bottomSaveBtn = document.getElementById("bottomSaveBtn");
+      const testPingBtn = document.getElementById("testPingBtn");
+      const verifyEndpointBtn = document.getElementById("verifyEndpointBtn");
+      const secretValueDisplay = document.getElementById("secretValueDisplay");
+      const revealSecretBtn = document.getElementById("revealSecretBtn");
+      const revealSecretLabel = document.getElementById("revealSecretLabel");
+      const copySecretBtn = document.getElementById("copySecretBtn");
+      const openRotateBtn = document.getElementById("openRotateBtn");
+      const rotatePanel = document.getElementById("rotatePanel");
+      const confirmRotateBtn = document.getElementById("confirmRotateBtn");
+      const cancelRotateBtn = document.getElementById("cancelRotateBtn");
+      const graceWindowSelect = document.getElementById("graceWindowSelect");
+      const secretStatusBadge = document.getElementById("secretStatusBadge");
+      const secretStatusText = document.getElementById("secretStatusText");
+      const secretRotatedAt = document.getElementById("secretRotatedAt");
+      const secretGraceInfo = document.getElementById("secretGraceInfo");
+      const deliveryLogsBody = document.getElementById("deliveryLogsBody");
+      const refreshLogsBtn = document.getElementById("refreshLogsBtn");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2800);
+      }
+
+      function getCurrentPolicy() {
+        const checked = document.querySelector('input[name="backoffPolicy"]:checked');
+        return checked ? checked.value : "exponential";
+      }
+
+      function getFormState() {
+        return {
+          enabled: endpointEnabledToggle.checked,
+          url: endpointUrlInput.value.trim(),
+          timeout: requestTimeoutSelect.value,
+          policy: getCurrentPolicy(),
+          maxAttempts: maxAttemptsSelect.value,
+          retryCodes: retryCodesSelect.value,
+          autoDisable: autoDisableToggle.checked
+        };
+      }
+
+      function isDirty() {
+        const cur = getFormState();
+        return Object.keys(savedState).some((k) => cur[k] !== savedState[k]);
+      }
+
+      function updateDirtyUI() {
+        const dirty = isDirty();
+        unsavedIndicator.classList.toggle("visible", dirty);
+        discardBtn.disabled = !dirty;
+        saveFooterStatus.textContent = dirty
+          ? "You have unsaved changes to this webhook endpoint."
+          : "All webhook delivery settings are synced with Production.";
+      }
+
+      function updateEndpointStatusUI() {
+        const active = endpointEnabledToggle.checked;
+        endpointToggleLabel.textContent = active ? "Deliveries Active" : "Deliveries Paused";
+        headerStatusBadge.className = "status-badge " + (active ? "status-ok" : "status-warn");
+        headerStatusText.textContent = active ? "Healthy" : "Paused";
+        endpointCardStatus.className = "status-badge " + (active ? "status-ok" : "status-warn");
+        endpointCardStatus.innerHTML = active
+          ? '<span class="status-dot"></span>Reachable (200 OK)'
+          : '<span class="status-dot"></span>Paused by operator';
+      }
+
+      function renderSchedule() {
+        const policy = getCurrentPolicy();
+        const maxN = parseInt(maxAttemptsSelect.value, 10);
+        const preset = schedulePresets[policy];
+
+        maxAttemptsSelect.disabled = policy === "none";
+        retryCodesSelect.disabled = policy === "none";
+
+        scheduleSummaryEl.textContent = preset.summary(maxN);
+        scheduleStepsEl.innerHTML = "";
+
+        const initialChip = document.createElement("div");
+        initialChip.className = "schedule-chip tabular";
+        initialChip.innerHTML = "<span>Initial</span> 0s";
+        scheduleStepsEl.appendChild(initialChip);
+
+        if (policy === "none") {
+          const endNote = document.createElement("span");
+          endNote.className = "schedule-arrow";
+          endNote.textContent = "-> Dead-letter queue on failure";
+          scheduleStepsEl.appendChild(endNote);
+          return;
+        }
+
+        const steps = preset.steps.slice(0, maxN);
+        steps.forEach((delay, idx) => {
+          const arrow = document.createElement("span");
+          arrow.className = "schedule-arrow";
+          arrow.textContent = "->";
+          scheduleStepsEl.appendChild(arrow);
+
+          const chip = document.createElement("div");
+          chip.className = "schedule-chip tabular";
+          chip.innerHTML = `<span>#${idx + 1}</span> +${delay}`;
+          scheduleStepsEl.appendChild(chip);
+        });
+      }
+
+      function renderSecret() {
+        if (secretRevealed) {
+          secretValueDisplay.textContent = currentSecret;
+          revealSecretLabel.textContent = "Hide";
+        } else {
+          secretValueDisplay.textContent = "whsec_••••••••••••••••••••••••••••••••••••";
+          revealSecretLabel.textContent = "Reveal";
+        }
+      }
+
+      function getStatusClass(code) {
+        if (code >= 200 && code < 300) return "http-2xx";
+        if (code >= 400 && code < 500) return "http-4xx";
+        return "http-5xx";
+      }
+
+      function renderLogs() {
+        deliveryLogsBody.innerHTML = "";
+        deliveryLogs.forEach((log, index) => {
+          const tr = document.createElement("tr");
+          tr.className = "log-row";
+          tr.dataset.index = String(index);
+
+          const latencyClass = log.latencyMs >= 2000 ? "latency-val latency-slow tabular" : "latency-val tabular";
+          tr.innerHTML = `
+            <td>
+              <span class="http-pill ${getStatusClass(log.status)} tabular">${log.status} ${log.statusText}</span>
+            </td>
+            <td>
+              <div class="event-cell">
+                <span class="event-type">${log.event}</span>
+                <span class="event-id">${log.id}</span>
+              </div>
+            </td>
+            <td class="tabular">${log.attempt}</td>
+            <td><span class="${latencyClass}">${log.latencyMs.toLocaleString()} ms</span></td>
+            <td title="${log.timestamp}" style="color: var(--text-secondary);">${log.time}</td>
+            <td style="text-align: right;">
+              <button type="button" class="btn btn-sm redeliver-btn" data-id="${log.id}">Redeliver</button>
+            </td>
+          `;
+
+          const detailTr = document.createElement("tr");
+          detailTr.className = "log-detail-row";
+          detailTr.id = `log-detail-${index}`;
+          detailTr.innerHTML = `
+            <td colspan="6" class="log-detail-cell">
+              <div class="log-detail-grid">
+                <div class="code-pane">
+                  <div class="code-pane-head">
+                    <span>Request Headers</span>
+                    <span class="mono">${log.timestamp}</span>
+                  </div>
+                  <pre>${log.requestHeaders}</pre>
+                </div>
+                <div class="code-pane">
+                  <div class="code-pane-head">
+                    <span>Response Payload</span>
+                    <span class="mono">HTTP ${log.status} (${log.latencyMs} ms)</span>
+                  </div>
+                  <pre>${log.responseBody}</pre>
+                </div>
+              </div>
+            </td>
+          `;
+
+          tr.addEventListener("click", (e) => {
+            if (e.target.closest(".redeliver-btn")) return;
+            const isOpen = detailTr.classList.contains("open");
+            document.querySelectorAll(".log-detail-row.open").forEach((el) => el.classList.remove("open"));
+            document.querySelectorAll(".log-row.expanded").forEach((el) => el.classList.remove("expanded"));
+            if (!isOpen) {
+              detailTr.classList.add("open");
+              tr.classList.add("expanded");
+            }
+          });
+
+          const redeliverBtn = tr.querySelector(".redeliver-btn");
+          redeliverBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showToast(`Queued manual redelivery for ${log.id}`);
+          });
+
+          deliveryLogsBody.appendChild(tr);
+          deliveryLogsBody.appendChild(detailTr);
+        });
+      }
+
+      // Policy card selection
+      policyOptions.forEach((card) => {
+        card.addEventListener("click", () => {
+          const radio = card.querySelector('input[type="radio"]');
+          radio.checked = true;
+          policyOptions.forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          renderSchedule();
+          updateDirtyUI();
+        });
+      });
+
+      // Form change listeners
+      endpointEnabledToggle.addEventListener("change", () => {
+        updateEndpointStatusUI();
+        updateDirtyUI();
+      });
+
+      [endpointUrlInput, requestTimeoutSelect, maxAttemptsSelect, retryCodesSelect, autoDisableToggle].forEach((el) => {
+        el.addEventListener("input", () => {
+          renderSchedule();
+          updateDirtyUI();
+        });
+        el.addEventListener("change", () => {
+          renderSchedule();
+          updateDirtyUI();
+        });
+      });
+
+      // Reveal / Copy / Rotate Secret
+      revealSecretBtn.addEventListener("click", () => {
+        secretRevealed = !secretRevealed;
+        renderSecret();
+      });
+
+      copySecretBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentSecret).catch(() => {});
+        }
+        showToast("Signing secret copied to clipboard");
+      });
+
+      openRotateBtn.addEventListener("click", () => {
+        rotatePanel.classList.toggle("open");
+      });
+
+      cancelRotateBtn.addEventListener("click", () => {
+        rotatePanel.classList.remove("open");
+      });
+
+      confirmRotateBtn.addEventListener("click", () => {
+        const chars = "abcdef0123456789";
+        let rand = "";
+        for (let i = 0; i < 40; i++) {
+          rand += chars[Math.floor(Math.random() * chars.length)];
+        }
+        currentSecret = "whsec_" + rand;
+        secretRevealed = true;
+        renderSecret();
+        rotatePanel.classList.remove("open");
+
+        const grace = graceWindowSelect.value;
+        secretRotatedAt.textContent = "Just now";
+        if (grace === "immediate") {
+          secretStatusBadge.className = "status-badge status-ok";
+          secretStatusText.textContent = "Single Active Key";
+          secretGraceInfo.textContent = "Previous secret expired";
+          showToast("Signing secret rotated; previous secret revoked immediately");
+        } else {
+          secretStatusBadge.className = "status-badge status-warn";
+          secretStatusText.textContent = "Dual-Key Grace Active";
+          secretGraceInfo.textContent = `Previous secret valid for ${grace}`;
+          showToast(`New signing secret generated (${grace} grace window active)`);
+        }
+      });
+
+      // Save & Discard
+      function saveChanges() {
+        const next = getFormState();
+        if (!next.url.startsWith("https://")) {
+          showToast("Destination URL must start with https:// in Production");
+          endpointUrlInput.focus();
+          return;
+        }
+        Object.assign(savedState, next);
+        updateDirtyUI();
+        showToast("Webhook delivery & retry settings saved");
+      }
+
+      function discardChanges() {
+        endpointEnabledToggle.checked = savedState.enabled;
+        endpointUrlInput.value = savedState.url;
+        requestTimeoutSelect.value = savedState.timeout;
+        maxAttemptsSelect.value = savedState.maxAttempts;
+        retryCodesSelect.value = savedState.retryCodes;
+        autoDisableToggle.checked = savedState.autoDisable;
+        policyOptions.forEach((card) => {
+          const radio = card.querySelector('input[type="radio"]');
+          const match = radio.value === savedState.policy;
+          radio.checked = match;
+          card.classList.toggle("selected", match);
+        });
+        updateEndpointStatusUI();
+        renderSchedule();
+        updateDirtyUI();
+        showToast("Unsaved changes discarded");
+      }
+
+      topSaveBtn.addEventListener("click", saveChanges);
+      bottomSaveBtn.addEventListener("click", saveChanges);
+      discardBtn.addEventListener("click", discardChanges);
+
+      // Verify & Test Event
+      verifyEndpointBtn.addEventListener("click", () => {
+        verifyEndpointBtn.disabled = true;
+        verifyEndpointBtn.textContent = "Verifying...";
+        setTimeout(() => {
+          verifyEndpointBtn.disabled = false;
+          verifyEndpointBtn.textContent = "Verify Endpoint";
+          document.getElementById("lastVerifiedText").textContent = "TLS 1.3 verified just now";
+          showToast("Endpoint responded 200 OK (136 ms)");
+        }, 450);
+      });
+
+      testPingBtn.addEventListener("click", () => {
+        const newLog = {
+          id: "dlv_01J9M9T" + Math.floor(10000 + Math.random() * 89999),
+          event: "webhook.test_ping",
+          status: 200,
+          statusText: "OK",
+          attempt: "1 / " + maxAttemptsSelect.value,
+          latencyMs: 118 + Math.floor(Math.random() * 45),
+          time: "Just now",
+          timestamp: "2026-12-09 01:21:23 UTC",
+          requestHeaders: "POST /v2/webhooks/billing HTTP/2\nX-Northstar-Event: webhook.test_ping\nX-Northstar-Signature: t=1796779283,v1=ab41...77e9",
+          responseBody: '{\n  "received": true,\n  "test": true\n}'
+        };
+        deliveryLogs.unshift(newLog);
+        deliveryLogs.pop();
+        renderLogs();
+        showToast(`Test event delivered (200 OK, ${newLog.latencyMs} ms)`);
+      });
+
+      refreshLogsBtn.addEventListener("click", () => {
+        renderLogs();
+        showToast("Delivery logs refreshed");
+      });
+
+      // Init
+      updateEndpointStatusUI();
+      renderSchedule();
+      renderSecret();
+      renderLogs();
+      updateDirtyUI();
+    })();
+  </script>
+</body>
+</html>

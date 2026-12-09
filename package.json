@@ -16,6 +16,8 @@
     "validate": "node scripts/validate-skills.mjs",
     "scaffold": "node scripts/scaffold-skill.mjs",
     "test:scripts": "node scripts/test-skill-scripts.mjs",
-    "benchmark:verify": "node scripts/verify-benchmarks.mjs"
+    "benchmark:verify": "node scripts/verify-benchmarks.mjs",
+    "export:pdf": "node scripts/export-pdf.mjs",
+    "sync:site": "node scripts/sync-site-assets.mjs"
   }
 }

@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>월별 SaaS 매출 및 고객 이탈률 보고</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #141414;
+      --ink-secondary: #525252;
+      --ink-muted: #737373;
+      --line: #e5e5e5;
+      --line-strong: #141414;
+      --bar-fill: #dfe3e8;
+      --bar-fill-active: #c8cfd8;
+      --bar-fill-latest: #22262b;
+      --accent: #b83227;
+      --accent-soft: rgba(184, 50, 39, 0.08);
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 32px 64px;
+    }
+
+    /* Header */
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--line-strong);
+      margin-bottom: 28px;
+    }
+
+    .report-title-group h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .report-subtitle {
+      margin-top: 6px;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .report-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .report-meta {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .btn-print {
+      appearance: none;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid #d4d4d4;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-item {
+      padding: 0 24px 0 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .kpi-item:not(:first-child) {
+      padding-left: 24px;
+    }
+
+    .kpi-item:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .kpi-value.accent {
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      margin-top: 8px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch-bar {
+      width: 12px;
+      height: 12px;
+      background: var(--bar-fill);
+      border: 1px solid #b8c0ca;
+      display: inline-block;
+    }
+
+    .swatch-bar-latest {
+      width: 12px;
+      height: 12px;
+      background: var(--bar-fill-latest);
+      display: inline-block;
+    }
+
+    .swatch-line {
+      width: 16px;
+      height: 2px;
+      background: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+
+    .swatch-line::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid #d4d4d4;
+      background: var(--bg);
+    }
+
+    .view-toggle button {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .view-toggle button + button {
+      border-left: 1px solid #d4d4d4;
+    }
+
+    .view-toggle button.is-active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Chart Container */
+    .chart-frame {
+      position: relative;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0 12px;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      background: rgba(20, 20, 20, 0.96);
+      color: #ffffff;
+      padding: 12px 14px;
+      min-width: 196px;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      z-index: 10;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-month {
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .tooltip-row + .tooltip-row {
+      margin-top: 3px;
+    }
+
+    .tooltip-key {
+      color: #d4d4d4;
+      font-size: 0.75rem;
+    }
+
+    .tooltip-val {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .tooltip-val.muted {
+      font-weight: 400;
+      color: #d4d4d4;
+      font-size: 0.75rem;
+    }
+
+    .chart-footnote {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Two-column lower area */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Data Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table th {
+      text-align: right;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      padding: 10px 8px;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    .data-table th:first-child,
+    .data-table td:first-child {
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: 4px;
+    }
+
+    .data-table td {
+      text-align: right;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background-color 0.12s ease;
+    }
+
+    .data-table tbody tr {
+      cursor: pointer;
+    }
+
+    .data-table tbody tr:hover td,
+    .data-table tbody tr.is-highlighted td {
+      background: var(--surface);
+    }
+
+    .data-table tbody tr.is-highlighted td:first-child {
+      font-weight: 700;
+    }
+
+    .data-table tfoot td {
+      font-weight: 700;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 12px 8px;
+      background: var(--surface);
+    }
+
+    .val-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .val-muted {
+      color: var(--ink-muted);
+    }
+
+    /* Insights List */
+    .insights-list {
+      list-style: none;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .insights-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .insight-heading {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .insight-body {
+      font-size: 0.84375rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* SVG typography helpers */
+    .axis-text {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      fill: #737373;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axis-text-accent {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      fill: #b83227;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axis-title {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      fill: #525252;
+    }
+
+    .axis-title-accent {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      fill: #b83227;
+    }
+
+    .x-label {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #262626;
+    }
+
+    .bar-val {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .line-val {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      fill: #b83227;
+      font-variant-numeric: tabular-nums;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .split-panel-title {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      fill: #141414;
+    }
+
+    .hover-zone {
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .page {
+        padding: 32px 20px 48px;
+      }
+
+      .report-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .report-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .report-meta {
+        text-align: left;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 0;
+      }
+
+      .kpi-item:nth-child(2) {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .kpi-item:nth-child(3) {
+        padding-left: 0;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-item,
+      .kpi-item:not(:first-child) {
+        padding: 0 0 16px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .kpi-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+
+      .btn-print,
+      .view-toggle,
+      .chart-tooltip {
+        display: none !important;
+      }
+
+      .section {
+        break-inside: avoid;
+      }
+
+      .lower-grid {
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="report-header">
+      <div class="report-title-group">
+        <h1>월별 SaaS 매출 및 고객 이탈률 보고</h1>
+        <p class="report-subtitle">상반기(1월 - 6월) 월간 반복 매출 성장 추이와 고객 유지 지표 현황</p>
+      </div>
+      <div class="report-actions">
+        <div class="report-meta">
+          <div>대상 기간: 1월 - 6월</div>
+          <div>단위: 만원, %</div>
+        </div>
+        <button type="button" class="btn-print" onclick="window.print()">인쇄 / PDF 저장</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="핵심 경영 지표 요약">
+      <div class="kpi-item">
+        <div class="kpi-label">6월 월 매출</div>
+        <div class="kpi-value">6,700만원</div>
+        <div class="kpi-sub">전월 대비 <strong>+15.5%</strong> · 1월 대비 <strong>+59.5%</strong></div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">상반기 누적 매출</div>
+        <div class="kpi-value">3억 1,300만원</div>
+        <div class="kpi-sub">월평균 <strong>5,217만원</strong></div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">6월 고객 이탈률</div>
+        <div class="kpi-value accent">2.4%</div>
+        <div class="kpi-sub">전월 대비 <strong>-0.5%p</strong> · 1월 대비 <strong>-1.4%p</strong></div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">상반기 평균 이탈률</div>
+        <div class="kpi-value">3.2%</div>
+        <div class="kpi-sub">최고 <strong>3.8%</strong> (1월) · 최저 <strong>2.4%</strong> (6월)</div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="월별 매출 및 이탈률 차트">
+      <div class="section-head">
+        <h2 class="section-title">월별 매출 및 이탈률 추이</h2>
+        <div class="chart-controls">
+          <div class="legend" aria-label="차트 범례">
+            <span class="legend-item"><span class="swatch-bar"></span>월 매출 (1 - 5월)</span>
+            <span class="legend-item"><span class="swatch-bar-latest"></span>6월 실적</span>
+            <span class="legend-item"><span class="swatch-line"></span>이탈률 (%)</span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="차트 보기 전환">
+            <button type="button" id="btn-combo" class="is-active" aria-pressed="true">통합 보기</button>
+            <button type="button" id="btn-split" aria-pressed="false">분리 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-frame" id="chart-frame">
+        <svg id="chart-svg" class="chart-svg" role="img" aria-label="1월부터 6월까지 월별 SaaS 매출 막대와 고객 이탈률 꺾은선 차트"></svg>
+        <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+      </div>
+      <div class="chart-footnote">
+        <span>막대 하단 수치는 해당 월 매출(만원), 붉은 선 수치는 월 이탈률(%)을 나타냅니다.</span>
+        <span>각 월 영역이나 하단 표의 행에 마우스를 올리면 전월 대비 상세 증감을 확인할 수 있습니다.</span>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <div>
+        <div class="section-head">
+          <h2 class="section-title">월별 실적 상세</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="metrics-table">
+            <thead>
+              <tr>
+                <th>월</th>
+                <th>월 매출</th>
+                <th>전월 증감</th>
+                <th>매출 증감률</th>
+                <th>이탈률</th>
+                <th>이탈률 변화</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+            <tfoot>
+              <tr>
+                <td>상반기 합계 / 평균</td>
+                <td>3억 1,300만</td>
+                <td>+2,500만</td>
+                <td>+59.5%</td>
+                <td class="val-accent">3.2%</td>
+                <td>-1.4%p</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <h2 class="section-title">핵심 요약</h2>
+        </div>
+        <ul class="insights-list">
+          <li>
+            <div class="insight-heading">상반기 매출 59.5% 성장</div>
+            <p class="insight-body">월 매출은 1월 4,200만원에서 6월 6,700만원으로 2,500만원 늘었으며, 상반기 누적 매출은 3억 1,300만원을 기록했습니다.</p>
+          </li>
+          <li>
+            <div class="insight-heading">4월 일시 조정 후 가파른 반등</div>
+            <p class="insight-body">4월에는 매출이 전월 대비 3.9% 줄고 이탈률이 3.6%(+0.5%p)로 반등했으나, 5월(+18.4%)과 6월(+15.5%) 연속 두 자릿수 성장으로 회복했습니다.</p>
+          </li>
+          <li>
+            <div class="insight-heading">고객 이탈률 상반기 최저치 경신</div>
+            <p class="insight-body">이탈률은 1월 3.8%에서 6월 2.4%로 1.4%p 낮아졌습니다. 최근 두 달간 매출 확대와 이탈률 하락이 동시에 나타나며 성장 기반이 안정되고 있습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      <span>SaaS 월간 경영 실적 요약 (1월 - 6월)</span>
+      <span>합계 행의 증감(+2,500만, +59.5%, -1.4%p)은 1월 대비 6월 기준</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const DATA = [
+        { month: "1월", revenue: 4200, churn: 3.8 },
+        { month: "2월", revenue: 4600, churn: 3.5 },
+        { month: "3월", revenue: 5100, churn: 3.1 },
+        { month: "4월", revenue: 4900, churn: 3.6 },
+        { month: "5월", revenue: 5800, churn: 2.9 },
+        { month: "6월", revenue: 6700, churn: 2.4 }
+      ];
+
+      const ENRICHED = DATA.map((item, idx) => {
+        if (idx === 0) {
+          return {
+            ...item,
+            revDiff: null,
+            revPct: null,
+            churnDiff: null
+          };
+        }
+        const prev = DATA[idx - 1];
+        const revDiff = item.revenue - prev.revenue;
+        const revPct = (revDiff / prev.revenue) * 100;
+        const churnDiff = Number((item.churn - prev.churn).toFixed(1));
+        return { ...item, revDiff, revPct, churnDiff };
+      });
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("chart-svg");
+      const chartFrame = document.getElementById("chart-frame");
+      const tooltip = document.getElementById("chart-tooltip");
+      const tableBody = document.getElementById("table-body");
+      const btnCombo = document.getElementById("btn-combo");
+      const btnSplit = document.getElementById("btn-split");
+
+      let currentMode = "combo";
+      let activeIndex = null;
+
+      function formatNumber(n) {
+        return n.toLocaleString("ko-KR");
+      }
+
+      function formatSignedMan(n) {
+        if (n === null) return "-";
+        const sign = n > 0 ? "+" : "";
+        return sign + formatNumber(n) + "만";
+      }
+
+      function formatSignedPct(n) {
+        if (n === null) return "-";
+        const sign = n > 0 ? "+" : "";
+        return sign + n.toFixed(1) + "%";
+      }
+
+      function formatSignedPp(n) {
+        if (n === null) return "-";
+        const sign = n > 0 ? "+" : "";
+        return sign + n.toFixed(1) + "%p";
+      }
+
+      function el(tag, attrs = {}, textContent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        if (textContent !== null) {
+          node.textContent = textContent;
+        }
+        return node;
+      }
+
+      function buildTable() {
+        tableBody.innerHTML = "";
+        ENRICHED.forEach((row, idx) => {
+          const tr = document.createElement("tr");
+          tr.dataset.index = String(idx);
+
+          const revPctClass = row.revPct !== null && row.revPct < 0 ? "val-accent" : row.revPct === null ? "val-muted" : "";
+          const churnDiffClass = row.churnDiff !== null && row.churnDiff > 0 ? "val-accent" : row.churnDiff === null ? "val-muted" : "";
+
+          tr.innerHTML = `
+            <td>${row.month}</td>
+            <td>${formatNumber(row.revenue)}만</td>
+            <td class="${row.revDiff === null ? "val-muted" : row.revDiff < 0 ? "val-accent" : ""}">${formatSignedMan(row.revDiff)}</td>
+            <td class="${revPctClass}">${formatSignedPct(row.revPct)}</td>
+            <td class="val-accent">${row.churn.toFixed(1)}%</td>
+            <td class="${churnDiffClass}">${formatSignedPp(row.churnDiff)}</td>
+          `;
+
+          tr.addEventListener("mouseenter", () => setActive(idx, false));
+          tr.addEventListener("mouseleave", () => setActive(null, false));
+          tableBody.appendChild(tr);
+        });
+      }
+
+      function renderComboChart() {
+        const W = 976;
+        const H = 392;
+        const pad = { top: 40, right: 64, bottom: 44, left: 68 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.innerHTML = "";
+
+        const maxRev = 7500;
+        const revTicks = [0, 1500, 3000, 4500, 6000, 7500];
+        const maxChurn = 5.0;
+        const churnTicks = [0, 1, 2, 3, 4, 5];
+
+        const stepX = plotW / ENRICHED.length;
+        const barW = Math.min(68, stepX * 0.48);
+
+        const yRev = (v) => pad.top + plotH - (v / maxRev) * plotH;
+        const yChurn = (v) => pad.top + plotH - (v / maxChurn) * plotH;
+        const xCenter = (i) => pad.left + stepX * i + stepX / 2;
+
+        // Axis titles
+        svg.appendChild(el("text", { x: pad.left, y: 18, class: "axis-title" }, "월 매출 (만원)"));
+        svg.appendChild(el("text", { x: W - pad.right, y: 18, "text-anchor": "end", class: "axis-title-accent" }, "이탈률 (%)"));
+
+        // Gridlines & Y-axis ticks
+        revTicks.forEach((tick, i) => {
+          const y = yRev(tick);
+          svg.appendChild(el("line", {
+            x1: pad.left,
+            y1: y,
+            x2: W - pad.right,
+            y2: y,
+            stroke: tick === 0 ? "#141414" : "#ececec",
+            "stroke-width": tick === 0 ? 1.2 : 1
+          }));
+
+          svg.appendChild(el("text", {
+            x: pad.left - 12,
+            y: y + 4,
+            "text-anchor": "end",
+            class: "axis-text"
+          }, formatNumber(tick)));
+
+          const cTick = churnTicks[i];
+          svg.appendChild(el("text", {
+            x: W - pad.right + 12,
+            y: y + 4,
+            "text-anchor": "start",
+            class: "axis-text-accent"
+          }, cTick.toFixed(1) + "%"));
+        });
+
+        // Hover column bands (behind bars)
+        const bandGroup = el("g", { id: "bands-group" });
+        ENRICHED.forEach((_, i) => {
+          bandGroup.appendChild(el("rect", {
+            x: pad.left + stepX * i + 6,
+            y: pad.top,
+            width: stepX - 12,
+            height: plotH,
+            fill: "#f5f5f5",
+            opacity: 0,
+            "data-band": i
+          }));
+        });
+        svg.appendChild(bandGroup);
+
+        // Revenue bars
+        const barsGroup = el("g", { id: "bars-group" });
+        ENRICHED.forEach((d, i) => {
+          const cx = xCenter(i);
+          const bx = cx - barW / 2;
+          const by = yRev(d.revenue);
+          const bh = pad.top + plotH - by;
+          const isLatest = i === ENRICHED.length - 1;
+
+          barsGroup.appendChild(el("rect", {
+            x: bx,
+            y: by,
+            width: barW,
+            height: bh,
+            rx: 2,
+            fill: isLatest ? "#22262b" : "#dfe3e8",
+            "data-bar": i
+          }));
+
+          // Revenue value aligned cleanly inside bar base (zero overlap with churn line)
+          barsGroup.appendChild(el("text", {
+            x: cx,
+            y: pad.top + plotH - 14,
+            "text-anchor": "middle",
+            class: "bar-val",
+            fill: isLatest ? "#ffffff" : "#1f2429"
+          }, formatNumber(d.revenue)));
+
+          // X-axis label
+          barsGroup.appendChild(el("text", {
+            x: cx,
+            y: pad.top + plotH + 26,
+            "text-anchor": "middle",
+            class: "x-label",
+            "data-xlabel": i
+          }, d.month));
+        });
+        svg.appendChild(barsGroup);
+
+        // Churn line
+        const points = ENRICHED.map((d, i) => `${xCenter(i)},${yChurn(d.churn)}`).join(" ");
+        // White halo beneath the line for clean separation over bar tops
+        svg.appendChild(el("polyline", {
+          points,
+          fill: "none",
+          stroke: "#ffffff",
+          "stroke-width": 5,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round"
+        }));
+        svg.appendChild(el("polyline", {
+          points,
+          fill: "none",
+          stroke: "#b83227",
+          "stroke-width": 2.4,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round"
+        }));
+
+        // Churn markers & data labels
+        const dotsGroup = el("g", { id: "dots-group" });
+        ENRICHED.forEach((d, i) => {
+          const cx = xCenter(i);
+          const cy = yChurn(d.churn);
+
+          dotsGroup.appendChild(el("circle", {
+            cx,
+            cy,
+            r: 5,
+            fill: "#ffffff",
+            stroke: "#b83227",
+            "stroke-width": 2.4,
+            "data-dot": i
+          }));
+
+          // Place local valley (3월) slightly below dot so it stays away from bar top edge
+          const labelOffsetY = i === 2 ? 20 : -13;
+          dotsGroup.appendChild(el("text", {
+            x: cx,
+            y: cy + labelOffsetY,
+            "text-anchor": "middle",
+            class: "line-val"
+          }, d.churn.toFixed(1) + "%"));
+        });
+        svg.appendChild(dotsGroup);
+
+        // Interactive overlay hit zones
+        const hitGroup = el("g");
+        ENRICHED.forEach((d, i) => {
+          const rect = el("rect", {
+            x: pad.left + stepX * i,
+            y: pad.top - 10,
+            width: stepX,
+            height: plotH + 40,
+            fill: "transparent",
+            class: "hover-zone"
+          });
+          rect.addEventListener("mouseenter", () => setActive(i, true));
+          rect.addEventListener("mousemove", (evt) => positionTooltip(evt, i));
+          rect.addEventListener("mouseleave", () => setActive(null, false));
+          hitGroup.appendChild(rect);
+        });
+        svg.appendChild(hitGroup);
+      }
+
+      function renderSplitChart() {
+        const W = 976;
+        const H = 456;
+        const pad = { left: 68, right: 32 };
+        const plotW = W - pad.left - pad.right;
+        const stepX = plotW / ENRICHED.length;
+        const barW = Math.min(64, stepX * 0.46);
+        const xCenter = (i) => pad.left + stepX * i + stepX / 2;
+
+        // Panel 1: Revenue
+        const top1 = 38;
+        const h1 = 176;
+        const bot1 = top1 + h1;
+        const maxRev = 7500;
+        const revTicks = [0, 2500, 5000, 7500];
+        const yRev = (v) => top1 + h1 - (v / maxRev) * h1;
+
+        // Panel 2: Churn
+        const top2 = 266;
+        const h2 = 144;
+        const bot2 = top2 + h2;
+        const maxChurn = 4.5;
+        const churnTicks = [0, 1.5, 3.0, 4.5];
+        const yChurn = (v) => top2 + h2 - (v / maxChurn) * h2;
+
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.innerHTML = "";
+
+        // Panel titles
+        svg.appendChild(el("text", { x: pad.left, y: 18, class: "split-panel-title" }, "월 매출 (만원)"));
+        svg.appendChild(el("text", { x: pad.left, y: 248, class: "axis-title-accent" }, "고객 이탈률 (%)"));
+
+        // Hover bands spanning both panels
+        ENRICHED.forEach((_, i) => {
+          svg.appendChild(el("rect", {
+            x: pad.left + stepX * i + 6,
+            y: top1 - 6,
+            width: stepX - 12,
+            height: bot2 - top1 + 12,
+            fill: "#f5f5f5",
+            opacity: 0,
+            "data-band": i
+          }));
+        });
+
+        // Revenue grid & axis
+        revTicks.forEach((tick) => {
+          const y = yRev(tick);
+          svg.appendChild(el("line", {
+            x1: pad.left,
+            y1: y,
+            x2: W - pad.right,
+            y2: y,
+            stroke: tick === 0 ? "#141414" : "#ececec",
+            "stroke-width": tick === 0 ? 1.2 : 1
+          }));
+          svg.appendChild(el("text", {
+            x: pad.left - 12,
+            y: y + 4,
+            "text-anchor": "end",
+            class: "axis-text"
+          }, formatNumber(tick)));
+        });
+
+        // Revenue bars & top labels
+        ENRICHED.forEach((d, i) => {
+          const cx = xCenter(i);
+          const by = yRev(d.revenue);
+          const bh = bot1 - by;
+          const isLatest = i === ENRICHED.length - 1;
+
+          svg.appendChild(el("rect", {
+            x: cx - barW / 2,
+            y: by,
+            width: barW,
+            height: bh,
+            rx: 2,
+            fill: isLatest ? "#22262b" : "#dfe3e8",
+            "data-bar": i
+          }));
+
+          svg.appendChild(el("text", {
+            x: cx,
+            y: by - 8,
+            "text-anchor": "middle",
+            class: "bar-val",
+            fill: "#141414"
+          }, formatNumber(d.revenue)));
+        });
+
+        // Churn grid & axis
+        churnTicks.forEach((tick) => {
+          const y = yChurn(tick);
+          svg.appendChild(el("line", {
+            x1: pad.left,
+            y1: y,
+            x2: W - pad.right,
+            y2: y,
+            stroke: tick === 0 ? "#141414" : "#ececec",
+            "stroke-width": tick === 0 ? 1.2 : 1
+          }));
+          svg.appendChild(el("text", {
+            x: pad.left - 12,
+            y: y + 4,
+            "text-anchor": "end",
+            class: "axis-text-accent"
+          }, tick.toFixed(1) + "%"));
+        });
+
+        // Churn subtle area fill + line
+        const areaPoints = [
+          `${xCenter(0)},${bot2}`,
+          ...ENRICHED.map((d, i) => `${xCenter(i)},${yChurn(d.churn)}`),
+          `${xCenter(ENRICHED.length - 1)},${bot2}`
+        ].join(" ");
+        svg.appendChild(el("polygon", {
+          points: areaPoints,
+          fill: "rgba(184, 50, 39, 0.06)"
+        }));
+
+        const linePoints = ENRICHED.map((d, i) => `${xCenter(i)},${yChurn(d.churn)}`).join(" ");
+        svg.appendChild(el("polyline", {
+          points: linePoints,
+          fill: "none",
+          stroke: "#b83227",
+          "stroke-width": 2.4,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round"
+        }));
+
+        // Churn dots, labels, and shared X-axis labels
+        ENRICHED.forEach((d, i) => {
+          const cx = xCenter(i);
+          const cy = yChurn(d.churn);
+
+          svg.appendChild(el("circle", {
+            cx,
+            cy,
+            r: 4.8,
+            fill: "#ffffff",
+            stroke: "#b83227",
+            "stroke-width": 2.4,
+            "data-dot": i
+          }));
+
+          svg.appendChild(el("text", {
+            x: cx,
+            y: cy - 12,
+            "text-anchor": "middle",
+            class: "line-val"
+          }, d.churn.toFixed(1) + "%"));
+
+          svg.appendChild(el("text", {
+            x: cx,
+            y: bot2 + 26,
+            "text-anchor": "middle",
+            class: "x-label",
+            "data-xlabel": i
+          }, d.month));
+        });
+
+        // Hit zones
+        ENRICHED.forEach((_, i) => {
+          const rect = el("rect", {
+            x: pad.left + stepX * i,
+            y: top1 - 8,
+            width: stepX,
+            height: bot2 - top1 + 42,
+            fill: "transparent",
+            class: "hover-zone"
+          });
+          rect.addEventListener("mouseenter", () => setActive(i, true));
+          rect.addEventListener("mousemove", (evt) => positionTooltip(evt, i));
+          rect.addEventListener("mouseleave", () => setActive(null, false));
+          svg.appendChild(rect);
+        });
+      }
+
+      function renderChart() {
+        if (currentMode === "combo") {
+          renderComboChart();
+        } else {
+          renderSplitChart();
+        }
+        applyHighlight();
+      }
+
+      function updateTooltipContent(idx) {
+        const d = ENRICHED[idx];
+        const revDelta = d.revDiff === null ? "기준월" : `${formatSignedMan(d.revDiff)} (${formatSignedPct(d.revPct)})`;
+        const churnDelta = d.churnDiff === null ? "기준월" : `전월 대비 ${formatSignedPp(d.churnDiff)}`;
+
+        tooltip.innerHTML = `
+          <div class="tooltip-month">${d.month} 실적</div>
+          <div class="tooltip-row">
+            <span class="tooltip-key">월 매출</span>
+            <span class="tooltip-val">${formatNumber(d.revenue)}만원</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="tooltip-key">전월 대비</span>
+            <span class="tooltip-val muted">${revDelta}</span>
+          </div>
+          <div class="tooltip-row" style="margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.12);">
+            <span class="tooltip-key">이탈률</span>
+            <span class="tooltip-val">${d.churn.toFixed(1)}%</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="tooltip-key">변화</span>
+            <span class="tooltip-val muted">${churnDelta}</span>
+          </div>
+        `;
+      }
+
+      function positionTooltip(evt, idx) {
+        updateTooltipContent(idx);
+        const frameRect = chartFrame.getBoundingClientRect();
+        const tipRect = tooltip.getBoundingClientRect();
+        let x = evt.clientX - frameRect.left + 16;
+        let y = evt.clientY - frameRect.top - 12;
+
+        if (x + tipRect.width > frameRect.width - 8) {
+          x = evt.clientX - frameRect.left - tipRect.width - 16;
+        }
+        if (y < 8) y = 8;
+        if (y + tipRect.height > frameRect.height - 8) {
+          y = frameRect.height - tipRect.height - 8;
+        }
+
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+        tooltip.classList.add("visible");
+      }
+
+      function applyHighlight() {
+        const bands = svg.querySelectorAll("[data-band]");
+        const bars = svg.querySelectorAll("[data-bar]");
+        const dots = svg.querySelectorAll("[data-dot]");
+        const rows = tableBody.querySelectorAll("tr");
+
+        bands.forEach((b) => {
+          const i = Number(b.getAttribute("data-band"));
+          b.setAttribute("opacity", activeIndex === i ? "1" : "0");
+        });
+
+        bars.forEach((bar) => {
+          const i = Number(bar.getAttribute("data-bar"));
+          const isLatest = i === ENRICHED.length - 1;
+          if (activeIndex === i) {
+            bar.setAttribute("fill", isLatest ? "#111317" : "#c4ccd6");
+          } else {
+            bar.setAttribute("fill", isLatest ? "#22262b" : "#dfe3e8");
+          }
+        });
+
+        dots.forEach((dot) => {
+          const i = Number(dot.getAttribute("data-dot"));
+          dot.setAttribute("r", activeIndex === i ? "6.5" : "5");
+        });
+
+        rows.forEach((tr) => {
+          const i = Number(tr.dataset.index);
+          tr.classList.toggle("is-highlighted", activeIndex === i);
+        });
+      }
+
+      function setActive(idx, showTip) {
+        activeIndex = idx;
+        applyHighlight();
+        if (idx === null || !showTip) {
+          tooltip.classList.remove("visible");
+        }
+      }
+
+      btnCombo.addEventListener("click", () => {
+        if (currentMode === "combo") return;
+        currentMode = "combo";
+        btnCombo.classList.add("is-active");
+        btnCombo.setAttribute("aria-pressed", "true");
+        btnSplit.classList.remove("is-active");
+        btnSplit.setAttribute("aria-pressed", "false");
+        renderChart();
+      });
+
+      btnSplit.addEventListener("click", () => {
+        if (currentMode === "split") return;
+        currentMode = "split";
+        btnSplit.classList.add("is-active");
+        btnSplit.setAttribute("aria-pressed", "true");
+        btnCombo.classList.remove("is-active");
+        btnCombo.setAttribute("aria-pressed", "false");
+        renderChart();
+      });
+
+      buildTable();
+      renderChart();
+    })();
+  </script>
+</body>
+</html>

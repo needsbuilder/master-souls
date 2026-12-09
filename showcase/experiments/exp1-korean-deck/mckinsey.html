@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>NotePulse - 프리A 투자자 발표자료 (McKinsey Consulting Deck)</title>
+  <style>
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-4Regular"), local("Paperlogy Regular");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-5Medium"), local("Paperlogy Medium");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-6SemiBold"), local("Paperlogy SemiBold");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-7Bold"), local("Paperlogy Bold");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6B7280;
+      --line: #E5E7EB;
+      --line-mid: #CBD5E1;
+      --line-strong: #111827;
+      --navy: #0B3D91;
+      --navy-soft: #EEF3FA;
+      --font-sans: "Paperlogy", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E5E7EB;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg);
+      padding: 32px 48px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(17, 24, 39, 0.12);
+      break-after: page;
+      page-break-after: always;
+    }
+
+    /* Header & Action Title (14% zone) */
+    .slide-header {
+      border-bottom: 1.5px solid var(--line-strong);
+      padding-bottom: 11px;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .slide-kicker-num {
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-title {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 0 12px 0;
+      gap: 14px;
+    }
+
+    /* Balanced Full-Bleed Partner Grid */
+    .partner-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 6.2fr 5.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .partner-grid-2--bridge {
+      grid-template-columns: 6.5fr 5.5fr;
+    }
+
+    .exhibit-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      border-top: 1px solid var(--line-mid);
+      padding-top: 11px;
+    }
+
+    .exhibit-panel--divider {
+      border-left: 1px solid var(--line);
+      padding-left: 28px;
+    }
+
+    .exhibit-panel--full {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+    }
+
+    /* Anchored Hero Stat Callout (10% zone) */
+    .hero-callout {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .hero-stat {
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-stat--ink {
+      color: var(--ink);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .exhibit-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .exhibit-subtitle {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* 3-Cell Anchored Hero Strip for Full-Width Exhibits */
+    .hero-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      border-top: 1.5px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+
+    .hero-strip-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .hero-strip-cell + .hero-strip-cell {
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .hero-strip-val {
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-strip-val--ink {
+      color: var(--ink);
+    }
+
+    .hero-strip-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.28;
+    }
+
+    .hero-strip-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.28;
+      margin-top: 2px;
+    }
+
+    .svg-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Slide 1: SCQA Stack */
+    .scqa-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .scqa-row {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .scqa-row:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .scqa-row--answer {
+      border-top: 2px solid var(--navy);
+      background: var(--navy-soft);
+      padding: 11px 14px;
+    }
+
+    .scqa-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+
+    .scqa-row--answer .scqa-label {
+      color: var(--navy);
+    }
+
+    .scqa-text {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* Slide 4: MECE Table */
+    .table-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .table-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    table.mece-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.mece-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      border-top: 2px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 10px 12px;
+      background: var(--surface-muted);
+    }
+
+    table.mece-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      vertical-align: middle;
+      line-height: 1.38;
+    }
+
+    table.mece-table th.num,
+    table.mece-table td.num {
+      text-align: right;
+    }
+
+    table.mece-table tr.deduct-row td {
+      color: var(--ink-secondary);
+      background: #FAFAFA;
+    }
+
+    table.mece-table tr.total-row td {
+      font-weight: 700;
+      border-top: 1.5px solid var(--line-strong);
+      border-bottom: 2px solid var(--line-strong);
+      background: var(--navy-soft);
+      color: var(--ink);
+      padding: 12px 12px;
+    }
+
+    table.mece-table td.accent-val,
+    table.mece-table tr.total-row td.accent-val {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .sub-meta {
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* 3-Column Hairline So-What Synthesis Strip (12% zone) */
+    .synthesis-strip {
+      border-top: 1.5px solid var(--line-strong);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .synthesis-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .synthesis-cell + .synthesis-cell {
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .synthesis-cell-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+
+    .synthesis-cell-text {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    /* Subtle Source Footer (8% zone) */
+    .slide-source {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: none;
+      }
+      .deck {
+        gap: 0;
+        padding: 0;
+      }
+      .slide {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- Slide 1: Executive Summary (SCQA Spine + ARR Trajectory Exhibit) -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>NOTEPULSE 프리A 투자 제안 요약</span>
+          <span class="slide-kicker-num">01 / 05</span>
+        </div>
+        <h2 class="action-title">NotePulse는 프리A 30억 원 투자로 21개월 내 ARR 84억 원과 매출총이익률 81%를 달성합니다.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit partner-grid-2">
+          <!-- Left: SCQA Spine -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">30억 원</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">프리A 조달 및 투자 논리 (SCQA)</div>
+                <div class="exhibit-subtitle">18개월 런웨이 · M15 시리즈A 기준(50억) 돌파</div>
+              </div>
+            </div>
+
+            <div class="scqa-stack">
+              <div class="scqa-row">
+                <div class="scqa-label">S · 상황</div>
+                <p class="scqa-text">국내 B2B 팀은 주 14.2시간을 회의하지만 요약·후속 기입은 수작업입니다.</p>
+              </div>
+              <div class="scqa-row">
+                <div class="scqa-label">C · 문제</div>
+                <p class="scqa-text">범용 툴은 한·영 오인식률(18.4%)과 툴 단절로 90일 내 62%가 이탈합니다.</p>
+              </div>
+              <div class="scqa-row">
+                <div class="scqa-label">Q · 질문</div>
+                <p class="scqa-text">프리A 30억 원으로 21개월 내 ARR 84억 원·GM 81%를 어떻게 달성할까?</p>
+              </div>
+              <div class="scqa-row scqa-row--answer">
+                <div class="scqa-label">A · 결론</div>
+                <p class="scqa-text"><strong>특화 엔진과 3대 MECE 채널</strong>(신규 42억, 확장 26억, VPC 12억, 이탈 -8억)로 순증 72억 원을 실현합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: ARR Trajectory Exhibit -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat hero-stat--ink">84억 원</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">NotePulse ARR 궤적, 25 Q3 - 27 Q4E (억원)</div>
+                <div class="exhibit-subtitle">현재 ARR 12억 원(유료 68팀) 대비 7.0배 성장</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 510 315" role="img" aria-label="NotePulse ARR 궤적: 25 Q3 5억, 26 Q1 12억, 26 Q4E 42억, 27 Q4E 84억">
+                <defs>
+                  <marker id="arrow-navy-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                </defs>
+
+                <!-- Series A Threshold Line: 50억 (0억=y268, 1억=2.1px -> 50억=y163) -->
+                <line x1="18" y1="163" x2="492" y2="163" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4" />
+                <text x="20" y="153" text-anchor="start" fill="#6B7280" font-size="12" font-weight="600">시리즈A 기준: 50억</text>
+
+                <!-- Baseline Axis -->
+                <line x1="18" y1="268" x2="492" y2="268" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Growth Delta Bracket 26 Q1 (12억) -> 27 Q4E (84억) -->
+                <path d="M193 216 L193 32 L212 32" fill="none" stroke="#0B3D91" stroke-width="1.5" />
+                <path d="M402 32 L424 32 L424 68" fill="none" stroke="#0B3D91" stroke-width="1.5" marker-end="url(#arrow-navy-1)" />
+                <rect x="212" y="16" width="190" height="30" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="307" y="36" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">+72억 원 (7.0x 성장)</text>
+
+                <!-- Bar 1: 25 Q3 5억 -> h=12, y=256 -->
+                <rect x="44" y="256" width="74" height="12" fill="#D1D5DB" />
+                <text x="81" y="246" text-anchor="middle" fill="#4B5563" font-size="13.5" font-weight="700">5억</text>
+                <text x="81" y="290" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">25 Q3</text>
+                <text x="81" y="306" text-anchor="middle" fill="#6B7280" font-size="12">베타 초기</text>
+
+                <!-- Bar 2: 26 Q1 12억 -> h=26, y=242 -->
+                <rect x="156" y="242" width="74" height="26" fill="#111827" />
+                <text x="193" y="232" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">12억</text>
+                <text x="193" y="290" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">26 Q1</text>
+                <text x="193" y="306" text-anchor="middle" fill="#6B7280" font-size="12">현재 기준</text>
+
+                <!-- Bar 3: 26 Q4E 42억 -> h=88, y=180 -->
+                <rect x="272" y="180" width="74" height="88" fill="#9CA3AF" />
+                <text x="309" y="170" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">42억</text>
+                <text x="309" y="230" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">230팀</text>
+                <text x="309" y="290" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">26 Q4E</text>
+                <text x="309" y="306" text-anchor="middle" fill="#6B7280" font-size="12">중간 목표</text>
+
+                <!-- Bar 4: 27 Q4E 84억 -> h=176, y=92 -->
+                <rect x="387" y="92" width="74" height="176" fill="#0B3D91" />
+                <text x="424" y="82" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">84억</text>
+                <text x="424" y="178" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">GM 81%</text>
+                <text x="424" y="196" text-anchor="middle" fill="#EEF3FA" font-size="12">450팀</text>
+                <text x="424" y="290" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">27 Q4E</text>
+                <text x="424" y="306" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">최종 목표</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">1. 검증된 트랙션</div>
+            <p class="synthesis-cell-text">유료 68팀, 90일 리텐션 91%, NRR 124% 확보.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">2. 자본 효율성</div>
+            <p class="synthesis-cell-text">CAC 회수 6.0개월, LTV/CAC 5.4배 구조 달성.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">3. 프리A 집행안</div>
+            <p class="synthesis-cell-text">R&amp;D 48%·GTM 37% 집중 투입해 M15 시리즈A 진입.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: NotePulse CRM·결제 원장 (2026.03, n=68), FP&amp;A 21개월 모델 (단위: 억원, %).</span>
+        <span>투자 요약</span>
+      </footer>
+    </section>
+
+    <!-- Slide 2: Product Edge & Time-Saving Proof (Dual Exhibit: WER Benchmark + Time Waterfall) -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>제품 해자 및 고객 가치 검증</span>
+          <span class="slide-kicker-num">02 / 05</span>
+        </div>
+        <h2 class="action-title">기존 회의록의 18.4% 오인식률과 후속 단절을 해소해 NotePulse가 1인당 주 4.6시간을 절감합니다.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit partner-grid-2">
+          <!-- Left Exhibit 2A: Ranked WER Comparison -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">3.4%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">한·영 혼용 전문용어 오인식률 비교 (WER %, 낮을수록 우수)</div>
+                <div class="exhibit-subtitle">경쟁사 평균 18.4% 대비 15.0%p(-81%) 오류 절감</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 560 315" role="img" aria-label="한영 혼용 회의 오인식률 비교: 글로벌 툴 A 21.2%, 내장 요약 B 18.6%, 국내 앱 C 15.4%, NotePulse 3.4%">
+                <!-- Vertical Axis -->
+                <line x1="176" y1="22" x2="176" y2="246" stroke="#111827" stroke-width="1.2" />
+
+                <!-- Competitor Average Line: 18.4% -> 176 + 18.4*12 = 397 -->
+                <line x1="397" y1="22" x2="397" y2="246" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="4 3" />
+                <text x="397" y="14" text-anchor="middle" fill="#6B7280" font-size="12" font-weight="700">경쟁 평균 18.4%</text>
+
+                <!-- Row 1: Global Tool A 21.2% -> w=254 -->
+                <text x="166" y="54" text-anchor="end" fill="#374151" font-size="13" font-weight="600">글로벌 범용 툴 A</text>
+                <rect x="176" y="34" width="254" height="32" fill="#D1D5DB" />
+                <text x="438" y="55" fill="#4B5563" font-size="13.5" font-weight="700">21.2%</text>
+
+                <!-- Row 2: Built-in Video Summary B 18.6% -> w=223 -->
+                <text x="166" y="108" text-anchor="end" fill="#374151" font-size="13" font-weight="600">화상회의 내장 요약 B</text>
+                <rect x="176" y="88" width="223" height="32" fill="#9CA3AF" />
+                <text x="407" y="109" fill="#374151" font-size="13.5" font-weight="700">18.6%</text>
+
+                <!-- Row 3: Domestic STT C 15.4% -> w=185 -->
+                <text x="166" y="162" text-anchor="end" fill="#374151" font-size="13" font-weight="600">국내 범용 STT 앱 C</text>
+                <rect x="176" y="142" width="185" height="32" fill="#9CA3AF" />
+                <rect x="366" y="147" width="48" height="22" fill="#FFFFFF" />
+                <text x="369" y="163" fill="#374151" font-size="13.5" font-weight="700">15.4%</text>
+
+                <!-- Row 4: NotePulse 3.4% -> w=41 -->
+                <text x="166" y="216" text-anchor="end" fill="#0B3D91" font-size="13.5" font-weight="700">NotePulse (특화)</text>
+                <rect x="176" y="196" width="41" height="34" fill="#0B3D91" />
+                <text x="225" y="218" fill="#0B3D91" font-size="14" font-weight="700">3.4%</text>
+
+                <!-- Delta Arrow from 3.4% label to Competitor Avg 18.4% -->
+                <line x1="274" y1="213" x2="397" y2="213" stroke="#0B3D91" stroke-width="1.8" />
+                <polygon points="276,208 266,213 276,218" fill="#0B3D91" />
+                <rect x="292" y="201" width="84" height="24" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
+                <text x="334" y="217" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">-15.0%p</text>
+
+                <!-- Callout Summary Box -->
+                <rect x="12" y="260" width="536" height="46" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+                <text x="26" y="280" fill="#0B3D91" font-size="12" font-weight="700">핵심 기술 우위</text>
+                <text x="26" y="297" fill="#374151" font-size="12.5">사내 용어집 5분 자동 학습으로 한·영 혼용·금융·IT 약어 오류를 81% 절감</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Exhibit 2B: Weekly Follow-up Time Bridge -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat">-4.6시간</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">1인당 주간 회의 후속 업무 시간 분해 (시간/주)</div>
+                <div class="exhibit-subtitle">MECE 3단계 자동화로 주 5.8시간 수작업을 1.2시간으로 단축</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 520 315" role="img" aria-label="주간 회의 후속 업무 시간 절감 브릿지: 기존 5.8시간에서 NotePulse 도입 후 1.2시간">
+                <defs>
+                  <marker id="arrow-navy-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                </defs>
+
+                <!-- Spanning Delta Bracket -->
+                <path d="M62 66 L62 30 L170 30" fill="none" stroke="#0B3D91" stroke-width="1.5" />
+                <path d="M350 30 L454 30 L454 198" fill="none" stroke="#0B3D91" stroke-width="1.5" marker-end="url(#arrow-navy-2)" />
+                <rect x="170" y="14" width="180" height="30" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="260" y="34" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">-4.6시간 (-79% 절감)</text>
+
+                <!-- Baseline Axis (0h = y260, 1h = 30px) -->
+                <line x1="16" y1="260" x2="504" y2="260" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Bar 1: Existing 5.8h -> h=174, y=86 -->
+                <rect x="28" y="86" width="68" height="174" fill="#111827" />
+                <text x="62" y="76" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">5.8h</text>
+                <text x="62" y="178" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">100%</text>
+                <text x="62" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">기존 수작업</text>
+                <text x="62" y="300" text-anchor="middle" fill="#6B7280" font-size="12">도입 전</text>
+
+                <!-- Connector 1->2 -->
+                <line x1="96" y1="86" x2="126" y2="86" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 2: Transcription -2.1h -> y=86..149, h=63 -->
+                <rect x="126" y="86" width="68" height="63" fill="#0B3D91" />
+                <text x="160" y="76" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">-2.1h</text>
+                <text x="160" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">전사·교정</text>
+                <text x="160" y="300" text-anchor="middle" fill="#6B7280" font-size="12">자동화</text>
+
+                <!-- Connector 2->3 -->
+                <line x1="194" y1="149" x2="224" y2="149" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 3: Action Items -1.5h -> y=149..194, h=45 -->
+                <rect x="224" y="149" width="68" height="45" fill="#0B3D91" />
+                <text x="258" y="139" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">-1.5h</text>
+                <text x="258" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">액션 추출</text>
+                <text x="258" y="300" text-anchor="middle" fill="#6B7280" font-size="12">담당 배정</text>
+
+                <!-- Connector 3->4 -->
+                <line x1="292" y1="194" x2="322" y2="194" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 4: CRM/Jira Sync -1.0h -> y=194..224, h=30 -->
+                <rect x="322" y="194" width="68" height="30" fill="#0B3D91" />
+                <text x="356" y="184" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">-1.0h</text>
+                <text x="356" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">CRM 기입</text>
+                <text x="356" y="300" text-anchor="middle" fill="#6B7280" font-size="12">티켓 연동</text>
+
+                <!-- Connector 4->5 -->
+                <line x1="390" y1="224" x2="420" y2="224" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 5: NotePulse 1.2h -> y=224..260, h=36 -->
+                <rect x="420" y="224" width="68" height="36" fill="#111827" />
+                <text x="454" y="214" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">1.2h</text>
+                <text x="454" y="247" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">21%</text>
+                <text x="454" y="282" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="700">NotePulse</text>
+                <text x="454" y="300" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">최종 검수</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">1. 높은 전환 장벽</div>
+            <p class="synthesis-cell-text">Slack·Jira·Salesforce 자동 기입이 업무 표준이 되어 90일 리텐션 91% 유지.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">2. 명확한 고객 ROI</div>
+            <p class="synthesis-cell-text">좌석당 월 2.9만 원 구독료 대비 주 4.6시간 절감으로 18배 이상 ROI 제공.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">3. 대기업 보안 충족</div>
+            <p class="synthesis-cell-text">데이터 학습 배제 및 전용 VPC 배포로 금융·제조 보안 심사 통과.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: NotePulse 파일럿 벤치마크 테스트 (2026.02, 국내 IT·금융 B2B 실회의 320건 측정, 단위: WER %, 시간/인·주).</span>
+        <span>Exhibit 1 of 4</span>
+      </footer>
+    </section>
+
+    <!-- Slide 3: ARR Growth Bridge & MECE Driver Mix (Partner 6.5fr / 5.5fr Split) -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>매출 성장 브릿지 및 동인 분해</span>
+          <span class="slide-kicker-num">03 / 05</span>
+        </div>
+        <h2 class="action-title">신규 미드마켓 유입과 기존 시트 확장이 총 신규 ARR 80억 원의 85%를 견인합니다.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit partner-grid-2 partner-grid-2--bridge">
+          <!-- Left Exhibit 3A: ARR Waterfall Bridge -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">+72억 원</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">26 Q1 → 27 Q4E 순증 ARR 브릿지 (억원)</div>
+                <div class="exhibit-subtitle">총 신규·확장 +80억 원에서 보수적 연 이탈률 8%(-8억) 반영</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 620 315" role="img" aria-label="ARR 워터폴 브릿지: 26 Q1 12억 + 신규 42억 + 확장 26억 + 엔터프라이즈 12억 - 이탈 8억 = 27 Q4E 84억">
+                <defs>
+                  <marker id="arrow-navy-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                </defs>
+
+                <!-- Spanning Delta Bracket -->
+                <path d="M58 212 L58 28 L214 28" fill="none" stroke="#0B3D91" stroke-width="1.5" />
+                <path d="M406 28 L558 28 L558 66" fill="none" stroke="#0B3D91" stroke-width="1.5" marker-end="url(#arrow-navy-3)" />
+                <rect x="214" y="12" width="192" height="30" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="310" y="32" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">+72억 원 (7.0x 성장)</text>
+
+                <!-- Baseline Axis (0억 = y260, 1억 = 2.0px) -->
+                <line x1="16" y1="260" x2="604" y2="260" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Bar 1: 26 Q1 Base 12억 -> y=236, h=24 -->
+                <rect x="25" y="236" width="66" height="24" fill="#111827" />
+                <text x="58" y="226" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">12억</text>
+                <text x="58" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">26 Q1</text>
+                <text x="58" y="300" text-anchor="middle" fill="#6B7280" font-size="12">현재 기준</text>
+
+                <!-- Connector 1->2 -->
+                <line x1="91" y1="236" x2="125" y2="236" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 2: New Mid-market +42억 -> 12 to 54 -> y=152, h=84 -->
+                <rect x="125" y="152" width="66" height="84" fill="#0B3D91" />
+                <text x="158" y="142" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">+42억</text>
+                <text x="158" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">신규 유입</text>
+                <text x="158" y="300" text-anchor="middle" fill="#6B7280" font-size="12">미드마켓</text>
+
+                <!-- Connector 2->3 -->
+                <line x1="191" y1="152" x2="225" y2="152" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 3: Expansion +26억 -> 54 to 80 -> y=100, h=52 -->
+                <rect x="225" y="100" width="66" height="52" fill="#0B3D91" />
+                <text x="258" y="90" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">+26억</text>
+                <text x="258" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">시트 확장</text>
+                <text x="258" y="300" text-anchor="middle" fill="#6B7280" font-size="12">기존 고객</text>
+
+                <!-- Connector 3->4 -->
+                <line x1="291" y1="100" x2="325" y2="100" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 4: Enterprise VPC +12억 -> 80 to 92 -> y=76, h=24 -->
+                <rect x="325" y="76" width="66" height="24" fill="#6B7280" />
+                <text x="358" y="66" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">+12억</text>
+                <text x="358" y="282" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">엔터프라이즈</text>
+                <text x="358" y="300" text-anchor="middle" fill="#6B7280" font-size="12">VPC 전환</text>
+
+                <!-- Connector 4->5 -->
+                <line x1="391" y1="76" x2="425" y2="76" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 5: Gross Churn -8억 -> 92 to 84 -> y=76, h=16 -->
+                <rect x="425" y="76" width="66" height="16" fill="#9CA3AF" />
+                <text x="458" y="66" text-anchor="middle" fill="#6B7280" font-size="14" font-weight="700">-8억</text>
+                <text x="458" y="282" text-anchor="middle" fill="#374151" font-size="12.5" font-weight="700">이탈 차감</text>
+                <text x="458" y="300" text-anchor="middle" fill="#6B7280" font-size="12">연 8% 가정</text>
+
+                <!-- Connector 5->6 -->
+                <line x1="491" y1="92" x2="525" y2="92" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 6: 27 Q4E Target 84억 -> y=92, h=168 -->
+                <rect x="525" y="92" width="66" height="168" fill="#111827" />
+                <text x="558" y="82" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">84억</text>
+                <text x="558" y="182" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">7.0x</text>
+                <text x="558" y="282" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="700">27 Q4E</text>
+                <text x="558" y="300" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">목표 ARR</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Exhibit 3B: Ranked Contribution of Gross ARR Drivers -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat">85%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">상위 2개 채널 집중 비중 (68억 / 80억 원)</div>
+                <div class="exhibit-subtitle">총 신규·확장 ARR 80억 원의 MECE 채널별 기여도 (%)</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 500 315" role="img" aria-label="채널별 신규 ARR 비중: 신규 미드마켓 53%, 시트 확장 32%, 엔터프라이즈 15%">
+                <!-- Vertical Axis -->
+                <line x1="142" y1="16" x2="142" y2="196" stroke="#111827" stroke-width="1.2" />
+
+                <!-- Row 1: New Mid-market 53% (42억) -->
+                <text x="132" y="41" text-anchor="end" fill="#111827" font-size="13" font-weight="700">1. 신규 미드마켓</text>
+                <text x="132" y="58" text-anchor="end" fill="#6B7280" font-size="12">PLG·인바운드</text>
+                <rect x="142" y="28" width="176" height="34" fill="#0B3D91" />
+                <text x="326" y="49" fill="#0B3D91" font-size="13.5" font-weight="700">53% (42억)</text>
+
+                <!-- Row 2: Expansion 32% (26억) -->
+                <text x="132" y="101" text-anchor="end" fill="#111827" font-size="13" font-weight="700">2. 시트·API 확장</text>
+                <text x="132" y="118" text-anchor="end" fill="#6B7280" font-size="12">부서 단위 확산</text>
+                <rect x="142" y="88" width="106" height="34" fill="#0B3D91" />
+                <text x="256" y="109" fill="#0B3D91" font-size="13.5" font-weight="700">32% (26억)</text>
+
+                <!-- Top-2 Grouping Bracket -->
+                <path d="M418 28 L430 28 L430 122 L418 122" fill="none" stroke="#0B3D91" stroke-width="1.5" />
+                <rect x="436" y="44" width="58" height="62" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
+                <text x="465" y="70" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">85%</text>
+                <text x="465" y="89" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">68억</text>
+
+                <!-- Row 3: Enterprise VPC 15% (12억) -->
+                <text x="132" y="162" text-anchor="end" fill="#111827" font-size="13" font-weight="700">3. 엔터프라이즈</text>
+                <text x="132" y="179" text-anchor="end" fill="#6B7280" font-size="12">VPC 보안 전환</text>
+                <rect x="142" y="148" width="50" height="34" fill="#9CA3AF" />
+                <text x="200" y="169" fill="#374151" font-size="13.5" font-weight="700">15% (12억)</text>
+
+                <!-- Bottom Conversion Callout Box -->
+                <rect x="4" y="216" width="492" height="88" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+                <text x="18" y="240" fill="#0B3D91" font-size="12" font-weight="700">총 신규·확장 대비 순증 ARR 전환 구조 (억원)</text>
+
+                <text x="18" y="267" fill="#374151" font-size="13" font-weight="700">총 신규·확장: +80억</text>
+                <text x="18" y="287" fill="#6B7280" font-size="12">3대 채널 합산 (100%)</text>
+
+                <!-- Delta Arrow -->
+                <line x1="178" y1="263" x2="296" y2="263" stroke="#0B3D91" stroke-width="2" />
+                <polygon points="294,258 304,263 294,268" fill="#0B3D91" />
+                <text x="240" y="287" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">이탈 -8억 (NRR 124%)</text>
+
+                <text x="326" y="267" fill="#0B3D91" font-size="13" font-weight="700">순증 ARR: +72억</text>
+                <text x="326" y="287" fill="#374151" font-size="12">27 Q4E 84억 원 달성</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">1. 저비용 PLG 확산</div>
+            <p class="synthesis-cell-text">회의록 공유 링크 바이럴로 무료→유료 전환율 14.8% 기록.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">2. 부서 간 자연 확장</div>
+            <p class="synthesis-cell-text">초기 10석 도입 후 6개월 내 평균 38석으로 확대되어 NRR 124% 견인.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">3. 보수적 리스크 반영</div>
+            <p class="synthesis-cell-text">연 8% 이탈(-8억)을 선차감해 목표 달성 가시성을 확보.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: NotePulse 코호트 원장 (2025.04-2026.03, n=68), B2B SaaS 퍼널·NRR 시뮬레이션 (단위: 억원, %).</span>
+        <span>Exhibit 2 of 4</span>
+      </footer>
+    </section>
+
+    <!-- Slide 4: Unit Economics & MECE Channel Matrix -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>유닛 이코노믹스 및 MECE 성장 매트릭스</span>
+          <span class="slide-kicker-num">04 / 05</span>
+        </div>
+        <h2 class="action-title">세 가지 MECE 성장 채널 모두 12개월 이내 CAC를 회수하며 81.2% 매출총이익률을 유지합니다.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit exhibit-panel--full">
+          <!-- Anchored 3-Cell Hero Strip -->
+          <div class="hero-strip-3">
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">81.2%</div>
+              <div>
+                <div class="hero-strip-label">목표 매출총이익률</div>
+                <div class="hero-strip-note">추론 원가 64% 절감</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">5.4x</div>
+              <div>
+                <div class="hero-strip-label">블렌디드 LTV/CAC</div>
+                <div class="hero-strip-note">평균 유지 38개월</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">6.0개월</div>
+              <div>
+                <div class="hero-strip-label">블렌디드 CAC 회수</div>
+                <div class="hero-strip-note">PLG 4.5개월 회수</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Bleed MECE Exhibit Table -->
+          <div class="table-wrap">
+            <div class="table-header-bar">
+              <div class="exhibit-title">MECE 채널별 ARR 기여·CAC 회수·책임</div>
+              <div class="exhibit-subtitle">억원, %, 개월 (26 Q1-27 Q4E)</div>
+            </div>
+
+            <table class="mece-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">MECE 채널</th>
+                  <th style="width: 37%;">핵심 실행 레버</th>
+                  <th class="num" style="width: 11%;">ARR 기여</th>
+                  <th class="num" style="width: 9%;">비중</th>
+                  <th class="num" style="width: 10%;">CAC 회수</th>
+                  <th style="width: 11%;">책임자</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 신규 미드마켓</strong><span class="sub-meta">PLG·인바운드</span></td>
+                  <td>회의록 공유 바이럴·셀프서브 결제</td>
+                  <td class="num accent-val">+42억</td>
+                  <td class="num">53%</td>
+                  <td class="num">4.5개월</td>
+                  <td><strong>VP Growth</strong><span class="sub-meta">Q2 26~</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2. 기존 팀 확장</strong><span class="sub-meta">시트·API 업셀</span></td>
+                  <td>CRM·Jira Pro 플랜·부서 확산</td>
+                  <td class="num accent-val">+26억</td>
+                  <td class="num">32%</td>
+                  <td class="num">5.8개월</td>
+                  <td><strong>VP CS</strong><span class="sub-meta">Q3 26~</span></td>
+                </tr>
+                <tr>
+                  <td><strong>3. 엔터프라이즈</strong><span class="sub-meta">VPC 보안</span></td>
+                  <td>300인+ 금융·제조 전용 VPC 계약</td>
+                  <td class="num accent-val">+12억</td>
+                  <td class="num">15%</td>
+                  <td class="num">11.5개월</td>
+                  <td><strong>VP Sales</strong><span class="sub-meta">Q4 26~</span></td>
+                </tr>
+                <tr class="deduct-row">
+                  <td><strong>이탈 차감</strong><span class="sub-meta">Gross Churn</span></td>
+                  <td>90일 헬스스코어 경보 (연 8% 통제)</td>
+                  <td class="num">-8억</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                  <td><strong>VP CS</strong><span class="sub-meta">상시</span></td>
+                </tr>
+                <tr class="total-row">
+                  <td>순증 ARR 합계</td>
+                  <td>전체 MECE 합산 (27 Q4E 84억)</td>
+                  <td class="num accent-val">+72억</td>
+                  <td class="num">100%</td>
+                  <td class="num">6.0개월</td>
+                  <td>CEO·CRO</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">1. 원가 혁신</div>
+            <p class="synthesis-cell-text">경량 모델로 분당 원가 18원→6.5원.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">2. 자본 회전</div>
+            <p class="synthesis-cell-text">6.0개월 회수로 ARR 효율 극대화.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">3. KPI 책임</div>
+            <p class="synthesis-cell-text">임원 오너십과 분기 게이트 관리.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: NotePulse GPU 원가 로그 (2026.03), 코호트·FP&amp;A 모델 (억원, 개월).</span>
+        <span>Exhibit 3 of 4</span>
+      </footer>
+    </section>
+
+    <!-- Slide 5: Use of Funds & 18-Month Execution Roadmap -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>투자금 집행 계획 및 실행 로드맵</span>
+          <span class="slide-kicker-num">05 / 05</span>
+        </div>
+        <h2 class="action-title">프리A 30억 원을 R&amp;D와 GTM에 집중 투입해 15개월 내 시리즈A 기준인 ARR 50억 원을 돌파합니다.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit exhibit-panel--full">
+          <!-- Anchored 3-Cell Capital Allocation Strip (MECE 100% = 30.0억) -->
+          <div class="hero-strip-3">
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">14.4억</div>
+              <div>
+                <div class="hero-strip-label">제품·AI R&amp;D (48%)</div>
+                <div class="hero-strip-note">경량 엔진 v2·일본어·VPC 보안 인증</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">11.1억</div>
+              <div>
+                <div class="hero-strip-label">GTM·세일즈 확대 (37%)</div>
+                <div class="hero-strip-note">PLG 퍼널 및 엔터프라이즈 AE 6명</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">4.5억</div>
+              <div>
+                <div class="hero-strip-label">인프라·운영 예비 (15%)</div>
+                <div class="hero-strip-note">GPU 예약 클러스터·18개월 버퍼</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Bleed Quarterly Gantt SVG -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1184 328" role="img" aria-label="18개월 프리A 실행 로드맵: 26 Q2 20억, 26 Q3-Q4 42억, 27 Q1-Q2 62억(시리즈A 돌파), 27 Q3-Q4 84억">
+              <!-- Column Headers -->
+              <rect x="0" y="0" width="1184" height="36" fill="#F8FAFC" />
+              <line x1="0" y1="0" x2="1184" y2="0" stroke="#111827" stroke-width="1.5" />
+              <line x1="0" y1="36" x2="1184" y2="36" stroke="#111827" stroke-width="1" />
+
+              <text x="14" y="23" fill="#374151" font-size="12.5" font-weight="700">워크스트림 및 예산 배분</text>
+              <text x="415" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">26 Q2 (M1-3)</text>
+              <text x="635" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">26 Q3-Q4 (M4-9)</text>
+              <text x="855" y="23" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">27 Q1-Q2 (M15 게이트)</text>
+              <text x="1074" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">27 Q3-Q4 (시리즈A)</text>
+
+              <!-- Quarter Guides & M15 Series-A Gate -->
+              <line x1="305" y1="36" x2="305" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="525" y1="36" x2="525" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="745" y1="36" x2="745" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="965" y1="36" x2="965" y2="252" stroke="#0B3D91" stroke-width="1.4" stroke-dasharray="4 3" />
+
+              <!-- Row 1: Product & AI R&D -->
+              <text x="14" y="72" fill="#111827" font-size="14" font-weight="700">1. AI 모델·제품 R&amp;D</text>
+              <text x="14" y="92" fill="#6B7280" font-size="12">CTO | 14.4억 원 (48%)</text>
+              <rect x="318" y="54" width="196" height="34" rx="3" fill="#0B3D91" />
+              <text x="416" y="76" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">경량 한국어 엔진 v2</text>
+              <rect x="534" y="54" width="200" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="634" y="76" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">CRM·Jira 양방향 연동</text>
+              <rect x="754" y="54" width="202" height="34" rx="3" fill="#0B3D91" />
+              <text x="855" y="76" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">일본어·VPC 보안 인증</text>
+              <rect x="974" y="54" width="198" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="1073" y="76" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">엔터프라이즈 v3·일본 GA</text>
+              <polygon points="958,71 965,64 972,71 965,78" fill="#111827" />
+              <line x1="0" y1="108" x2="1184" y2="108" stroke="#E5E7EB" stroke-width="1" />
+
+              <!-- Row 2: GTM & Sales -->
+              <text x="14" y="144" fill="#111827" font-size="14" font-weight="700">2. PLG·엔터프라이즈 GTM</text>
+              <text x="14" y="164" fill="#6B7280" font-size="12">CRO | 11.1억 원 (37%)</text>
+              <rect x="318" y="126" width="196" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="416" y="148" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">셀프서브 퍼널 고도화</text>
+              <rect x="534" y="126" width="200" height="34" rx="3" fill="#0B3D91" />
+              <text x="634" y="148" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">미드마켓 AE 4명 배치</text>
+              <rect x="754" y="126" width="202" height="34" rx="3" fill="#0B3D91" />
+              <text x="855" y="148" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">금융·제조 VPC 수주</text>
+              <rect x="974" y="126" width="198" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="1073" y="148" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">시리즈A IR·일본 PoC</text>
+              <polygon points="958,143 965,136 972,143 965,150" fill="#111827" />
+              <line x1="0" y1="180" x2="1184" y2="180" stroke="#E5E7EB" stroke-width="1" />
+
+              <!-- Row 3: Infra & Governance -->
+              <text x="14" y="216" fill="#111827" font-size="14" font-weight="700">3. GPU 인프라·재무 통제</text>
+              <text x="14" y="236" fill="#6B7280" font-size="12">CFO | 4.5억 원 (15%)</text>
+              <rect x="318" y="198" width="416" height="34" rx="3" fill="#4B5563" />
+              <text x="526" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">GPU 예약 클러스터 전환 (분당 추론 원가 64% 절감)</text>
+              <rect x="754" y="198" width="418" height="34" rx="3" fill="#0B3D91" />
+              <text x="963" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">월간 유닛·런웨이 점검 및 시리즈A 120억 조달 실사</text>
+              <line x1="0" y1="252" x2="1184" y2="252" stroke="#111827" stroke-width="1.3" />
+
+              <!-- Cumulative ARR Milestone Strip -->
+              <rect x="0" y="262" width="1184" height="62" fill="#F8FAFC" />
+              <text x="14" y="289" fill="#111827" font-size="13.5" font-weight="700">누적 ARR 마일스톤</text>
+              <text x="14" y="309" fill="#6B7280" font-size="12">유료 고객사 및 총이익률</text>
+
+              <text x="415" y="290" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">20억 원</text>
+              <text x="415" y="310" text-anchor="middle" fill="#6B7280" font-size="12">유료 115팀</text>
+
+              <text x="635" y="290" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">42억 원</text>
+              <text x="635" y="310" text-anchor="middle" fill="#6B7280" font-size="12">유료 230팀 (GM 77%)</text>
+
+              <rect x="768" y="268" width="174" height="50" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
+              <text x="855" y="290" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">62억 원</text>
+              <text x="855" y="310" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">시리즈A 기준 50억 돌파</text>
+
+              <text x="1074" y="290" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">84억 원</text>
+              <text x="1074" y="310" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">목표 100% (GM 81.2%)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">1. 첫 90일 핵심 과제</div>
+            <p class="synthesis-cell-text">경량 엔진 v2 배포 및 GPU 예약 계약 체결로 즉시 원가 절감.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">2. M15 스테이지 게이트</div>
+            <p class="synthesis-cell-text">ARR 62억·리텐션 90% 달성 확인 후 시리즈A 120억 원 라운드 개시.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">3. 이사회 거버넌스</div>
+            <p class="synthesis-cell-text">매월 ARR 브릿지·CAC 회수기간·월간 번레이트를 이사회에 정기 보고.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: NotePulse 경영진 실행 계획 (2026.03 확정), 프리A 30억 원 자금 집행안 및 18개월 현금흐름 모델 (단위: 억원, %).</span>
+        <span>Exhibit 4 of 4</span>
+      </footer>
+    </section>
+
+  </main>
+</body>
+</html>
