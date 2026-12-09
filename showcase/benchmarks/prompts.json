@@ -1,0 +1,62 @@
+[
+  {
+    "skill": "steve-jobs-keynote",
+    "domain": "Presentation & Slides",
+    "ext": "html",
+    "prompt": "Create a 5-slide 16:9 HTML presentation deck launching 'RelayNote', an offline-first voice-to-doc app for field engineers that transcribes 60 minutes of noisy job-site audio in 8 seconds on-device with zero cloud upload, cuts daily report time from 45 minutes to 3 minutes, and costs $12/month. Output a single self-contained HTML file ready to print to PDF."
+  },
+  {
+    "skill": "mckinsey-deck",
+    "domain": "Presentation & Slides",
+    "ext": "html",
+    "prompt": "Create a 4-slide 16:9 executive HTML consulting deck advising a B2B SaaS CEO (ARR $18M, net dollar retention dropped from 114% to 98% over 4 quarters) on how to recover $3.6M in annual revenue within 12 months. Key facts: 62% of churn happens in days 15-60 during self-serve onboarding; enterprise expansion accounts for 78% of net upsell; 3 levers are guided onboarding for mid-market ($1.8M), usage-based tier repackaging ($1.1M), and QBR playbooks for top 80 accounts ($0.7M). Output a single self-contained HTML file."
+  },
+  {
+    "skill": "david-ogilvy-copy",
+    "domain": "Marketing & Copy",
+    "ext": "md",
+    "prompt": "Write landing page copy (hero headline, subheadline, body copy, and CTA) for 'ColdVault', a B2B cold-chain temperature sensor for independent pharmacies. Real facts: FDA-audited 0.1C accuracy, cellular backup battery lasts 72 hours during power outages, installs in 4 minutes with magnetic mount, caught 19 freezer failures across 140 pilot pharmacies in 2026 saving an average of $38,400 in spoiled biologics per incident, $49/month per unit with 30-day money-back guarantee."
+  },
+  {
+    "skill": "april-dunford-positioning",
+    "domain": "Marketing & Copy",
+    "ext": "md",
+    "prompt": "Create a product positioning document and sales pitch narrative for 'SQLGuard', a pre-merge CI tool that runs production-schema migration dry-runs against anonymized staging clones in under 40 seconds and blocks table-locking DDL changes before deploy. Real context: teams currently rely on manual senior-DBA PR reviews, ad-hoc staging tests, or hoping nothing breaks; ideal buyers are 15-to-80-engineer fintech and e-commerce teams shipping daily Postgres migrations after suffering at least one checkout outage."
+  },
+  {
+    "skill": "mrbeast-retention-script",
+    "domain": "Video & Storytelling",
+    "ext": "md",
+    "prompt": "Write a YouTube video package (title/thumbnail ideas, hook, and full structured script) for a 6-minute video where a solo indie developer attempts to build, launch, and earn $500 from a real micro-SaaS product in 48 hours using $0 ad spend, starting from zero audience, with a rule that if they fail they have to donate $1,000 to a viewer's chosen charity."
+  },
+  {
+    "skill": "pixar-story-spine",
+    "domain": "Video & Storytelling",
+    "ext": "md",
+    "prompt": "Write a 90-second launch film narrative and visual beat sheet for 'Harbor', a family caregiving coordination app built by a founder who missed her father's medication change while juggling 3 group chats, sticky notes, and out-of-state siblings, turning chaotic care handoffs into one shared daily timeline."
+  },
+  {
+    "skill": "amazon-6pager",
+    "domain": "Planning & Writing",
+    "ext": "html",
+    "prompt": "Write an internal executive decision memo (with PR/FAQ summary) proposing to replace our company's fragmented 4-vendor customer support stack (annual cost $420K, median first response 6 hours 18 minutes, CSAT 74%) with a unified ticket-and-order workspace by Q4 2026 (projected build/migration cost $165K, target response under 45 minutes, CSAT >= 88%, owned by Support Platform team). Include risks, explicit non-goals, and key metrics. Output a single printable HTML document."
+  },
+  {
+    "skill": "paul-graham-essay",
+    "domain": "Planning & Writing",
+    "ext": "md",
+    "prompt": "Write an 800-to-1,000-word essay exploring why most 'AI productivity' features added to legacy software fail to make users faster, whereas small purpose-built tools designed around one bottleneck quietly replace entire workflows."
+  },
+  {
+    "skill": "dieter-rams-ui",
+    "domain": "Design & Data",
+    "ext": "html",
+    "prompt": "Design and build a single self-contained HTML/CSS desktop web UI screen for a 'Webhook Delivery & Retry Settings' control panel in a developer platform. Include: endpoint URL status, retry backoff policy selector, signing secret reveal/rotate control, recent 5 delivery logs with HTTP status and latency, and a primary Save Changes action."
+  },
+  {
+    "skill": "edward-tufte-charts",
+    "domain": "Design & Data",
+    "ext": "html",
+    "prompt": "Create a single self-contained HTML/SVG data visualization report comparing 4 cloud regions (US-East, EU-West, AP-Northeast, SA-East) across Q1-Q4 2026 on p95 API latency (ms) and monthly uptime (%): US-East [142, 128, 119, 108] ms / 99.98%; EU-West [168, 155, 149, 141] ms / 99.95%; AP-Northeast [215, 198, 174, 152] ms / 99.91%; SA-East [290, 276, 261, 248] ms / 99.84%. Make it immediately scannable for an engineering VP."
+  }
+]

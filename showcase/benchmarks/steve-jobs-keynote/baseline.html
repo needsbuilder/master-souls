@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RelayNote - Launch Deck</title>
+<style>
+  @font-face {
+    font-family: 'Paperlogy';
+    src: local('Paperlogy Regular'), url('file:///Users/ybg/Library/Fonts/Paperlogy-4Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: local('Paperlogy Medium'), url('file:///Users/ybg/Library/Fonts/Paperlogy-5Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: local('Paperlogy SemiBold'), url('file:///Users/ybg/Library/Fonts/Paperlogy-6SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: local('Paperlogy Bold'), url('file:///Users/ybg/Library/Fonts/Paperlogy-7Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: local('Paperlogy ExtraBold'), url('file:///Users/ybg/Library/Fonts/Paperlogy-8ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  :root {
+    --canvas: #F5F6F8;
+    --surface: #FFFFFF;
+    --anchor: #13161B;
+    --anchor-soft: #1D222A;
+    --ink: #111418;
+    --muted: #5B6472;
+    --subtle: #8C95A4;
+    --line: #E2E6EC;
+    --line-dark: rgba(255, 255, 255, 0.12);
+    --accent: #E85D04;
+    --accent-soft: #FFF1E8;
+    --shadow: 0 10px 30px rgba(17, 20, 24, 0.05), 0 1px 3px rgba(17, 20, 24, 0.04);
+    --shadow-float: 0 24px 60px rgba(17, 20, 24, 0.16), 0 4px 12px rgba(17, 20, 24, 0.08);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --font-sans: 'Paperlogy', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: #DFE3EA;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 0;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--canvas);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 46px 56px 34px 56px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+  }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+
+  .slide-title {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .slide-lead {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .slide-meta {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--subtle);
+    letter-spacing: 0.04em;
+  }
+
+  .slide-body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: 18px;
+  }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtle);
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .tile {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tile-dark {
+    background: var(--anchor);
+    color: #FFFFFF;
+    box-shadow: 0 18px 40px rgba(19, 22, 27, 0.16);
+  }
+
+  .tile-dark .muted {
+    color: #9AA3B2;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .big-num {
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  .med-num {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .tile-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+  }
+
+  .tile-dark .tile-label {
+    color: #9AA3B2;
+  }
+
+  .caption {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .tile-dark .caption {
+    color: #B4BCC9;
+  }
+
+  /* SLIDE 1 - HERO */
+  .s1-body {
+    grid-template-columns: 1.42fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .s1-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 8px 4px 0;
+  }
+
+  .s1-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .s1-app-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--anchor);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(19, 22, 27, 0.18);
+  }
+
+  .s1-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .s1-hero-copy {
+    margin: 18px 0 22px 0;
+  }
+
+  .s1-headline {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--ink);
+  }
+
+  .s1-sub {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 18px;
+    max-width: 560px;
+    line-height: 1.4;
+  }
+
+  .s1-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .s1-stat {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .s1-stat-dark {
+    background: var(--anchor);
+    color: #FFFFFF;
+  }
+
+  .s1-stat-val {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .s1-stat-lbl {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .s1-stat-dark .s1-stat-lbl {
+    color: #A0A9B8;
+  }
+
+  .s1-stage {
+    background: var(--surface);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 9:19.5 realistic smartphone mockup: 240 x 520 (exact 9:19.5) */
+  .phone {
+    width: 240px;
+    height: 520px;
+    background: #101318;
+    border-radius: 38px;
+    padding: 10px;
+    box-shadow: var(--shadow-float);
+    position: relative;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: #F7F8FA;
+    border-radius: 29px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 14px 12px 14px;
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 68px;
+    height: 16px;
+    background: #101318;
+    border-radius: 10px;
+    margin: 0 auto 10px auto;
+  }
+
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .phone-offline {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 7px;
+    border-radius: 99px;
+  }
+
+  .phone-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 4px 14px rgba(17, 20, 24, 0.05);
+    margin-bottom: 10px;
+  }
+
+  .phone-card-dark {
+    background: #151921;
+    color: #FFFFFF;
+  }
+
+  .phone-doc-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid #EEF1F5;
+    color: var(--ink);
+  }
+
+  .phone-doc-line:last-child {
+    border-bottom: none;
+  }
+
+  .phone-doc-key {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .phone-doc-val {
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .phone-cta {
+    margin-top: auto;
+    background: var(--accent);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* SLIDE 2 - 45 MIN TO 3 MIN */
+  .s2-body {
+    grid-template-columns: 1.55fr 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .s2-chart-tile {
+    grid-row: 1 / 3;
+    padding: 32px;
+  }
+
+  .s2-hero-tile {
+    padding: 30px;
+  }
+
+  .s2-bottom-tile {
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 12px;
+  }
+
+  .bar-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .bar-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .bar-time {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 46px;
+    background: #EFF2F6;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .bar-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* SLIDE 3 - 60 MIN IN 8 SEC */
+  .s3-body {
+    grid-template-columns: 1fr 1.65fr;
+    grid-template-rows: 1fr 165px;
+  }
+
+  .s3-anchor {
+    grid-row: 1 / 3;
+    padding: 34px 32px;
+  }
+
+  .s3-pipeline {
+    padding: 28px 30px;
+  }
+
+  .s3-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .s3-spec {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* SLIDE 4 - ZERO CLOUD UPLOAD */
+  .s4-body {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+  }
+
+  .s4-diagram-tile {
+    padding: 32px;
+  }
+
+  .s4-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .s4-feature {
+    flex: 1;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .s4-feature-dark {
+    background: var(--anchor);
+    color: #FFFFFF;
+  }
+
+  .s4-feature-dark .caption {
+    color: #B4BCC9;
+  }
+
+  .s4-feature-dark .icon-box {
+    background: var(--anchor-soft);
+  }
+
+  /* SLIDE 5 - PRICING & ROI */
+  .s5-body {
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 22px;
+  }
+
+  .s5-price-tile {
+    padding: 36px;
+  }
+
+  .s5-check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .s5-check-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #D7DCE5;
+  }
+
+  .s5-right {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 18px;
+  }
+
+  .s5-cta-bar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px 30px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cta-pill {
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      background: var(--canvas);
+      margin: 0;
+      padding: 0;
+    }
+    .deck {
+      gap: 0;
+      padding: 0;
+      display: block;
+    }
+    .slide {
+      box-shadow: none;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1: HERO LAUNCH -->
+  <section class="slide" id="slide-1">
+    <div class="slide-body s1-body">
+      <div class="s1-left">
+        <div>
+          <div class="s1-logo-row">
+            <div class="s1-app-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+                <circle cx="19" cy="5" r="2.5" fill="#E85D04" stroke="none"/>
+              </svg>
+            </div>
+            <span class="s1-name">RelayNote</span>
+          </div>
+
+          <div class="s1-hero-copy">
+            <h1 class="s1-headline">Talk on site.<br>Leave with the <span class="accent">doc.</span></h1>
+            <p class="s1-sub">Offline-first voice-to-doc for field engineers. Local transcription built for loud job sites and zero signal.</p>
+          </div>
+        </div>
+
+        <div class="s1-stats">
+          <div class="s1-stat s1-stat-dark">
+            <div class="s1-stat-val"><span class="accent">8</span> sec</div>
+            <div class="s1-stat-lbl">Per 60 min noisy audio</div>
+          </div>
+          <div class="s1-stat">
+            <div class="s1-stat-val">3 min</div>
+            <div class="s1-stat-lbl">Down from 45 min report</div>
+          </div>
+          <div class="s1-stat">
+            <div class="s1-stat-val">$12</div>
+            <div class="s1-stat-lbl">Per month, zero cloud</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s1-stage">
+        <svg width="420" height="420" viewBox="0 0 420 420" style="position:absolute; opacity:0.55;" aria-hidden="true">
+          <circle cx="210" cy="210" r="195" fill="none" stroke="#E5E9F0" stroke-width="1.5"/>
+          <circle cx="210" cy="210" r="145" fill="none" stroke="#E5E9F0" stroke-width="1.5" stroke-dasharray="4 6"/>
+        </svg>
+
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-status">
+              <span>16:42</span>
+              <span class="phone-offline">OFFLINE LOCAL</span>
+            </div>
+
+            <div class="phone-card phone-card-dark">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:10px; font-weight:700; color:#9AA3B2; white-space:nowrap;">Turbine Bay 4</span>
+                <span style="font-family:var(--font-mono); font-size:10px; color:#E85D04; font-weight:700; white-space:nowrap;">60m -&gt; 8s</span>
+              </div>
+              <svg width="100%" height="44" viewBox="0 0 184 44" fill="none">
+                <rect x="2" y="16" width="4" height="12" rx="2" fill="#4B5563"/>
+                <rect x="10" y="10" width="4" height="24" rx="2" fill="#4B5563"/>
+                <rect x="18" y="4" width="4" height="36" rx="2" fill="#E85D04"/>
+                <rect x="26" y="12" width="4" height="20" rx="2" fill="#E85D04"/>
+                <rect x="34" y="6" width="4" height="32" rx="2" fill="#E85D04"/>
+                <rect x="42" y="14" width="4" height="16" rx="2" fill="#FFFFFF"/>
+                <rect x="50" y="8" width="4" height="28" rx="2" fill="#FFFFFF"/>
+                <rect x="58" y="2" width="4" height="40" rx="2" fill="#E85D04"/>
+                <rect x="66" y="11" width="4" height="22" rx="2" fill="#FFFFFF"/>
+                <rect x="74" y="6" width="4" height="32" rx="2" fill="#E85D04"/>
+                <rect x="82" y="15" width="4" height="14" rx="2" fill="#9AA3B2"/>
+                <rect x="90" y="9" width="4" height="26" rx="2" fill="#FFFFFF"/>
+                <rect x="98" y="4" width="4" height="36" rx="2" fill="#E85D04"/>
+                <rect x="106" y="12" width="4" height="20" rx="2" fill="#FFFFFF"/>
+                <rect x="114" y="7" width="4" height="30" rx="2" fill="#E85D04"/>
+                <rect x="122" y="14" width="4" height="16" rx="2" fill="#9AA3B2"/>
+                <rect x="130" y="10" width="4" height="24" rx="2" fill="#FFFFFF"/>
+                <rect x="138" y="5" width="4" height="34" rx="2" fill="#E85D04"/>
+                <rect x="146" y="13" width="4" height="18" rx="2" fill="#FFFFFF"/>
+                <rect x="154" y="9" width="4" height="26" rx="2" fill="#9AA3B2"/>
+                <rect x="162" y="15" width="4" height="14" rx="2" fill="#4B5563"/>
+                <rect x="170" y="11" width="4" height="22" rx="2" fill="#4B5563"/>
+                <rect x="178" y="17" width="4" height="10" rx="2" fill="#4B5563"/>
+              </svg>
+              <div style="font-size:9px; color:#9AA3B2; margin-top:4px; white-space:nowrap;">92 dB site noise filtered on NPU</div>
+            </div>
+
+            <div class="phone-card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="font-size:11px; font-weight:800; margin-bottom:6px;">Daily Inspection Log</div>
+                <div class="phone-doc-line">
+                  <span class="phone-doc-key">Asset</span>
+                  <span class="phone-doc-val">Valve V-204</span>
+                </div>
+                <div class="phone-doc-line">
+                  <span class="phone-doc-key">Status</span>
+                  <span class="phone-doc-val" style="color:var(--accent);">Seal wear flagged</span>
+                </div>
+                <div class="phone-doc-line">
+                  <span class="phone-doc-key">Action</span>
+                  <span class="phone-doc-val">Replace gasket</span>
+                </div>
+                <div class="phone-doc-line">
+                  <span class="phone-doc-key">Cloud Upload</span>
+                  <span class="phone-doc-val">0 KB</span>
+                </div>
+              </div>
+              <div style="font-size:9px; color:var(--muted); background:#F5F6F8; padding:6px 8px; border-radius:8px;">
+                Structured PDF &amp; punch-list ready locally
+              </div>
+            </div>
+
+            <div class="phone-cta">
+              <span>Export Site Report</span>
+              <span>PDF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mark"><span class="brand-dot"></span> RelayNote</span>
+      <span>Product Launch Deck</span>
+      <span class="slide-meta">01 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DAILY REPORT TIME 45 MIN -> 3 MIN -->
+  <section class="slide" id="slide-2">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-title">45 minutes of daily reporting, cut to 3.</h2>
+        <p class="slide-lead">Field engineers finish documentation before stepping off the job site.</p>
+      </div>
+    </div>
+
+    <div class="slide-body s2-body">
+      <div class="tile s2-chart-tile">
+        <div>
+          <div class="tile-label">Daily workflow comparison per engineer</div>
+          <div style="font-size:22px; font-weight:800; margin-top:4px; letter-spacing:-0.02em;">End-of-shift paperwork eliminated</div>
+        </div>
+
+        <div class="bar-group">
+          <div>
+            <div class="bar-row-head">
+              <span class="bar-title">Today: Manual Field Reporting</span>
+              <span class="bar-time muted">45 min</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-seg" style="width:27%; background:#C7CED9; color:#1E242C;">12m Audio Scrub</div>
+              <div class="bar-seg" style="width:49%; background:#8E98A8; color:#FFFFFF;">22m Typing in Truck</div>
+              <div class="bar-seg" style="width:24%; background:#4B5563; color:#FFFFFF;">11m Formatting</div>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-top:7px;">Delayed by dead zones, typos, and evening catch-up at the office.</div>
+          </div>
+
+          <div>
+            <div class="bar-row-head">
+              <span class="bar-title">With RelayNote</span>
+              <span class="bar-time accent">3 min</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-seg" style="width:7%; background:var(--accent); color:#FFFFFF; font-size:11px;">3m</div>
+              <div class="bar-seg" style="width:93%; background:transparent; color:var(--muted); justify-content:flex-start; padding-left:16px; font-weight:600;">42 minutes reclaimed every single shift</div>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-top:7px;">8 sec local transcription + quick 3-minute sign-off and PDF export.</div>
+          </div>
+        </div>
+
+        <svg width="100%" height="96" viewBox="0 0 620 96" fill="none" style="margin-top:8px;">
+          <line x1="0" y1="70" x2="604" y2="70" stroke="#E2E6EC" stroke-width="1.5"/>
+          <g font-family="SF Mono, monospace" font-size="11" fill="#8C95A4">
+            <text x="0" y="90">0m</text>
+            <text x="192" y="90">15m</text>
+            <text x="392" y="90">30m</text>
+            <text x="582" y="90">45m</text>
+          </g>
+          <rect x="0" y="16" width="40" height="36" rx="8" fill="#E85D04"/>
+          <line x1="40" y1="34" x2="598" y2="34" stroke="#E85D04" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="598" cy="34" r="5" fill="#13161B"/>
+          <text x="248" y="24" font-family="Paperlogy, sans-serif" font-size="13" font-weight="700" fill="#13161B">15x faster turnaround</text>
+        </svg>
+      </div>
+
+      <div class="tile tile-dark s2-hero-tile">
+        <div class="tile-label">Time saved per engineer</div>
+        <div>
+          <div class="big-num"><span class="accent">93</span>%</div>
+          <div style="font-size:20px; font-weight:700; margin-top:10px;">Less time spent writing reports</div>
+        </div>
+        <div class="caption">42 minutes saved daily equals 14 hours reclaimed per 20-day work month.</div>
+      </div>
+
+      <div class="tile s2-bottom-tile">
+        <div>
+          <div class="med-num">42<span style="font-size:24px; color:var(--muted);">m</span></div>
+          <div class="caption" style="margin-top:4px;">Back on site daily</div>
+        </div>
+        <div style="border-left:1px solid var(--line); padding-left:20px;">
+          <div class="med-num">3.5<span style="font-size:24px; color:var(--muted);">h</span></div>
+          <div class="caption" style="margin-top:4px;">Reclaimed each week</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mark"><span class="brand-dot"></span> RelayNote</span>
+      <span>Workflow Impact</span>
+      <span class="slide-meta">02 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: 60 MIN IN 8 SECONDS ON-DEVICE -->
+  <section class="slide" id="slide-3">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-title">60 minutes of noisy audio. Done in 8 seconds.</h2>
+        <p class="slide-lead">Purpose-built on-device speech engine tuned for machinery, wind, and technical jargon.</p>
+      </div>
+    </div>
+
+    <div class="slide-body s3-body">
+      <div class="tile tile-dark s3-anchor">
+        <div class="tile-label">On-device benchmark</div>
+        <div style="margin: 18px 0;">
+          <div style="font-size:22px; font-weight:700; color:#9AA3B2;">60 min audio</div>
+          <div style="margin:10px 0;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </div>
+          <div class="big-num"><span class="accent">8</span> sec</div>
+          <div style="font-size:18px; font-weight:700; color:#FFFFFF; margin-top:12px;">450x real-time speed</div>
+        </div>
+        <div style="border-top:1px solid var(--line-dark); padding-top:16px;">
+          <div class="caption">Runs locally on smartphone NPU. No buffering, no upload queue, no server wait.</div>
+        </div>
+      </div>
+
+      <div class="tile s3-pipeline">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tile-label">On-device signal-to-document pipeline</span>
+          <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent);">100% LOCAL EXECUTION</span>
+        </div>
+
+        <svg width="100%" height="205" viewBox="0 0 680 205" fill="none" style="margin-top:8px;">
+          <!-- Step 1 -->
+          <rect x="4" y="16" width="194" height="172" rx="18" fill="#F5F6F8"/>
+          <text x="22" y="44" font-family="SF Mono, monospace" font-size="11" font-weight="700" fill="#8C95A4">01 CAPTURE</text>
+          <text x="22" y="68" font-family="Paperlogy, sans-serif" font-size="17" font-weight="800" fill="#111418">Noisy Site Audio</text>
+          <!-- Noisy waveform -->
+          <path d="M22 118 L30 98 L38 134 L46 88 L54 140 L62 104 L70 128 L78 92 L86 138 L94 108 L102 124 L110 95 L118 135 L126 100 L134 130 L142 110 L150 124 L158 96 L166 128 L174 114" stroke="#5B6472" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="22" y="166" font-family="Paperlogy, sans-serif" font-size="12" font-weight="500" fill="#5B6472">Wind, engines, heavy tools</text>
+
+          <!-- Arrow 1 -->
+          <path d="M208 102 L232 102" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round"/>
+          <polyline points="226 96 233 102 226 108" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Step 2 -->
+          <rect x="242" y="16" width="194" height="172" rx="18" fill="#13161B"/>
+          <text x="260" y="44" font-family="SF Mono, monospace" font-size="11" font-weight="700" fill="#E85D04">02 NPU ENGINE</text>
+          <text x="260" y="68" font-family="Paperlogy, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">Denoise + ASR</text>
+          <!-- Clean extracted wave -->
+          <path d="M260 116 Q278 88 296 116 T332 116 T368 116 T404 116" stroke="#E85D04" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <line x1="260" y1="116" x2="414" y2="116" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+          <text x="260" y="166" font-family="Paperlogy, sans-serif" font-size="12" font-weight="500" fill="#9AA3B2">Quantized model, 8s pass</text>
+
+          <!-- Arrow 2 -->
+          <path d="M446 102 L470 102" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round"/>
+          <polyline points="464 96 471 102 464 108" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Step 3 -->
+          <rect x="480" y="16" width="196" height="172" rx="18" fill="#F5F6F8"/>
+          <text x="498" y="44" font-family="SF Mono, monospace" font-size="11" font-weight="700" fill="#8C95A4">03 OUTPUT</text>
+          <text x="498" y="68" font-family="Paperlogy, sans-serif" font-size="17" font-weight="800" fill="#111418">Structured Doc</text>
+          <!-- Doc lines -->
+          <rect x="498" y="88" width="110" height="8" rx="4" fill="#111418"/>
+          <rect x="498" y="106" width="154" height="6" rx="3" fill="#B8C0CC"/>
+          <rect x="498" y="120" width="136" height="6" rx="3" fill="#B8C0CC"/>
+          <rect x="498" y="134" width="84" height="6" rx="3" fill="#E85D04"/>
+          <text x="498" y="166" font-family="Paperlogy, sans-serif" font-size="12" font-weight="500" fill="#5B6472">Summary, punch-list, PDF</text>
+        </svg>
+      </div>
+
+      <div class="s3-specs">
+        <div class="s3-spec">
+          <div class="tile-label">Noise Floor</div>
+          <div style="font-size:28px; font-weight:800; letter-spacing:-0.03em;">95 dB</div>
+          <div class="caption">Voice isolated cleanly</div>
+        </div>
+        <div class="s3-spec">
+          <div class="tile-label">Vocabulary</div>
+          <div style="font-size:28px; font-weight:800; letter-spacing:-0.03em;">Field-tuned</div>
+          <div class="caption">Parts, specs, codes</div>
+        </div>
+        <div class="s3-spec">
+          <div class="tile-label">Battery Impact</div>
+          <div style="font-size:28px; font-weight:800; letter-spacing:-0.03em;">&lt; 2%</div>
+          <div class="caption">Per 60-min job log</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mark"><span class="brand-dot"></span> RelayNote</span>
+      <span>On-Device Engine</span>
+      <span class="slide-meta">03 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: ZERO CLOUD UPLOAD -->
+  <section class="slide" id="slide-4">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-title">Zero bytes leave the device.</h2>
+        <p class="slide-lead">Designed for underground tunnels, offshore rigs, and air-gapped client sites.</p>
+      </div>
+    </div>
+
+    <div class="slide-body s4-body">
+      <div class="tile s4-diagram-tile">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tile-label">Strict local data boundary</span>
+          <span style="font-family:var(--font-mono); font-size:13px; font-weight:800; color:var(--accent);">0 KB UPLOADED</span>
+        </div>
+
+        <svg width="100%" height="360" viewBox="0 0 600 360" fill="none" style="margin:auto 0;">
+          <!-- Sealed Device Enclave -->
+          <rect x="16" y="24" width="356" height="312" rx="26" fill="#13161B"/>
+          <text x="42" y="60" font-family="SF Mono, monospace" font-size="12" font-weight="700" fill="#E85D04">ENGINEER DEVICE ENCLAVE</text>
+          <text x="42" y="84" font-family="Paperlogy, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">Everything stays local</text>
+
+          <!-- Internal boxes -->
+          <rect x="42" y="108" width="304" height="58" rx="14" fill="#1E242E"/>
+          <circle cx="70" cy="137" r="14" fill="#E85D04" fill-opacity="0.18"/>
+          <circle cx="70" cy="137" r="5" fill="#E85D04"/>
+          <text x="98" y="133" font-family="Paperlogy, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Raw Audio Recordings</text>
+          <text x="98" y="151" font-family="Paperlogy, sans-serif" font-size="11" fill="#9AA3B2">AES-256 encrypted local storage</text>
+
+          <rect x="42" y="178" width="304" height="58" rx="14" fill="#1E242E"/>
+          <circle cx="70" cy="207" r="14" fill="#FFFFFF" fill-opacity="0.1"/>
+          <rect x="65" y="202" width="10" height="10" rx="2" stroke="#FFFFFF" stroke-width="1.8"/>
+          <text x="98" y="203" font-family="Paperlogy, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Local Neural Models</text>
+          <text x="98" y="221" font-family="Paperlogy, sans-serif" font-size="11" fill="#9AA3B2">Zero API calls, zero telemetry</text>
+
+          <rect x="42" y="248" width="304" height="58" rx="14" fill="#1E242E"/>
+          <circle cx="70" cy="277" r="14" fill="#FFFFFF" fill-opacity="0.1"/>
+          <path d="M65 272 H75 V282 H65 Z" stroke="#FFFFFF" stroke-width="1.8"/>
+          <text x="98" y="273" font-family="Paperlogy, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Signed Field Docs</text>
+          <text x="98" y="291" font-family="Paperlogy, sans-serif" font-size="11" fill="#9AA3B2">PDF, Markdown, CSV on device</text>
+
+          <!-- Severed Cloud Link -->
+          <line x1="382" y1="180" x2="430" y2="180" stroke="#C5CCD6" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <circle cx="430" cy="180" r="18" fill="#FFF1E8" stroke="#E85D04" stroke-width="2"/>
+          <line x1="423" y1="173" x2="437" y2="187" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="437" y1="173" x2="423" y2="187" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- External Cloud Box (Blocked) -->
+          <rect x="466" y="106" width="122" height="148" rx="20" fill="#F5F6F8" stroke="#D7DCE5" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <path d="M510 166 C504 166 500 161 500 155 C500 150 504 146 509 145 C511 138 518 134 526 134 C535 134 542 140 543 148 C549 149 553 153 553 159 C553 163 550 166 545 166 Z" stroke="#8C95A4" stroke-width="2" fill="none"/>
+          <text x="527" y="196" text-anchor="middle" font-family="Paperlogy, sans-serif" font-size="13" font-weight="700" fill="#5B6472">Cloud Servers</text>
+          <text x="527" y="216" text-anchor="middle" font-family="SF Mono, monospace" font-size="11" font-weight="700" fill="#8C95A4">NEVER USED</text>
+        </svg>
+
+        <div class="caption">No account sync required. You choose if and when finished PDFs are shared.</div>
+      </div>
+
+      <div class="s4-right">
+        <div class="s4-feature">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="2" y1="2" x2="22" y2="22"/>
+              <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+              <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+              <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+              <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+              <path d="M5 13a10 10 0 0 1 5.24-2.76"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:18px; font-weight:800; letter-spacing:-0.02em;">Built for dead zones</div>
+            <div class="caption" style="margin-top:4px;">Full speed in basements, mines, tunnels, and remote substations with Airplane Mode on.</div>
+          </div>
+        </div>
+
+        <div class="s4-feature">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:18px; font-weight:800; letter-spacing:-0.02em;">NDA &amp; compliance ready</div>
+            <div class="caption" style="margin-top:4px;">Sensitive blueprints, utility assets, and defense facilities never touch third-party clouds.</div>
+          </div>
+        </div>
+
+        <div class="s4-feature s4-feature-dark">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 18 15 15"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:18px; font-weight:800; letter-spacing:-0.02em;">Instant local handoff</div>
+            <div class="caption" style="margin-top:4px;">Export clean PDF, Markdown, or CSV directly over USB, AirDrop, or your company VPN.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mark"><span class="brand-dot"></span> RelayNote</span>
+      <span>Privacy &amp; Architecture</span>
+      <span class="slide-meta">04 / 05</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PRICING & LAUNCH CTA -->
+  <section class="slide" id="slide-5">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-title">$12 a month. Pays for itself on day one.</h2>
+        <p class="slide-lead">Flat, predictable pricing per engineer with unlimited on-device transcription.</p>
+      </div>
+    </div>
+
+    <div class="slide-body s5-body">
+      <div class="tile tile-dark s5-price-tile">
+        <div>
+          <div class="tile-label">RelayNote Field Pro</div>
+          <div style="display:flex; align-items:baseline; gap:8px; margin-top:16px;">
+            <span class="big-num">$12</span>
+            <span style="font-size:20px; font-weight:600; color:#9AA3B2;">/ month</span>
+          </div>
+          <div class="caption" style="margin-top:8px;">Per engineer. No usage caps, no per-minute fees.</div>
+
+          <ul class="s5-check-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Unlimited 8-second local transcription
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero cloud upload, full offline mode
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Custom inspection &amp; punch-list templates
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              One-tap PDF, Markdown, and CSV export
+            </li>
+          </ul>
+        </div>
+
+        <div style="border-top:1px solid var(--line-dark); padding-top:16px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; color:#9AA3B2;">iOS &amp; Android local apps</span>
+          <span style="font-size:13px; font-weight:700; color:#FFFFFF;">Volume team licenses available</span>
+        </div>
+      </div>
+
+      <div class="s5-right">
+        <div class="tile" style="padding:30px 32px;">
+          <div class="tile-label">Monthly return per engineer</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:16px 0;">
+            <div>
+              <div class="med-num accent">14 hrs</div>
+              <div class="caption" style="margin-top:6px;">Reclaimed monthly (20 days x 42m)</div>
+            </div>
+            <div style="border-left:1px solid var(--line); padding-left:20px;">
+              <div class="med-num">$0.86</div>
+              <div class="caption" style="margin-top:6px;">Cost per engineering hour saved</div>
+            </div>
+          </div>
+
+          <svg width="100%" height="118" viewBox="0 0 540 118" fill="none">
+            <text x="0" y="20" font-family="Paperlogy, sans-serif" font-size="13" font-weight="700" fill="#5B6472">Monthly cost vs. value of 14 reclaimed hours (at $65/hr)</text>
+            <!-- Cost bar -->
+            <rect x="0" y="36" width="14" height="24" rx="6" fill="#13161B"/>
+            <text x="24" y="53" font-family="SF Mono, monospace" font-size="13" font-weight="700" fill="#13161B">$12 RelayNote</text>
+            <!-- Value bar -->
+            <rect x="0" y="74" width="460" height="28" rx="8" fill="#E85D04"/>
+            <text x="14" y="93" font-family="SF Mono, monospace" font-size="13" font-weight="700" fill="#FFFFFF">$910+ engineering time returned</text>
+            <text x="472" y="93" font-family="Paperlogy, sans-serif" font-size="14" font-weight="800" fill="#13161B">75x</text>
+          </svg>
+        </div>
+
+        <div class="s5-cta-bar">
+          <div>
+            <div style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">Ready for your next site walk?</div>
+            <div class="caption" style="margin-top:2px;">Start a 14-day free trial - no cloud account required.</div>
+          </div>
+          <div class="cta-pill">relaynote.app</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mark"><span class="brand-dot"></span> RelayNote</span>
+      <span>Pricing &amp; Launch</span>
+      <span class="slide-meta">05 / 05</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

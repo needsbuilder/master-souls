@@ -1,0 +1,149 @@
+# Master Souls
+
+> **Infuse your AI agent with the souls of masters.**  
+> Stop prompting *"make it good"*. Work like the masters.
+
+**English** | [한국어](README.ko.md)
+
+`master-souls` is an open-source, multi-domain collection of [`skills.sh`](https://skills.sh) / [Agent Skills](https://agentskills.io) modules. Instead of asking an AI agent to "make a sleek deck" or "write persuasive copy" and getting generic AI slop, you install the documented craft systems, structural workflows, anti-slop filters, scoring rubrics, and runnable HTML/SVG verifiers of ten iconic masters across five domains.
+
+---
+
+## Quick Install
+
+Install the full 10-skill collection with the `skills` CLI (works with Claude Code, Cursor, Codex, Windsurf, Gemini CLI, and other Agent Skills compatible tools):
+
+```bash
+npx skills add needsbuilder/master-souls
+```
+
+List available skills before installing:
+
+```bash
+npx skills add needsbuilder/master-souls --list
+```
+
+Install a single master skill:
+
+```bash
+npx skills add needsbuilder/master-souls --skill steve-jobs-keynote
+npx skills add needsbuilder/master-souls --skill amazon-6pager
+npx skills add needsbuilder/master-souls --skill edward-tufte-charts
+```
+
+---
+
+## The v1 Roster (5 Domains x 2 Masters = 10 Skills)
+
+| Domain | Skill | Inspired By (Unofficial) | Core Craft | Extras Included |
+| :--- | :--- | :--- | :--- | :--- |
+| **Presentation & Slides** | [`steve-jobs-keynote`](skills/steve-jobs-keynote/SKILL.md) | Steve Jobs & Apple Keynote | 1 Slide 1 Message, 3-act villain/hero arc, 60:30:10 Bento & cinematic visuals | 16:9 HTML->PDF template + overflow linter |
+| **Presentation & Slides** | [`mckinsey-deck`](skills/mckinsey-deck/SKILL.md) | McKinsey & Company | Pyramid Principle, Action Titles, SCQA storyline, MECE exhibits | 16:9 HTML->PDF deck + structure linter |
+| **Marketing & Copy** | [`david-ogilvy-copy`](skills/david-ogilvy-copy/SKILL.md) | David Ogilvy | Fact-first research, 80% headline rule, specific proof over adjectives | 12 headline formulas + 3 annotated rewrites |
+| **Marketing & Copy** | [`april-dunford-positioning`](skills/april-dunford-positioning/SKILL.md) | April Dunford | 5-component positioning canvas (Alternatives -> Capabilities -> Value -> Fit -> Category) | Positioning canvas + sales narrative guide |
+| **Video & Storytelling** | [`mrbeast-retention-script`](skills/mrbeast-retention-script/SKILL.md) | MrBeast (Jimmy Donaldson) | Packaging-first click gap, 5-second payoff contract, 30-second pattern resets | Pacing playbook + 2-column retention scripts |
+| **Video & Storytelling** | [`pixar-story-spine`](skills/pixar-story-spine/SKILL.md) | Pixar & Emma Coats' 22 Rules | 8-beat Story Spine, "Therefore / But" causality, setup-payoff emotional arcs | 22-rules filter + launch/founder beat sheets |
+| **Planning & Writing** | [`amazon-6pager`](skills/amazon-6pager/SKILL.md) | Amazon Working Backwards | Continuous narrative prose (no bullet soup), PR/FAQ, weasel-word purge | Print-ready monochrome HTML + narrative linter |
+| **Planning & Writing** | [`paul-graham-essay`](skills/paul-graham-essay/SKILL.md) | Paul Graham | Counter-intuitive opening, spoken-plain prose, self-interrogating discovery arc | Plain-English swap table + annotated essays |
+| **Design & Data** | [`dieter-rams-ui`](skills/dieter-rams-ui/SKILL.md) | Dieter Rams (10 Principles) | Less-but-better UI subtraction, honest affordance, monochrome + 1 signal hue | 10-principle UI scorecard + HTML/CSS diffs |
+| **Design & Data** | [`edward-tufte-charts`](skills/edward-tufte-charts/SKILL.md) | Edward Tufte | Max Data-Ink Ratio, zero chartjunk, direct labels, slopegraphs & small multiples | Pure-SVG chart kit + SVG chartjunk linter |
+
+Every skill automatically responds in the user's language (English, Korean, Japanese, etc.) while preserving the underlying structural craft.
+
+---
+
+## Real A/B Benchmark: Before vs After (Same Model, Same Prompt)
+
+We tested **all 10 skills** in independent Control (no skill) vs. Treatment (with skill) sessions using identical prompts. See the complete 10-skill report, verifier logs, and all 20 raw deliverables in **[`showcase/README.md`](showcase/README.md)**.
+
+### Visual Proof (Rendered in Headless Chrome)
+
+#### 1. `steve-jobs-keynote` - **-68% text bloat** (Baseline FAIL: 91.8 avg words/slide -> With-Skill PASS: 29.4 avg words/slide)
+| Baseline (No Skill) | With `steve-jobs-keynote` |
+| :---: | :---: |
+| ![Keynote Baseline](showcase/assets/steve-jobs-keynote-baseline.png) | ![Keynote With Skill](showcase/assets/steve-jobs-keynote-with-skill.png) |
+
+#### 2. `mckinsey-deck` - **-43% text bloat** (Baseline FAIL: 6 errors -> With-Skill PASS: 4-slide Dot-Dash Action Titles + Exhibit Sources)
+| Baseline (No Skill) | With `mckinsey-deck` |
+| :---: | :---: |
+| ![McKinsey Baseline](showcase/assets/mckinsey-deck-baseline.png) | ![McKinsey With Skill](showcase/assets/mckinsey-deck-with-skill.png) |
+
+#### 3. `dieter-rams-ui` - Deletes fake sidebar, 4 KPI cards & pill clutter; exposes all controls + 5 logs cleanly in one calm sheet
+| Baseline (No Skill) | With `dieter-rams-ui` |
+| :---: | :---: |
+| ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
+
+#### 4. `amazon-6pager` & `edward-tufte-charts` - Automated Verifier Results
+- **`amazon-6pager`**: Baseline **FAIL** (`39.5%` bullet ratio across 17 bullets, 1 weasel word) -> With-Skill **PASS** (`0.0%` bullets across 33 narrative paragraphs, `0` weasel words).
+- **`edward-tufte-charts`**: Baseline **FAIL** (`6` SVG/integrity violations) -> With-Skill **PASS** (`0` violations across 7 SVGs, <=1 focal hue, direct labels & `Lie Factor = 1.00`).
+
+### Text Craft Proof (Verbatim Benchmark Excerpts)
+
+| Skill | Baseline (No Skill) | With Master Souls Skill |
+| :--- | :--- | :--- |
+| **`david-ogilvy-copy`** | *"Protect Your Pharmacy's Biologics Before a Silent Freezer Failure Costs You $38,400."* (1-shot draft) | *"The $49/Month Cellular Sensor That Caught 19 Pharmacy Freezer Failures in 2026, Saving an Average of $38,400 Per Incident"* (selected from 10 formula candidates + zero fabricated claims) |
+| **`paul-graham-essay`** | *"Legacy software fails at AI productivity for three structural reasons: ... First ... Second ... Third ..."* (5-paragraph essay) | *"Before they type a word, their mouse drifts to the corner and clicks the tiny X to close the new AI assistant."* -> mid-essay self-interrogation -> *"Small tools win not because they have smarter models, but because they have nothing old to defend."* |
+| **`mrbeast-retention-script`** | *"I Tried to Make $500 With a Micro-SaaS in 48 Hours ($0 Ads, 0 Followers)"* (67 chars, truncated on mobile) | *"Build a $500 SaaS in 48 Hours or Lose $1,000"* (44 chars, 3-element thumbnail, 0:00-0:15 Click-to-Payoff, <=30s resets & live $1,000 climax) |
+
+-> Explore all 10 side-by-side results (including `april-dunford-positioning`, `pixar-story-spine`, `amazon-6pager`, and `edward-tufte-charts` PNGs) in **[`showcase/README.md`](showcase/README.md)**.
+
+---
+
+## Not Another Prompt List: The 4-Part Architecture
+
+Every skill in `skills/<skill-name>/` is engineered to the [Master Souls Skill Specification](docs/skill-spec.md):
+
+```text
+skills/<skill-name>/
+├── SKILL.md                   # Concise operational guide (progressive disclosure)
+│   ├── 1. Core Philosophy     # 3-5 falsifiable domain rules (no vague platitudes)
+│   ├── 2. Execution Workflow  # Step-by-step deterministic build pipeline
+│   ├── 3. Banned AI Slop      # Named LLM habits paired with exact replacements
+│   └── 4. Self-Scoring Rubric # 100-point rubric (pass >= 85 before final output)
+├── references/                # Deep playbooks + line-by-line Before/After rewrites
+├── assets/                    # Zero-CDN HTML/SVG templates (visual & doc skills)
+└── scripts/                   # Zero-dependency Node.js linters (visual & doc skills)
+```
+
+### Bundled Verification Scripts
+
+Four visual and document skills ship runnable Node.js (`>=18`) verifiers that agents execute on generated deliverables before handing them to the user:
+
+- `skills/steve-jobs-keynote/scripts/check-slide-overflow.mjs` - Enforces 1-Slide-1-Message word ceiling, bullet cap, and zero thick-`border-left` slop CSS.
+- `skills/mckinsey-deck/scripts/check-deck-structure.mjs` - Verifies complete-sentence Action Titles, source footers on exhibit slides, and prints the Dot-Dash Storyline.
+- `skills/amazon-6pager/scripts/check-narrative-density.mjs` - Flags bullet-to-prose ratio violations (>25%), unquantified weasel words, and core 6-page word-budget drift.
+- `skills/edward-tufte-charts/scripts/check-svg-chartjunk.mjs` - Audits inline SVGs for `viewBox`/accessibility, drop shadows, heavy grids, rainbow palettes, pie charts, and detached legends.
+
+---
+
+## Local Development & Verification
+
+Clone the repository and run the automated quality gates (Node.js >= 18, zero external dependencies):
+
+```bash
+# Validate all 10 skills against the skills.sh & Master Souls 4-Part Standard
+npm run validate
+
+# Smoke-test all 4 HTML/SVG verification scripts against their bundled golden templates
+npm run test:scripts
+
+# Scaffold a new community master skill
+npm run scaffold -- <skill-name> <domain> "<Master Name>"
+```
+
+---
+
+## Contributing
+
+Want to add a new master soul (e.g., *Richard Feynman Explaining*, *Jony Ive Industrial Critique*, *Don Norman Usability*, *Robert McKee Screenplay*)?
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/skill-spec.md](docs/skill-spec.md), scaffold from `templates/skill-template/`, and make sure `npm run validate` passes with zero errors before opening a PR.
+
+---
+
+## Unofficial Attribution & Legal Notice
+
+All skills in **Master Souls** are **unofficial, independent, community-authored guides** inspired by the publicly documented principles, books, lectures, and craft methodologies of the named masters and institutions.
+
+- This project is **not affiliated with, sponsored by, or endorsed by** Apple Inc., McKinsey & Company, Ogilvy, April Dunford, MrBeast, Pixar Animation Studios, Amazon, Paul Graham, Braun / Dieter Rams, or Edward Tufte.
+- No proprietary slide decks, commercial fonts, copyrighted original works, or confidential materials are included. Every template, example, and verifier script in this repository is original and released under the [MIT License](LICENSE).

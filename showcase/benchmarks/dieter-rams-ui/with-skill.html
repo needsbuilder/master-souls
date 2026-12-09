@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webhook Delivery &amp; Retry Settings</title>
+  <style>
+    :root {
+      /* Neutral Surfaces & Ink (90%+ of screen area) */
+      --canvas: #f7f7f5;
+      --surface: #ffffff;
+      --surface-subtle: #efefec;
+      --surface-hover: #f5f5f2;
+      --ink-primary: #111111;
+      --ink-secondary: #555552;
+      --ink-muted: #666662;
+      --rule-hairline: #e2e2de;
+      --rule-strong: #bdbdb7;
+      --rule-active: #111111;
+
+      /* Single Functional Signal Color (strictly reserved for primary action) */
+      --signal-accent: #d9480f;
+      --signal-accent-hover: #b83b0a;
+      --signal-accent-active: #9a3008;
+      --signal-accent-ink: #ffffff;
+
+      /* Semantic System States */
+      --state-danger: #b91c1c;
+      --state-danger-hover: #991b1b;
+      --state-danger-bg: #fef2f2;
+      --state-danger-border: #e5b4b4;
+      --state-success: #166534;
+
+      /* Strict 8px Spatial Rhythm (4px micro-steps) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+
+      /* Typography */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+      /* Restrained Geometry & Focus */
+      --radius-control: 4px;
+      --radius-surface: 6px;
+      --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #111111;
+      --transition-fast: 120ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      padding: var(--space-5) var(--space-4) var(--space-6);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .control-panel {
+      width: 100%;
+      max-width: 816px;
+      background-color: var(--surface);
+      border: 1px solid var(--rule-hairline);
+      border-radius: var(--radius-surface);
+      padding: var(--space-5);
+    }
+
+    /* Header */
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .panel-title-group {
+      min-width: 0;
+    }
+
+    .panel-title {
+      margin: 0 0 var(--space-1);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .panel-id {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Endpoint Status Control in Header */
+    .status-control {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-shrink: 0;
+      padding-top: var(--space-1);
+    }
+
+    .status-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--state-success);
+      flex-shrink: 0;
+    }
+
+    .status-dot[data-state="paused"] {
+      background-color: var(--ink-muted);
+    }
+
+    /* Tactile Monochrome Switch */
+    .switch-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 40px;
+      height: 24px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      width: 40px;
+      height: 24px;
+      border-radius: 12px;
+      background-color: var(--rule-strong);
+      position: relative;
+      transition: background-color var(--transition-fast);
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      transition: transform var(--transition-fast);
+    }
+
+    .switch-input:checked + .switch-track {
+      background-color: var(--ink-primary);
+    }
+
+    .switch-input:checked + .switch-track::after {
+      transform: translateX(16px);
+    }
+
+    .switch-input:hover + .switch-track {
+      background-color: var(--ink-secondary);
+    }
+
+    .switch-input:checked:hover + .switch-track {
+      background-color: #2b2b29;
+    }
+
+    .switch-input:focus-visible + .switch-track {
+      box-shadow: var(--focus-ring);
+    }
+
+    .switch-input:disabled {
+      cursor: not-allowed;
+    }
+
+    .switch-input:disabled + .switch-track {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Section Grid */
+    .setting-section {
+      display: grid;
+      grid-template-columns: 208px minmax(0, 1fr);
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--rule-hairline);
+      align-items: start;
+    }
+
+    .section-label-col {
+      padding-top: var(--space-1);
+    }
+
+    .section-title {
+      display: block;
+      margin: 0 0 var(--space-1);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    /* Inputs */
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .text-input {
+      width: 100%;
+      height: 36px;
+      padding: var(--space-2) 12px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-control);
+      background-color: var(--surface);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.4;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .text-input:hover:not(:disabled):not([readonly]) {
+      border-color: var(--ink-secondary);
+    }
+
+    .text-input:focus-visible {
+      outline: none;
+      border-color: var(--ink-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .text-input[readonly] {
+      background-color: var(--surface-subtle);
+      border-color: var(--rule-hairline);
+      color: var(--ink-primary);
+    }
+
+    .text-input:disabled {
+      background-color: var(--surface-subtle);
+      border-color: var(--rule-hairline);
+      color: var(--ink-muted);
+      cursor: not-allowed;
+    }
+
+    .text-input[aria-invalid="true"] {
+      border-color: var(--state-danger);
+      background-color: var(--state-danger-bg);
+    }
+
+    .field-meta {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--state-danger);
+      font-weight: 500;
+    }
+
+    .field-error[hidden] {
+      display: none;
+    }
+
+    /* Retry Backoff Radio Group */
+    .policy-fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .policy-list {
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-control);
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .policy-option {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px var(--space-3);
+      cursor: pointer;
+      transition: background-color var(--transition-fast);
+    }
+
+    .policy-option + .policy-option {
+      border-top: 1px solid var(--rule-hairline);
+    }
+
+    .policy-option:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .policy-option:has(.policy-radio:checked) {
+      background-color: var(--surface-subtle);
+    }
+
+    .policy-radio {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      border: 1px solid var(--rule-strong);
+      border-radius: 50%;
+      background-color: var(--surface);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+
+    .policy-radio::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--ink-primary);
+      transform: scale(0);
+      transition: transform var(--transition-fast);
+    }
+
+    .policy-radio:checked {
+      border-color: var(--ink-primary);
+    }
+
+    .policy-radio:checked::before {
+      transform: scale(1);
+    }
+
+    .policy-radio:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .policy-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .policy-spec {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Signing Secret Row */
+    .secret-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .secret-input {
+      flex: 1;
+      min-width: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .rotate-confirm {
+      margin-top: var(--space-2);
+      padding: var(--space-3);
+      border: 1px solid var(--state-danger-border);
+      border-radius: var(--radius-control);
+      background-color: var(--state-danger-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .rotate-confirm[hidden] {
+      display: none;
+    }
+
+    .rotate-confirm-text {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      max-width: 52ch;
+    }
+
+    .rotate-confirm-actions {
+      display: flex;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      height: 36px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--rule-strong);
+      background-color: var(--surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-hover);
+      border-color: var(--ink-secondary);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-subtle);
+      border-color: var(--ink-primary);
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-fixed-sm {
+      min-width: 76px;
+    }
+
+    .btn-primary {
+      border-color: var(--signal-accent);
+      background-color: var(--signal-accent);
+      color: var(--signal-accent-ink);
+      min-width: 128px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      border-color: var(--signal-accent-hover);
+      background-color: var(--signal-accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      border-color: var(--signal-accent-active);
+      background-color: var(--signal-accent-active);
+    }
+
+    .btn-danger {
+      border-color: var(--state-danger);
+      background-color: var(--state-danger);
+      color: var(--signal-accent-ink);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--state-danger-hover);
+      background-color: var(--state-danger-hover);
+    }
+
+    .btn-danger:active:not(:disabled) {
+      border-color: #7f1d1d;
+      background-color: #7f1d1d;
+    }
+
+    /* Recent Deliveries Table */
+    .logs-section {
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .logs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .logs-meta {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .logs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .logs-table th {
+      padding: var(--space-2) var(--space-2) var(--space-2) 0;
+      border-bottom: 1px solid var(--rule-strong);
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    .logs-table th.col-num,
+    .logs-table td.col-num {
+      text-align: right;
+      padding-right: 0;
+    }
+
+    .logs-table td {
+      padding: 12px var(--space-2) 12px 0;
+      border-bottom: 1px solid var(--rule-hairline);
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      vertical-align: middle;
+    }
+
+    .logs-table tbody tr:last-child td {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .cell-muted {
+      color: var(--ink-secondary);
+    }
+
+    .http-status {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .http-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .http-status[data-outcome="ok"] {
+      color: var(--state-success);
+    }
+
+    .http-status[data-outcome="ok"]::before {
+      background-color: var(--state-success);
+    }
+
+    .http-status[data-outcome="error"] {
+      color: var(--state-danger);
+    }
+
+    .http-status[data-outcome="error"]::before {
+      background-color: var(--state-danger);
+    }
+
+    .logs-empty {
+      padding: var(--space-4) 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .logs-empty[hidden] {
+      display: none;
+    }
+
+    /* Footer Actions */
+    .panel-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      padding-top: var(--space-4);
+    }
+
+    .save-status {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .save-status[data-state="dirty"] {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .save-status[data-state="error"] {
+      color: var(--state-danger);
+      font-weight: 500;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <form class="control-panel" id="webhook-form" novalidate aria-labelledby="panel-title">
+      <header class="panel-header">
+        <div class="panel-title-group">
+          <h1 id="panel-title" class="panel-title">Webhook Delivery &amp; Retry Settings</h1>
+          <p class="panel-id">Endpoint ID: we_1Q9xK2L8mN4pR7</p>
+        </div>
+
+        <div class="status-control">
+          <span class="status-readout" id="status-readout">
+            <span class="status-dot" id="status-dot" data-state="active" aria-hidden="true"></span>
+            <span id="status-text">Active</span>
+          </span>
+          <label class="switch-label" for="endpoint-active">
+            <span class="sr-only">Enable webhook deliveries</span>
+            <input
+              id="endpoint-active"
+              class="switch-input"
+              type="checkbox"
+              role="switch"
+              checked
+              aria-describedby="status-text"
+            />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Section 1: Endpoint URL -->
+      <section class="setting-section" aria-labelledby="endpoint-url-label">
+        <div class="section-label-col">
+          <label id="endpoint-url-label" class="section-title" for="endpoint-url">Endpoint URL</label>
+          <p class="section-desc">HTTPS receiver for signed POST events.</p>
+        </div>
+        <div class="field-stack">
+          <input
+            id="endpoint-url"
+            name="endpointUrl"
+            type="url"
+            class="text-input"
+            value="https://api.acme-payments.com/v2/webhooks/billing"
+            placeholder="https://api.example.com/webhooks"
+            required
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="endpoint-url-meta endpoint-url-error"
+          />
+          <p id="endpoint-url-error" class="field-error" role="alert" hidden></p>
+          <p id="endpoint-url-meta" class="field-meta">
+            Timeout after 5,000 ms. Non-2xx responses trigger the retry policy below.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Retry Backoff Policy -->
+      <section class="setting-section" aria-labelledby="retry-policy-heading">
+        <div class="section-label-col">
+          <span id="retry-policy-heading" class="section-title">Retry backoff policy</span>
+          <p class="section-desc">Applies to 5xx errors and timeouts.</p>
+        </div>
+        <fieldset class="policy-fieldset">
+          <legend class="sr-only">Retry backoff policy</legend>
+          <div class="policy-list">
+            <label class="policy-option" for="policy-exponential">
+              <input
+                id="policy-exponential"
+                class="policy-radio"
+                type="radio"
+                name="backoffPolicy"
+                value="exponential"
+                checked
+              />
+              <span class="policy-name">Exponential backoff</span>
+              <span class="policy-spec">1m, 5m, 30m, 2h, 6h · 5 retries</span>
+            </label>
+
+            <label class="policy-option" for="policy-fixed">
+              <input
+                id="policy-fixed"
+                class="policy-radio"
+                type="radio"
+                name="backoffPolicy"
+                value="fixed"
+              />
+              <span class="policy-name">Fixed interval</span>
+              <span class="policy-spec">Every 5m · 5 retries</span>
+            </label>
+
+            <label class="policy-option" for="policy-none">
+              <input
+                id="policy-none"
+                class="policy-radio"
+                type="radio"
+                name="backoffPolicy"
+                value="none"
+              />
+              <span class="policy-name">No retries</span>
+              <span class="policy-spec">Single attempt · 0 retries</span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Section 3: Signing Secret -->
+      <section class="setting-section" aria-labelledby="signing-secret-label">
+        <div class="section-label-col">
+          <label id="signing-secret-label" class="section-title" for="signing-secret">Signing secret</label>
+          <p class="section-desc">HMAC-SHA256 in X-Signature-256 header.</p>
+        </div>
+        <div class="field-stack">
+          <div class="secret-row">
+            <input
+              id="signing-secret"
+              type="text"
+              class="text-input secret-input"
+              value="whsec_••••••••••••••••••••••••7a9f"
+              readonly
+              aria-label="Webhook signing secret"
+            />
+            <button type="button" id="btn-reveal" class="btn btn-fixed-sm" aria-pressed="false">
+              Reveal
+            </button>
+            <button type="button" id="btn-copy" class="btn btn-fixed-sm">
+              Copy
+            </button>
+            <button type="button" id="btn-rotate" class="btn" aria-expanded="false" aria-controls="rotate-confirm">
+              Rotate secret
+            </button>
+          </div>
+          <p id="secret-meta" class="field-meta">Last rotated 18 days ago.</p>
+
+          <div id="rotate-confirm" class="rotate-confirm" role="region" aria-label="Confirm signing secret rotation" hidden>
+            <p class="rotate-confirm-text">
+              Generates a new signing secret immediately. The current secret remains valid for 24 hours so you can update your server without dropped events.
+            </p>
+            <div class="rotate-confirm-actions">
+              <button type="button" id="btn-rotate-cancel" class="btn">Cancel</button>
+              <button type="button" id="btn-rotate-confirm" class="btn btn-danger">Confirm rotation</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Recent 5 Delivery Logs -->
+      <section class="logs-section" aria-labelledby="logs-heading">
+        <div class="logs-header">
+          <h2 id="logs-heading" class="section-title">Recent deliveries</h2>
+          <p class="logs-meta">Latest 5 attempts · UTC</p>
+        </div>
+
+        <table class="logs-table" aria-label="Recent 5 webhook delivery attempts">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Event</th>
+              <th scope="col">Attempt</th>
+              <th scope="col">HTTP status</th>
+              <th scope="col" class="col-num">Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-mono cell-muted">14:32:08</td>
+              <td class="cell-mono">invoice.paid</td>
+              <td class="cell-muted">1 of 5</td>
+              <td><span class="http-status" data-outcome="ok">200 OK</span></td>
+              <td class="cell-mono col-num">142 ms</td>
+            </tr>
+            <tr>
+              <td class="cell-mono cell-muted">14:29:44</td>
+              <td class="cell-mono">subscription.updated</td>
+              <td class="cell-muted">2 of 5</td>
+              <td><span class="http-status" data-outcome="ok">200 OK</span></td>
+              <td class="cell-mono col-num">218 ms</td>
+            </tr>
+            <tr>
+              <td class="cell-mono cell-muted">14:28:41</td>
+              <td class="cell-mono">subscription.updated</td>
+              <td class="cell-muted">1 of 5</td>
+              <td><span class="http-status" data-outcome="error">502 Bad Gateway</span></td>
+              <td class="cell-mono col-num">1,840 ms</td>
+            </tr>
+            <tr>
+              <td class="cell-mono cell-muted">14:15:19</td>
+              <td class="cell-mono">payment_intent.succeeded</td>
+              <td class="cell-muted">1 of 5</td>
+              <td><span class="http-status" data-outcome="ok">200 OK</span></td>
+              <td class="cell-mono col-num">96 ms</td>
+            </tr>
+            <tr>
+              <td class="cell-mono cell-muted">13:58:02</td>
+              <td class="cell-mono">invoice.payment_failed</td>
+              <td class="cell-muted">1 of 5</td>
+              <td><span class="http-status" data-outcome="error">504 Gateway Timeout</span></td>
+              <td class="cell-mono col-num">5,000 ms</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="logs-empty" hidden>
+          No deliveries recorded for this endpoint yet.
+        </div>
+      </section>
+
+      <!-- Footer: Primary Action Bar -->
+      <footer class="panel-footer">
+        <span id="save-status" class="save-status" role="status" aria-live="polite">
+          No unsaved changes
+        </span>
+        <div class="footer-actions">
+          <button type="button" id="btn-discard" class="btn" disabled>Discard</button>
+          <button type="submit" id="btn-save" class="btn btn-primary">Save changes</button>
+        </div>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("webhook-form");
+      const activeToggle = document.getElementById("endpoint-active");
+      const statusDot = document.getElementById("status-dot");
+      const statusText = document.getElementById("status-text");
+      const urlInput = document.getElementById("endpoint-url");
+      const urlError = document.getElementById("endpoint-url-error");
+      const policyRadios = Array.from(form.querySelectorAll('input[name="backoffPolicy"]'));
+
+      const secretInput = document.getElementById("signing-secret");
+      const secretMeta = document.getElementById("secret-meta");
+      const btnReveal = document.getElementById("btn-reveal");
+      const btnCopy = document.getElementById("btn-copy");
+      const btnRotate = document.getElementById("btn-rotate");
+      const rotateConfirm = document.getElementById("rotate-confirm");
+      const btnRotateCancel = document.getElementById("btn-rotate-cancel");
+      const btnRotateConfirm = document.getElementById("btn-rotate-confirm");
+
+      const saveStatus = document.getElementById("save-status");
+      const btnDiscard = document.getElementById("btn-discard");
+      const btnSave = document.getElementById("btn-save");
+
+      let currentSecret = "whsec_9f4c2a8b1e7d603f5a1c8e2b4d907a9f";
+      let secretRevealed = false;
+      let copyTimer = null;
+
+      let savedState = {
+        active: activeToggle.checked,
+        url: urlInput.value.trim(),
+        policy: getSelectedPolicy()
+      };
+
+      function getSelectedPolicy() {
+        const checked = policyRadios.find((r) => r.checked);
+        return checked ? checked.value : "exponential";
+      }
+
+      function maskSecret(secret) {
+        const suffix = secret.slice(-4);
+        return "whsec_••••••••••••••••••••••••" + suffix;
+      }
+
+      function renderSecret() {
+        secretInput.value = secretRevealed ? currentSecret : maskSecret(currentSecret);
+        btnReveal.textContent = secretRevealed ? "Hide" : "Reveal";
+        btnReveal.setAttribute("aria-pressed", String(secretRevealed));
+      }
+
+      function renderEndpointStatus() {
+        const isActive = activeToggle.checked;
+        statusDot.dataset.state = isActive ? "active" : "paused";
+        statusText.textContent = isActive ? "Active" : "Paused";
+      }
+
+      function validateUrl() {
+        const value = urlInput.value.trim();
+        let message = "";
+
+        if (!value) {
+          message = "Enter an HTTPS endpoint URL, such as https://api.example.com/webhooks.";
+        } else {
+          try {
+            const parsed = new URL(value);
+            if (parsed.protocol !== "https:") {
+              message = "Endpoint URL must use https:// for encrypted delivery.";
+            }
+          } catch (_) {
+            message = "Enter a valid HTTPS URL, such as https://api.example.com/webhooks.";
+          }
+        }
+
+        if (message) {
+          urlInput.setAttribute("aria-invalid", "true");
+          urlError.textContent = message;
+          urlError.hidden = false;
+          return false;
+        }
+
+        urlInput.removeAttribute("aria-invalid");
+        urlError.textContent = "";
+        urlError.hidden = true;
+        return true;
+      }
+
+      function isDirty() {
+        return (
+          activeToggle.checked !== savedState.active ||
+          urlInput.value.trim() !== savedState.url ||
+          getSelectedPolicy() !== savedState.policy
+        );
+      }
+
+      function updateSaveState() {
+        const valid = validateUrl();
+        const dirty = isDirty();
+
+        btnDiscard.disabled = !dirty;
+        btnSave.disabled = !valid;
+
+        if (!valid) {
+          saveStatus.textContent = "Fix validation error before saving";
+          saveStatus.dataset.state = "error";
+        } else if (dirty) {
+          saveStatus.textContent = "Unsaved changes";
+          saveStatus.dataset.state = "dirty";
+        } else {
+          saveStatus.textContent = "No unsaved changes";
+          delete saveStatus.dataset.state;
+        }
+      }
+
+      activeToggle.addEventListener("change", function () {
+        renderEndpointStatus();
+        updateSaveState();
+      });
+
+      urlInput.addEventListener("input", updateSaveState);
+
+      policyRadios.forEach(function (radio) {
+        radio.addEventListener("change", updateSaveState);
+      });
+
+      btnReveal.addEventListener("click", function () {
+        secretRevealed = !secretRevealed;
+        renderSecret();
+      });
+
+      btnCopy.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentSecret).catch(function () {});
+        }
+        btnCopy.textContent = "Copied";
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          btnCopy.textContent = "Copy";
+        }, 1600);
+      });
+
+      function setRotateConfirmOpen(open) {
+        rotateConfirm.hidden = !open;
+        btnRotate.setAttribute("aria-expanded", String(open));
+      }
+
+      btnRotate.addEventListener("click", function () {
+        setRotateConfirmOpen(rotateConfirm.hidden);
+      });
+
+      btnRotateCancel.addEventListener("click", function () {
+        setRotateConfirmOpen(false);
+        btnRotate.focus();
+      });
+
+      btnRotateConfirm.addEventListener("click", function () {
+        const hex = "0123456789abcdef";
+        let generated = "whsec_";
+        for (let i = 0; i < 32; i++) {
+          generated += hex[Math.floor(Math.random() * hex.length)];
+        }
+        currentSecret = generated;
+        secretRevealed = true;
+        renderSecret();
+        setRotateConfirmOpen(false);
+        secretMeta.textContent = "Rotated just now. Previous secret expires in 24 hours.";
+      });
+
+      btnDiscard.addEventListener("click", function () {
+        activeToggle.checked = savedState.active;
+        urlInput.value = savedState.url;
+        policyRadios.forEach(function (radio) {
+          radio.checked = radio.value === savedState.policy;
+        });
+        renderEndpointStatus();
+        updateSaveState();
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!validateUrl()) {
+          urlInput.focus();
+          updateSaveState();
+          return;
+        }
+
+        btnSave.disabled = true;
+        btnDiscard.disabled = true;
+        btnSave.textContent = "Saving...";
+        saveStatus.textContent = "Saving changes...";
+        delete saveStatus.dataset.state;
+
+        setTimeout(function () {
+          savedState = {
+            active: activeToggle.checked,
+            url: urlInput.value.trim(),
+            policy: getSelectedPolicy()
+          };
+          const now = new Date().toISOString().slice(11, 19);
+          btnSave.textContent = "Save changes";
+          btnSave.disabled = false;
+          btnDiscard.disabled = true;
+          saveStatus.textContent = "Saved at " + now + " UTC";
+          delete saveStatus.dataset.state;
+        }, 280);
+      });
+
+      renderEndpointStatus();
+      renderSecret();
+    })();
+  </script>
+</body>
+</html>

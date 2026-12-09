@@ -1,0 +1,24 @@
+name: Validate Master Souls Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate all skills against skills.sh and Master Souls 4-Part Standard
+        run: npm run validate
+
+      - name: Run visual and document skill verifier scripts
+        run: npm run test:scripts

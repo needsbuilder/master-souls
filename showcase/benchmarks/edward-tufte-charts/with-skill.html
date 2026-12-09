@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Region Performance Review · Q1 - Q4 2026</title>
+  <style>
+    :root {
+      --paper: #fafaf9;
+      --surface: #ffffff;
+      --ink: #111111;
+      --ink-secondary: #555552;
+      --ink-muted: #767672;
+      --rule: #e4e4e0;
+      --rule-strong: #bdbdb7;
+      --accent: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 36px 60px;
+      background: var(--surface);
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+
+    .doc-header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .doc-kicker {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin: 0 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc-title {
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 8px;
+    }
+
+    .doc-subtitle {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Typographic Executive Strip (zero boxes, zero shadows) */
+    .exec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 0 0 24px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--rule);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exec-label {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin: 0 0 4px;
+    }
+
+    .exec-value {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .exec-value.focal {
+      color: var(--accent);
+    }
+
+    .exec-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    figure.tufte-figure {
+      margin: 0 0 52px;
+      padding: 0;
+    }
+
+    figure.tufte-figure:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .fig-header {
+      margin-bottom: 14px;
+    }
+
+    .fig-num {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .fig-title {
+      font-size: 17.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin: 0 0 4px;
+    }
+
+    .fig-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    svg text {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    /* Inline Sparkline Scorecard Table */
+    .spark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spark-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 8px 6px 10px 0;
+      border-bottom: 1px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    .spark-table th.num,
+    .spark-table td.num {
+      text-align: right;
+      padding-left: 10px;
+      padding-right: 0;
+      white-space: nowrap;
+    }
+
+    .spark-table td {
+      padding: 11px 6px 11px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .spark-table tr.row-summary td {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--ink);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+
+    .region-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .region-name.focal {
+      color: var(--accent);
+    }
+
+    .region-note {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .spark-cell {
+      width: 142px;
+      padding-right: 10px;
+    }
+
+    .spark-svg {
+      width: 132px;
+      height: 32px;
+    }
+
+    .val-strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .val-focal {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .val-muted {
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 720px) {
+      .sheet {
+        padding: 28px 18px 44px;
+        border: none;
+      }
+      .exec-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .spark-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .sheet {
+        border: none;
+        padding: 0;
+        max-width: none;
+      }
+      figure.tufte-figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="doc-header">
+      <p class="doc-kicker">Cloud Infrastructure Engineering Review · Q1 - Q4 2026</p>
+      <h1 class="doc-title">All Four Regions Cut Latency in 2026, but SA-East Remains the Single Reliability and Speed Outlier</h1>
+      <p class="doc-subtitle">
+        Quarterly p95 API latency (ms) and monthly uptime (%) across US-East, EU-West, AP-Northeast, and SA-East. Regions are ordered identically across all three figures from highest operational risk to strongest benchmark.
+      </p>
+    </header>
+
+    <section class="exec-strip" aria-label="Executive Summary Metrics">
+      <div>
+        <p class="exec-label">Primary Outlier · SA-East</p>
+        <p class="exec-value focal">248 ms · 99.84%</p>
+        <p class="exec-note">2.3x US-East Q4 latency and 50.0% of total fleet unavailability (69.1 min per 30 days).</p>
+      </div>
+      <div>
+        <p class="exec-label">Fastest Latency Gain · AP-Northeast</p>
+        <p class="exec-value">-63 ms (-29.3%)</p>
+        <p class="exec-note">Dropped from 215 ms in Q1 to 152 ms in Q4, closing within 11 ms of EU-West.</p>
+      </div>
+      <div>
+        <p class="exec-label">Fleet Benchmark · US-East</p>
+        <p class="exec-value">108 ms · 99.98%</p>
+        <p class="exec-note">Fastest response (-23.9% Q1 to Q4) and lowest downtime (8.6 min per 30 days).</p>
+      </div>
+    </section>
+
+    <!-- FIGURE 1: EXECUTIVE INLINE SPARKLINE SCORECARD -->
+    <figure class="tufte-figure">
+      <div class="fig-header">
+        <div class="fig-num">Figure 1 · Regional Performance Scorecard (Inline Sparkline Table)</div>
+        <h2 class="fig-title">Latency and uptime rank all four regions in the exact same order, isolating SA-East at the top of risk</h2>
+        <p class="fig-sub">All four sparklines share an identical 100 - 300 ms vertical scale; dashed hairline marks the 4-region quarterly mean.</p>
+      </div>
+
+      <table class="spark-table">
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Q1 - Q4 p95 Trend</th>
+            <th class="num">Q1</th>
+            <th class="num">Q2</th>
+            <th class="num">Q3</th>
+            <th class="num">Q4</th>
+            <th class="num">Q1 - Q4 Delta</th>
+            <th class="num">Uptime</th>
+            <th class="num">Downtime / 30d</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="region-name focal">SA-East</span>
+              <span class="region-note">Slowest · lowest uptime</span>
+            </td>
+            <td class="spark-cell">
+              <svg class="spark-svg" viewBox="0 0 132 32" role="img" aria-label="SA-East quarterly p95 latency sparkline declining from 290 to 248 milliseconds, persistently above the 4-region mean">
+                <title>SA-East Q1 to Q4 2026 p95 latency sparkline (290 to 248 ms)</title>
+                <polyline fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="2 2" points="12,15.6 48,17.3 84,18.9 120,20.5" />
+                <polyline fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="12,5.2 48,6.9 84,8.7 120,10.2" />
+                <circle cx="120" cy="10.2" r="2.6" fill="#b91c1c" />
+              </svg>
+            </td>
+            <td class="num val-muted">290</td>
+            <td class="num val-muted">276</td>
+            <td class="num val-muted">261</td>
+            <td class="num val-focal">248 ms</td>
+            <td class="num val-muted">-42 ms (-14.5%)</td>
+            <td class="num val-focal">99.84%</td>
+            <td class="num val-focal">69.1 min</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="region-name">AP-Northeast</span>
+              <span class="region-note">Steepest latency reduction</span>
+            </td>
+            <td class="spark-cell">
+              <svg class="spark-svg" viewBox="0 0 132 32" role="img" aria-label="AP-Northeast quarterly p95 latency sparkline declining sharply from 215 to 152 milliseconds, crossing below the 4-region mean">
+                <title>AP-Northeast Q1 to Q4 2026 p95 latency sparkline (215 to 152 ms)</title>
+                <polyline fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="2 2" points="12,15.6 48,17.3 84,18.9 120,20.5" />
+                <polyline fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" points="12,14.2 48,16.2 84,19.1 120,21.8" />
+                <circle cx="120" cy="21.8" r="2.3" fill="#111111" />
+              </svg>
+            </td>
+            <td class="num val-muted">215</td>
+            <td class="num val-muted">198</td>
+            <td class="num val-muted">174</td>
+            <td class="num val-strong">152 ms</td>
+            <td class="num val-strong">-63 ms (-29.3%)</td>
+            <td class="num">99.91%</td>
+            <td class="num val-muted">38.9 min</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="region-name">EU-West</span>
+              <span class="region-note">Steady mid-tier</span>
+            </td>
+            <td class="spark-cell">
+              <svg class="spark-svg" viewBox="0 0 132 32" role="img" aria-label="EU-West quarterly p95 latency sparkline declining steadily from 168 to 141 milliseconds">
+                <title>EU-West Q1 to Q4 2026 p95 latency sparkline (168 to 141 ms)</title>
+                <polyline fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="2 2" points="12,15.6 48,17.3 84,18.9 120,20.5" />
+                <polyline fill="none" stroke="#555552" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" points="12,19.8 48,21.4 84,22.1 120,23.1" />
+                <circle cx="120" cy="23.1" r="2.2" fill="#555552" />
+              </svg>
+            </td>
+            <td class="num val-muted">168</td>
+            <td class="num val-muted">155</td>
+            <td class="num val-muted">149</td>
+            <td class="num val-strong">141 ms</td>
+            <td class="num val-muted">-27 ms (-16.1%)</td>
+            <td class="num">99.95%</td>
+            <td class="num val-muted">21.6 min</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="region-name">US-East</span>
+              <span class="region-note">Fleet benchmark</span>
+            </td>
+            <td class="spark-cell">
+              <svg class="spark-svg" viewBox="0 0 132 32" role="img" aria-label="US-East quarterly p95 latency sparkline improving from 142 to 108 milliseconds">
+                <title>US-East Q1 to Q4 2026 p95 latency sparkline (142 to 108 ms)</title>
+                <polyline fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="2 2" points="12,15.6 48,17.3 84,18.9 120,20.5" />
+                <polyline fill="none" stroke="#3f3f3c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" points="12,23.0 48,24.6 84,25.7 120,27.0" />
+                <circle cx="120" cy="27.0" r="2.2" fill="#3f3f3c" />
+              </svg>
+            </td>
+            <td class="num val-muted">142</td>
+            <td class="num val-muted">128</td>
+            <td class="num val-muted">119</td>
+            <td class="num val-strong">108 ms</td>
+            <td class="num val-muted">-34 ms (-23.9%)</td>
+            <td class="num val-strong">99.98%</td>
+            <td class="num val-muted">8.6 min</td>
+          </tr>
+          <tr class="row-summary">
+            <td>4-Region Mean</td>
+            <td class="spark-cell">
+              <svg class="spark-svg" viewBox="0 0 132 32" role="img" aria-label="4-region unweighted mean p95 latency declining from 203.8 to 162.3 milliseconds">
+                <title>4-Region Mean Q1 to Q4 2026 p95 latency sparkline (203.8 to 162.3 ms)</title>
+                <polyline fill="none" stroke="#767672" stroke-width="1.2" stroke-dasharray="2 2" points="12,15.6 48,17.3 84,18.9 120,20.5" />
+                <circle cx="120" cy="20.5" r="2.0" fill="#767672" />
+              </svg>
+            </td>
+            <td class="num">203.8</td>
+            <td class="num">189.3</td>
+            <td class="num">175.8</td>
+            <td class="num">162.3 ms</td>
+            <td class="num">-41.5 ms (-20.4%)</td>
+            <td class="num">99.92%</td>
+            <td class="num">34.6 min</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figcaption>
+        Source: Regional Cloud API Telemetry Report, Q1 - Q4 2026 (unweighted 4-region summary). Latency measured at p95 in milliseconds; downtime minutes computed from monthly uptime on a standard 30-day month (43,200 minutes).
+      </figcaption>
+    </figure>
+
+    <!-- FIGURE 2: DIRECT-LABELED MULTI-SERIES LINE CHART -->
+    <figure class="tufte-figure">
+      <div class="fig-header">
+        <div class="fig-num">Figure 2 · Quarterly p95 API Latency Trajectory (Direct-Labeled Line Chart)</div>
+        <h2 class="fig-title">AP-Northeast converged on EU-West while SA-East's gap to the next-slowest region widened from 75 ms to 96 ms</h2>
+        <p class="fig-sub">Quarterly p95 API latency (ms), Q1 - Q4 2026. Range-frame axes span observed extremes (108 - 290 ms); direct endpoint labels replace a legend.</p>
+      </div>
+
+      <svg viewBox="0 0 780 330" role="img" aria-label="Multi-series line chart of quarterly p95 API latency across SA-East, AP-Northeast, EU-West, and US-East from Q1 to Q4 2026">
+        <title>Quarterly p95 API Latency by Cloud Region, Q1 - Q4 2026</title>
+
+        <!--
+          Coordinate mapping (strictly linear: 1.2 px per 1 ms):
+          X: Q1=92, Q2=236, Q3=380, Q4=524 (step = 144px)
+          Y: y(v) = 392 - 1.2 * v
+             Max observed = 290 ms -> y = 44.0
+             Min observed = 108 ms -> y = 262.4
+             250 ms -> 92.0, 200 ms -> 152.0, 150 ms -> 212.0
+        -->
+
+        <!-- Whisper-thin horizontal reference hairlines at 150, 200, 250 ms -->
+        <line x1="92" y1="92.0" x2="524" y2="92.0" stroke="#ecece8" stroke-width="1" />
+        <line x1="92" y1="152.0" x2="524" y2="152.0" stroke="#ecece8" stroke-width="1" />
+        <line x1="92" y1="212.0" x2="524" y2="212.0" stroke="#ecece8" stroke-width="1" />
+
+        <!-- Tufte Range-Frame Y-Axis (strictly observed min 108 ms to max 290 ms) -->
+        <line x1="64" y1="44.0" x2="64" y2="262.4" stroke="#666662" stroke-width="1" />
+        <line x1="59" y1="44.0" x2="64" y2="44.0" stroke="#666662" stroke-width="1" />
+        <line x1="59" y1="92.0" x2="64" y2="92.0" stroke="#666662" stroke-width="1" />
+        <line x1="59" y1="152.0" x2="64" y2="152.0" stroke="#666662" stroke-width="1" />
+        <line x1="59" y1="212.0" x2="64" y2="212.0" stroke="#666662" stroke-width="1" />
+        <line x1="59" y1="262.4" x2="64" y2="262.4" stroke="#666662" stroke-width="1" />
+
+        <text x="53" y="48.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">290 ms</text>
+        <text x="53" y="96.0" text-anchor="end" font-size="11.5" fill="#767672">250</text>
+        <text x="53" y="156.0" text-anchor="end" font-size="11.5" fill="#767672">200</text>
+        <text x="53" y="216.0" text-anchor="end" font-size="11.5" fill="#767672">150</text>
+        <text x="53" y="266.4" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">108 ms</text>
+
+        <!-- Tufte Range-Frame X-Axis (Q1 2026 to Q4 2026) -->
+        <line x1="92" y1="290" x2="524" y2="290" stroke="#666662" stroke-width="1" />
+        <g font-size="11.5" fill="#555552" text-anchor="middle">
+          <line x1="92" y1="290" x2="92" y2="295" stroke="#666662" stroke-width="1" />
+          <text x="92" y="312">Q1 2026</text>
+          <line x1="236" y1="290" x2="236" y2="295" stroke="#666662" stroke-width="1" />
+          <text x="236" y="312">Q2 2026</text>
+          <line x1="380" y1="290" x2="380" y2="295" stroke="#666662" stroke-width="1" />
+          <text x="380" y="312">Q3 2026</text>
+          <line x1="524" y1="290" x2="524" y2="295" stroke="#666662" stroke-width="1" />
+          <text x="524" y="312">Q4 2026</text>
+        </g>
+
+        <!-- 4-Region Unweighted Mean Ghost Curve: 203.75, 189.25, 175.75, 162.25 -->
+        <polyline
+          fill="none"
+          stroke="#bdbdb7"
+          stroke-width="1.1"
+          stroke-dasharray="3 3"
+          points="92,147.5 236,164.9 380,181.1 524,197.3"
+        />
+        <text x="98" y="168.0" font-size="10.5" fill="#767672">4-region mean</text>
+
+        <!-- US-East: 142, 128, 119, 108 -->
+        <polyline
+          fill="none"
+          stroke="#3f3f3c"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          points="92,221.6 236,238.4 380,249.2 524,262.4"
+        />
+        <circle cx="524" cy="262.4" r="2.6" fill="#3f3f3c" />
+        <text x="538" y="266.4" font-size="12.5" fill="#222220">108 ms  US-East (-23.9%)</text>
+
+        <!-- EU-West: 168, 155, 149, 141 -->
+        <polyline
+          fill="none"
+          stroke="#767672"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          points="92,190.4 236,206.0 380,213.2 524,222.8"
+        />
+        <circle cx="524" cy="222.8" r="2.5" fill="#767672" />
+        <line x1="528" y1="222.8" x2="537" y2="226.0" stroke="#bdbdb7" stroke-width="0.9" />
+        <text x="541" y="230.0" font-size="12.5" fill="#555552">141 ms  EU-West (-16.1%)</text>
+
+        <!-- AP-Northeast: 215, 198, 174, 152 (steepest drop, dark primary ink) -->
+        <polyline
+          fill="none"
+          stroke="#111111"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          points="92,134.0 236,154.4 380,183.2 524,209.6"
+        />
+        <circle cx="524" cy="209.6" r="2.7" fill="#111111" />
+        <line x1="528" y1="209.6" x2="537" y2="206.0" stroke="#bdbdb7" stroke-width="0.9" />
+        <text x="541" y="210.0" font-size="12.5" font-weight="600" fill="#111111">152 ms  AP-Northeast (-29.3%)</text>
+
+        <!-- SA-East (Focal Outlier): 290, 276, 261, 248 -->
+        <polyline
+          fill="none"
+          stroke="#b91c1c"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          points="92,44.0 236,60.8 380,78.8 524,94.4"
+        />
+        <circle cx="524" cy="94.4" r="3.2" fill="#b91c1c" />
+        <text x="538" y="98.4" font-size="13" font-weight="600" fill="#b91c1c">248 ms  SA-East (-14.5%)</text>
+
+        <!-- Integrated Q4 spread annotation: SA-East vs AP-Northeast (+96 ms gap) -->
+        <line x1="506" y1="100.0" x2="506" y2="203.0" stroke="#bdbdb7" stroke-width="1" />
+        <line x1="502" y1="100.0" x2="510" y2="100.0" stroke="#bdbdb7" stroke-width="1" />
+        <line x1="502" y1="203.0" x2="510" y2="203.0" stroke="#bdbdb7" stroke-width="1" />
+        <text x="498" y="139.0" text-anchor="end" font-size="11" fill="#555552">+96 ms gap to</text>
+        <text x="498" y="153.0" text-anchor="end" font-size="11" fill="#555552">next region (Q4)</text>
+      </svg>
+
+      <figcaption>
+        Source: Regional Cloud API Telemetry Report, Q1 - Q4 2026. Vertical scale is strictly linear (1.2 px per ms) with a range-frame Y-axis bounded at observed extremes (108 ms and 290 ms). Dashed reference line traces the unweighted 4-region quarterly mean (203.8 ms to 162.3 ms).
+      </figcaption>
+    </figure>
+
+    <!-- FIGURE 3: ZERO-BASELINE MONTHLY UNAVAILABILITY BAR CHART -->
+    <figure class="tufte-figure">
+      <div class="fig-header">
+        <div class="fig-num">Figure 3 · Monthly Uptime &amp; Unavailability (Zero-Baseline Horizontal Bar Chart)</div>
+        <h2 class="fig-title">SA-East incurs 8x the monthly downtime of US-East, accounting for exactly 50% of fleet unavailability</h2>
+        <p class="fig-sub">Monthly unavailability (100% minus uptime) plotted from a strict 0.00% baseline (Lie Factor = 1.00) with Tufte white grid cuts at 0.04% increments.</p>
+      </div>
+
+      <svg viewBox="0 0 780 184" role="img" aria-label="Horizontal bar chart of monthly unavailability from a zero baseline showing SA-East at 0.16 percent (99.84 percent uptime), AP-Northeast at 0.09 percent, EU-West at 0.05 percent, and US-East at 0.02 percent">
+        <title>Monthly Unavailability and Uptime by Cloud Region, 2026</title>
+
+        <!--
+          Coordinate mapping (strict zero baseline, Lie Factor = 1.00):
+          0.00% at x = 130; 0.01% = 22.5 px
+          SA-East      0.16% -> width = 360.0 px (x = 130..490)
+          AP-Northeast 0.09% -> width = 202.5 px (x = 130..332.5)
+          EU-West      0.05% -> width = 112.5 px (x = 130..242.5)
+          US-East      0.02% -> width =  45.0 px (x = 130..175.0)
+          White grid cuts at 0.04% (220), 0.08% (310), 0.12% (400)
+        -->
+
+        <!-- Zero baseline (range-framed from first bar to last bar) -->
+        <line x1="130" y1="16" x2="130" y2="148" stroke="#666662" stroke-width="1" />
+
+        <!-- SA-East: 99.84% uptime -> 0.16% unavailability (69.1 min/30d) -->
+        <text x="118" y="34.5" text-anchor="end" font-size="13" font-weight="600" fill="#b91c1c">SA-East</text>
+        <rect x="130" y="20" width="360.0" height="20" fill="#b91c1c" />
+        <text x="500" y="34.5" font-size="12.5" font-weight="600" fill="#b91c1c">99.84% uptime  ·  0.16% (69.1 min)</text>
+
+        <!-- AP-Northeast: 99.91% uptime -> 0.09% unavailability (38.9 min/30d) -->
+        <text x="118" y="68.5" text-anchor="end" font-size="13" fill="#222220">AP-Northeast</text>
+        <rect x="130" y="54" width="202.5" height="20" fill="#444440" />
+        <text x="342.5" y="68.5" font-size="12.5" fill="#222220">99.91% uptime  ·  0.09% (38.9 min)</text>
+
+        <!-- EU-West: 99.95% uptime -> 0.05% unavailability (21.6 min/30d) -->
+        <text x="118" y="102.5" text-anchor="end" font-size="13" fill="#222220">EU-West</text>
+        <rect x="130" y="88" width="112.5" height="20" fill="#6e6e6a" />
+        <text x="252.5" y="102.5" font-size="12.5" fill="#222220">99.95% uptime  ·  0.05% (21.6 min)</text>
+
+        <!-- US-East: 99.98% uptime -> 0.02% unavailability (8.6 min/30d) -->
+        <text x="118" y="136.5" text-anchor="end" font-size="13" fill="#222220">US-East</text>
+        <rect x="130" y="122" width="45.0" height="20" fill="#9a9a95" />
+        <text x="185.0" y="136.5" font-size="12.5" fill="#222220">99.98% uptime  ·  0.02% (8.6 min)</text>
+
+        <!-- Tufte White Grid Cuts at 0.04%, 0.08%, 0.12% (zero added ink over white paper) -->
+        <line x1="220" y1="18" x2="220" y2="146" stroke="#ffffff" stroke-width="1" />
+        <line x1="310" y1="18" x2="310" y2="146" stroke="#ffffff" stroke-width="1" />
+        <line x1="400" y1="18" x2="400" y2="146" stroke="#ffffff" stroke-width="1" />
+
+        <!-- Minimal scale ticks along bottom -->
+        <g font-size="11" fill="#767672" text-anchor="middle">
+          <text x="130" y="168">0%</text>
+          <text x="220" y="168">0.04%</text>
+          <text x="310" y="168">0.08%</text>
+          <text x="400" y="168">0.12%</text>
+          <text x="490" y="168">0.16%</text>
+        </g>
+      </svg>
+
+      <figcaption>
+        Source: Regional Cloud Availability Telemetry, 2026. Plotting monthly unavailability (100% minus uptime) from a strict 0.00% baseline preserves proportional honesty (Lie Factor = 1.00: SA-East's 0.16% bar is exactly 8.0x US-East's 0.02% bar) without distorting a truncated 99.8% - 100% bar axis. White cuts mark 0.04% increments (17.3 min per 30-day month).
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

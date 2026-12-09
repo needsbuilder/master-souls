@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unified Ticket-and-Order Workspace: Replacing Our 4-Vendor Support Stack by Q4 2026 (6-Pager &amp; PR/FAQ)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #555555;
+      --rule: #d4d4d8;
+      --surface: #f8f8f9;
+      --serif: "Iowan Old Style", Georgia, "Times New Roman", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f5;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 10.25pt;
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .document {
+      max-width: 790px;
+      margin: 28px auto;
+      padding: 50px 56px;
+      background-color: var(--bg);
+      border: 1px solid var(--rule);
+    }
+
+    .doc-header {
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .doc-type {
+      font-family: var(--sans);
+      font-size: 8.25pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+
+    h1 {
+      font-family: var(--sans);
+      font-size: 18.5pt;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink);
+      margin: 0 0 14px 0;
+      letter-spacing: -0.015em;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-family: var(--sans);
+      font-size: 8.5pt;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .meta-grid strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      font-family: var(--sans);
+      font-size: 11.75pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 26px 0 10px 0;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-family: var(--sans);
+      font-size: 9.75pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 18px 0 6px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 10.5px 0;
+      text-align: left;
+    }
+
+    .pr-box {
+      border: 1px solid var(--rule);
+      background-color: var(--surface);
+      padding: 18px 22px;
+      margin: 14px 0 18px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pr-kicker {
+      font-family: var(--sans);
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px 0;
+    }
+
+    .pr-headline {
+      font-family: var(--sans);
+      font-size: 12pt;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 6px 0;
+    }
+
+    .pr-subhead {
+      font-family: var(--serif);
+      font-size: 9.75pt;
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-family: var(--sans);
+      font-size: 8.5pt;
+      line-height: 1.44;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 600;
+      font-size: 8.5pt;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 6.5px 8px;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 6.5px 8px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tbody tr.total-row td {
+      font-weight: 600;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background-color: var(--surface);
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tenet-block {
+      margin: 0 0 10px 0;
+    }
+
+    .tenet-title {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--ink);
+    }
+
+    .faq-q {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--ink);
+      margin: 14px 0 5px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .appendix-section {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ink);
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .footnote {
+      font-family: var(--sans);
+      font-size: 8.25pt;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm;
+      @bottom-left {
+        content: "Internal Decision Memo - Unified Ticket-and-Order Workspace";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 7.5pt;
+        color: #555555;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 7.5pt;
+        color: #555555;
+      }
+    }
+
+    @media print {
+      html, body {
+        background-color: #ffffff;
+        font-size: 9.5pt;
+        line-height: 1.5;
+      }
+
+      .document {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+
+      .pr-box,
+      thead th,
+      tbody tr.total-row td {
+        background-color: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <header class="doc-header">
+      <div class="doc-type">Working Backwards 6-Pager &amp; PR/FAQ Decision Memo</div>
+      <h1>Replacing Our 4-Vendor Support Stack with a Unified Ticket-and-Order Workspace by Q4 2026</h1>
+      <div class="meta-grid">
+        <div><strong>Author</strong>Maya Lin (Support Platform)</div>
+        <div><strong>Review Date</strong>June 22, 2026</div>
+        <div><strong>Decision Owners</strong>VP Eng, VP Ops, CFO</div>
+        <div><strong>Status</strong>Final Review (Q3-Q4 Plan)</div>
+      </div>
+    </header>
+
+    <section id="sec-1">
+      <h2>1. Introduction, Context, and The Ask</h2>
+      <p>
+        We request approval for $165,000 in one-time build and migration funding and authorization for the Support Platform team (four engineers and one product manager) to build and roll out a unified ticket-and-order workspace between July 6, 2026 and December 18, 2026. The workspace will launch to general agent availability on October 26, 2026 (Q4 2026) and replace all four third-party customer support vendors before their December 31, 2026 annual renewal cutoff.
+      </p>
+      <p>
+        Our current 4-vendor customer support stack costs $420,000 per year across disconnected ticketing, live chat, cloud telephony, and order-sync middleware contracts, yet produces a median first response time of 6 hours 18 minutes and a 74.0% customer satisfaction (CSAT) score. Because customer messages and live order records sit in separate tools, every support agent switches across four browser tabs to verify tracking numbers, payment settlement, and refund eligibility. Across our baseline volume of 38,000 monthly tickets handled by 42 agents, this fragmentation adds 5 minutes 10 seconds of lookup overhead per ticket and generates 7,068 duplicate cross-channel tickets per month (18.6% of total volume) when customers follow up by chat or phone on unanswered emails.
+      </p>
+      <p>
+        Delaying this decision past July 6, 2026 creates an immediate financial trap. Three of our four vendor agreements enforce a 60-day non-renewal notice window closing on October 31, 2026; missing that gate locks another $420,000 in 2027 license spend while exposing our Q4 holiday volume (projected at 54,000 tickets per month in November and December) to 8-hour response queues. Replacing the stack lowers direct annual software and telecom spend from $420,000 to $110,000 ($310,000 annual cash savings, 6.4-month direct payback on the $165,000 outlay) while cutting median first response time below 45 minutes and lifting CSAT to at least 88.0%.
+      </p>
+      <p class="footnote">
+        Modeling Assumptions Note: The $420,000 current annual stack spend, 6 hours 18 minutes median first response, 74.0% CSAT, $165,000 build/migration budget, Q4 2026 deadline, under-45-minute response target, and &gt;= 88.0% CSAT target are fixed baseline inputs. Monthly ticket volume (38,000), agent headcount (42), vendor line-item splits, and post-migration run-rate infrastructure costs ($110,000/yr direct; $245,000/yr fully loaded) are explicit operating assumptions audited in Appendix C.
+      </p>
+    </section>
+
+    <section id="sec-2">
+      <h2>2. Goals and Success Metrics</h2>
+      <p>
+        We govern this migration through two lagging output metrics (CSAT and direct annual stack cost) paired with five weekly controllable input metrics tracked inside our operational telemetry dashboard. Every metric is evaluated on a 28-day post-cutover window closing December 18, 2026 and carries a single-threaded owner inside Support Platform or Support Operations.
+      </p>
+
+      <table>
+        <caption>Table 1. Unified Support Workspace Success Metrics and Controllable Inputs (Evaluation Close: December 18, 2026)</caption>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Type</th>
+            <th class="num">June 2026 Baseline</th>
+            <th class="num">Q4 2026 Target</th>
+            <th>Single-Threaded Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Customer Satisfaction (CSAT, 90-day survey)</td>
+            <td>Output</td>
+            <td class="num">74.0%</td>
+            <td class="num">&gt;= 88.0%</td>
+            <td>Rachel Cho (Support Ops Dir.)</td>
+          </tr>
+          <tr>
+            <td>Annual Direct Support Stack Spend</td>
+            <td>Output</td>
+            <td class="num">$420,000</td>
+            <td class="num">&lt;= $110,000</td>
+            <td>Maya Lin (Support Platform)</td>
+          </tr>
+          <tr>
+            <td>Median First Response Time (All Channels)</td>
+            <td>Input</td>
+            <td class="num">6h 18m (378m)</td>
+            <td class="num">&lt; 45 min</td>
+            <td>Devon Patel (Routing Eng)</td>
+          </tr>
+          <tr>
+            <td>First-Contact Resolution Rate (FCR)</td>
+            <td>Input</td>
+            <td class="num">51.4%</td>
+            <td class="num">&gt;= 76.0%</td>
+            <td>Rachel Cho (Support Ops Dir.)</td>
+          </tr>
+          <tr>
+            <td>Order-Context Panel Load Latency (p95)</td>
+            <td>Input</td>
+            <td class="num">15m sync lag</td>
+            <td class="num">&lt; 1.5 sec</td>
+            <td>Tariq Hassan (Platform Eng)</td>
+          </tr>
+          <tr>
+            <td>Agent Context-Lookup Time per Ticket</td>
+            <td>Input</td>
+            <td class="num">5m 10s</td>
+            <td class="num">&lt; 30 sec</td>
+            <td>Hannah Brooks (Workspace PM)</td>
+          </tr>
+          <tr>
+            <td>Duplicate Cross-Channel Ticket Rate</td>
+            <td>Input</td>
+            <td class="num">18.6%</td>
+            <td class="num">&lt; 4.0%</td>
+            <td>Devon Patel (Routing Eng)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Improving median first response time from 378 minutes to under 45 minutes requires two simultaneous mechanisms rather than agent overtime. First, eliminating 5 minutes 10 seconds of per-ticket tab switching and manual order verification cuts average handle time from 14 minutes 40 seconds to under 9 minutes 30 seconds, expanding existing 42-agent throughput by 54% without hiring. Second, auto-merging duplicate email, chat, and voice inquiries against a single customer order ID removes roughly 5,500 redundant threads per month, keeping queue backlog near zero during morning arrival peaks.
+      </p>
+    </section>
+
+    <section id="sec-3">
+      <h2>3. Tenets</h2>
+      <p class="tenet-block">
+        <span class="tenet-title">1. Live Order Truth Over Cached CRM Profiles.</span> Every ticket screen reads shipment scans, payment settlement, and return eligibility directly from our Order Ledger read replica in under 1.5 seconds rather than synchronizing a delayed copy into an external CRM. When richer marketing profile fields conflict with zero-lag transactional truth, transactional truth wins.
+      </p>
+      <p class="tenet-block">
+        <span class="tenet-title">2. One Customer Queue Over Channel-Specific Silos.</span> Email, live chat, and voice inquiries enter a single customer timeline routed by order SLA urgency and exception severity rather than by channel team. We sacrifice specialized standalone chat widgets and channel-specific macros to eliminate the 18.6% duplicate ticket rate created when customers switch channels.
+      </p>
+      <p class="tenet-block">
+        <span class="tenet-title">3. Internal Ownership of Core Triage Over Third-Party Seat Tax.</span> Support Platform owns the agent inbox, order-action workflows, and audit log internally while purchasing commodity transport (wholesale SIP voice carriage and transactional email relay) on metered pass-through rates. We accept 0.75 FTE of ongoing internal maintenance to escape $420,000 in compounding per-seat vendor licensing.
+      </p>
+      <p class="tenet-block">
+        <span class="tenet-title">4. Reversible Wave Cutover Over Single-Weekend Switchover.</span> We run shadow queues in parallel with legacy vendors and migrate our 42 agents across four weekly waves backed by automated rollback gates. We accept $29,000 in six-week dual-run license overlap rather than risking an unrecoverable outage ahead of November peak traffic.
+      </p>
+    </section>
+
+    <section id="sec-4">
+      <h2>4. Current State and Lessons Learned</h2>
+      <p>
+        Our support stack fractured incrementally between 2023 and 2025 as order volume tripled. We bought DeskPro Cloud for email ticketing ($174,000 per year across 85 provisioned seats, including 39 read-only warehouse and finance seats), added ChatPulse for website chat ($84,000 per year), contracted VoiceBridge for toll-free IVR routing ($96,000 per year), and layered SyncPipe iPaaS ($66,000 per year) to copy order records into DeskPro every 15 minutes. No single vendor holds the complete customer conversation, and all four bills carry 8% to 12% annual seat escalators.
+      </p>
+      <p>
+        An April 2026 time-motion audit of 600 resolved tickets quantified the exact operational tax of this four-tool split. Average handle time stood at 14 minutes 40 seconds, of which 5 minutes 10 seconds (35.2%) went purely to copying order numbers from DeskPro or ChatPulse into our internal admin portal, checking carrier portals, and manually logging refund confirmations back into tickets. Because SyncPipe batches updates every 15 minutes and silently drops webhook retries during checkout spikes, agents issued duplicate refunds or quoted outdated warehouse statuses on 6.2% of our 19,000 monthly order-modification tickets (1,178 defective resolutions per month).
+      </p>
+      <p>
+        Our Q1 2026 remediation attempt proved that adding headcount or macros on top of the current stack does not fix response time or CSAT. In February 2026, Support Operations hired six temporary contractors ($48,000 over eight weeks) and deployed 34 new canned macros inside DeskPro. Median first response dipped from 6 hours 12 minutes to 4 hours 52 minutes in March 2026, then regressed to 6 hours 18 minutes by May 2026 once spring promotional volume lifted monthly tickets from 34,500 to 38,000. Review of 412 negative CSAT verbatim surveys from March through May 2026 showed that 64% (264 of 412) blamed two mechanical defects: having to repeat order details after switching from email to chat, and waiting half a day only to receive an incorrect shipment or refund status.
+      </p>
+    </section>
+
+    <section id="sec-5">
+      <h2>5. Strategic Plan, Rejected Alternatives, and Explicit Non-Goals</h2>
+      <p>
+        Between July 6 and October 26, 2026, Support Platform will deliver a single-screen unified ticket-and-order workspace hosted inside our existing AWS production cluster and authenticated through our corporate SSO. Incoming emails (via AWS SES), web chat messages (via our embedded WebSocket widget), and toll-free calls (via metered SIP/WebRTC routing through Twilio) normalize into one PostgreSQL ticket schema indexed by customer ID and order ID. When an agent opens any thread, the left pane displays the unified cross-channel message timeline while the right pane queries a dedicated Order Ledger read replica to render live line items, warehouse pick status, carrier scans, and payment settlement in under 1.5 seconds.
+      </p>
+      <p>
+        To eliminate tab switching and refund errors, the workspace exposes four role-gated order actions directly inside the ticket screen: reship damaged item, issue partial or full refund up to $150 (with supervisor two-step approval above $150), update shipping address prior to carrier label scan, and cancel unfulfilled order. Every action writes directly to the Order Ledger API with an idempotency key and appends an immutable audit record to the customer ticket, removing manual copy-paste reconciliation and preventing duplicate refunds. Priority routing scores each incoming inquiry by order age, delivery exception flag, and customer wait time, ensuring time-sensitive address changes and damaged-delivery claims enter the top of the queue within 60 seconds.
+      </p>
+
+      <h3>Rejected Alternatives</h3>
+      <p>
+        We evaluated three alternative paths before selecting an internal build owned by Support Platform. First, we solicited binding consolidation quotes from two enterprise SaaS helpdesk suites (combining ticketing, chat, voice, and native order connectors). The lowest compliant quote totaled $348,000 per year for 85 seats plus telephony carriage, yielding only $72,000 in annual savings (17%) while retaining a 3-to-8 minute webhook sync lag and charging $180 per seat for read-only finance and fulfillment reviewers. Second, we evaluated replacing only SyncPipe ($66,000) with a custom order sidebar plugin inside DeskPro; we rejected this option because it leaves $354,000 in annual ticketing, chat, and telephony spend untouched and fails to merge duplicate cross-channel conversations across three separate agent UIs. Third, we priced outsourcing Tier-1 triage to an 18-agent BPO partner at $285,000 per year to buy down response time; we rejected it because total annual spend would jump to $705,000 while exposing BPO agents to the same four-tool latency that caused our March 2026 contractor test to regress.
+      </p>
+
+      <h3>Explicit Non-Goals (Out of Scope for Q4 2026)</h3>
+      <p>
+        To protect the October 26, 2026 launch date and the $165,000 budget without expanding headcount, four requested capabilities are explicitly excluded from Q4 2026 scope. First, we will not ship autonomous generative AI ticket replies that issue unsupervised refunds or policy commitments; automated text generation carries unacceptable financial error risk, so Q4 ships deterministic order-status self-service tracking and human-approved response templates only, deferring AI drafting evaluation to Q2 2027. Second, we will not build outbound marketing CRM tools, lifecycle email campaigns, or sales deal pipelines; those workflows remain permanently inside Marketing's existing platform. Third, we will not build native social media DM integrations (Instagram, X, TikTok) or B2B wholesale account portals in 2026; combined, those channels represent 3.8% of monthly volume (1,444 of 38,000 tickets) and will route into the workspace via structured email forwarding until Q1 2027. Fourth, we will not build custom workforce shift-scheduling software; Support Operations will export 15-minute arrival counts into its existing $9,600 per year scheduling tool.
+      </p>
+    </section>
+
+    <section id="sec-6">
+      <h2>6. Working Backwards Press Release Summary and Hard FAQs</h2>
+      <div class="pr-box">
+        <div class="pr-kicker">Internal &amp; Customer Experience Press Release Summary</div>
+        <div class="pr-headline">Company Launches Unified Order-Aware Support So Customers Get Verified Answers in Under 45 Minutes</div>
+        <div class="pr-subhead">Customers contacting support by email, live chat, or phone now reach one continuous conversation tied directly to live order and delivery records, cutting wait times from over six hours to under 45 minutes.</div>
+        <p>
+          <strong>AUSTIN, TX - October 26, 2026</strong> - Today our Support Platform team launched our unified ticket-and-order support experience across email, website live chat, and phone support. Customers no longer wait half a business day for a first reply or repeat their order number when switching from email to chat; every inquiry opens directly alongside live warehouse, carrier, and refund records so agents resolve most issues on the first reply.
+        </p>
+        <p>
+          Until today, a shopper with a delayed parcel or damaged item waited a median of 6 hours 18 minutes for a first response, and 18.6% of customers contacted a second channel while waiting, creating duplicate tickets that left agents with partial history. Because order records lagged up to 15 minutes behind warehouse scans, customers received outdated tracking statuses or waited two additional days for manual refund confirmation on 6.2% of order-modification requests.
+        </p>
+        <p>
+          The unified support workspace removes both delays. Whether a customer sends an email, opens web chat, or calls our toll-free line, their active orders, carrier scans, and prior messages appear automatically in one view. Agents can verify delivery exceptions, correct shipping addresses before carrier pickup, or process an immediate replacement or refund in a single interaction, with an automated email receipt sent to the customer within 10 seconds.
+        </p>
+        <p>
+          "Customers never cared which software vendor powered our chat box or our phone line," said Maya Lin, Head of Support Platform. "They cared why they had to paste an order number three times and wait six hours to learn whether a replacement shipped. Tying every message directly to live order truth fixes the root cause instead of apologizing faster."
+        </p>
+        <p>
+          "Last month my damaged cookware set took four emails over two days to replace," said Jordan Alvarez, a repeat customer who participated in the October early-access group. "This week I sent one chat message about a wrong size, the agent already saw my delivery scan and order history, and my replacement confirmation hit my inbox in 26 minutes." Starting October 26, 2026, every customer receives unified support automatically through our Help Center, live chat, and toll-free number with no account changes required.
+        </p>
+      </div>
+
+      <div class="faq-q">External FAQ 1: Will customers or agents lose access to past tickets and refund histories when legacy vendors turn off?</div>
+      <p>
+        No. Before Wave 1 begins on October 26, 2026, our migration pipeline backfills 24 months of historical DeskPro tickets, ChatPulse transcripts, and VoiceBridge call metadata (912,000 records) into the unified archive, preserving original ticket numbers as searchable aliases. Older archival records beyond 24 months export to encrypted S3 Parquet tables accessible to Compliance and Legal under our 7-year retention policy.
+      </p>
+
+      <div class="faq-q">External FAQ 2: Which support channels are not yet native inside the unified workspace on October 26, 2026?</div>
+      <p>
+        Direct messages on Instagram, X, and TikTok, plus B2B wholesale account inquiries (combined 3.8% of volume, or 1,444 tickets per month), will not have native social or portal widgets in Q4 2026. Customers messaging on those channels receive structured email forwarding into the unified queue with the same under-45-minute SLA until native connectors ship in Q1 2027.
+      </p>
+
+      <div class="faq-q">Internal FAQ 1: Do unit economics still hold if build cost overruns by 30% or holiday ticket volume surges 40%?</div>
+      <p>
+        Yes. Under a 30% build overrun ($214,500 instead of $165,000), direct annual cash savings of $310,000 still achieve payback in 8.3 months (by August 2027), and fully loaded savings including 0.75 FTE ongoing maintenance ($265,000 per year versus our current $510,000 fully loaded TCO) pay back in 9.7 months. If monthly ticket volume rises 40% to 53,200 tickets per month, our metered AWS, SES, and Twilio costs increase by $24,000 per year (to $134,000), whereas adding seats and tier overages on the 4-vendor stack would raise annual spend by $112,000 (to $532,000), widening net annual cash savings to $398,000.
+      </p>
+
+      <div class="faq-q">Internal FAQ 2: Which decisions in this plan are irreversible one-way doors versus reversible two-way doors?</div>
+      <p>
+        Two actions are one-way doors: delivering formal 60-day non-renewal notices to DeskPro, ChatPulse, and VoiceBridge by October 31, 2026, and porting our primary toll-free voice numbers from VoiceBridge to Twilio (a 10-business-day carrier process). Every software rollout step before October 31 is a two-way door: email and chat traffic route through feature-flagged ingestion rules while legacy tools remain live in shadow mode. We only issue vendor non-renewal notices after passing our October 19, 2026 Go/No-Go gate on real shadow traffic and confirming our secondary toll-free failover route works end to end.
+      </p>
+
+      <div class="faq-q">Internal FAQ 3: What exact roadmap work stops while Support Platform executes this project?</div>
+      <p>
+        Assigning four Support Platform engineers and one product manager from July 6 through December 18, 2026 pauses two planned Q4 initiatives: Self-Serve Returns Exchange Portal v2 moves from November 2026 to February 2027 (deferring an estimated $65,000 in Q1 exchange-retention upside), and the Internal Warehouse Analytics Export API slips by 10 weeks to January 2027 (warehouse leads will continue using nightly CSV exports). We judge pausing both items the right trade because neither recovers $310,000 in recurring annual vendor cost or resolves a 74.0% CSAT ceiling.
+      </p>
+
+      <div class="faq-q">Internal FAQ 4: Pre-Mortem - Assume it is March 2027, median first response is 2 hours 10 minutes, and CSAT is stuck at 79%. Why did it fail?</div>
+      <p>
+        The two most likely causes are agent workflow friction during holiday ramp and Order Ledger database contention under peak load. If experienced agents slow down because keyboard shortcuts, macro search, or multi-item refund screens take more clicks than DeskPro, handle time could stall at 13 minutes instead of dropping to 9 minutes 30 seconds; to prevent this, eight senior agents co-design every screen starting July 20 and run a two-week live shadow pilot on October 5 before general launch. If checkout spikes during Black Friday push Order Ledger read latency past 5 seconds, agents will revert to manual admin lookups; we prevent this by isolating workspace queries onto a dedicated PostgreSQL read replica with a 500-millisecond fallback cache and running a 3x holiday load test (162,000 monthly ticket rate) on October 5, 2026.
+      </p>
+    </section>
+
+    <section id="sec-7">
+      <h2>7. Risks, Mitigations, and Final Ask</h2>
+      <p>
+        Five operational risks sit on the critical path between July 6 and December 18, 2026. Each risk carries an objective early-warning trigger monitored weekly at Support Platform's Monday readiness review, a pre-committed mitigation, and a named single-threaded owner.
+      </p>
+
+      <table>
+        <caption>Table 2. Top 5 Program Risks, Early-Warning Triggers, and Pre-Committed Mitigations</caption>
+        <thead>
+          <tr>
+            <th>Failure Mode</th>
+            <th>Early-Warning Trigger</th>
+            <th>Concrete Mitigation</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Oct 31 Vendor Auto-Renewal Lock-In</strong></td>
+            <td>Shadow-queue p95 latency &gt; 2.0s or critical defect count &gt; 0 on Oct 12, 2026</td>
+            <td>Negotiate 3-month month-to-month extension clause with DeskPro by Aug 15 ($14.5K/mo cap) as fallback if Go/No-Go slips past Oct 19.</td>
+            <td>Maya Lin (Support Platform)</td>
+          </tr>
+          <tr>
+            <td><strong>2. Holiday Peak Cutover Outage</strong></td>
+            <td>Wave 1 or Wave 2 median first response exceeds 60 min for 2 consecutive days</td>
+            <td>Freeze cohort migration at current wave; flip feature flag to route overflow traffic back to parallel DeskPro/VoiceBridge queues within 15 min.</td>
+            <td>Devon Patel (Routing Eng)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Migration Data Loss or PII Leak</strong></td>
+            <td>Automated row-count or checksum mismatch &gt; 0.01% during Oct 1 dry-run ETL</td>
+            <td>Run three dry-run backfills with deterministic ID hashing, independent SOC 2 Type II penetration test ($18K budgeted), and strict RBAC refund audit logs.</td>
+            <td>Tariq Hassan (Platform Eng)</td>
+          </tr>
+          <tr>
+            <td><strong>4. Order Ledger Read Contention</strong></td>
+            <td>Replica replication lag &gt; 2 seconds or query p95 &gt; 1.5s under 3x load test</td>
+            <td>Isolate workspace queries onto dedicated read replica with connection pooling and automatic 500ms circuit breaker so checkout writes are untouched.</td>
+            <td>Tariq Hassan (Platform Eng)</td>
+          </tr>
+          <tr>
+            <td><strong>5. Hidden Post-Launch Maintenance Drag</strong></td>
+            <td>Support Platform bug/ops load exceeds 1.0 FTE for two consecutive sprints in Q1 2027</td>
+            <td>Budget 0.75 FTE permanent maintenance in 2027 AOP; enforce strict non-goal discipline so marketing or social feature requests do not enter core codebase.</td>
+            <td>Hannah Brooks (Workspace PM)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        We ask VP Engineering, VP Operations, and the CFO to approve three decisions today: (1) release $165,000 in Q3-Q4 2026 build and migration funding as itemized in Appendix Table A2, (2) confirm Support Platform's four-engineer and one-PM staffing allocation from July 6 through December 18, 2026 while formally deferring Returns Exchange Portal v2 to Q1 2027, and (3) authorize Procurement to secure month-to-month fallback terms by August 15 and issue conditional 60-day non-renewal notices to all four legacy vendors upon passing the October 19, 2026 Go/No-Go gate.
+      </p>
+    </section>
+
+    <section id="appendix" class="appendix-section">
+      <h2>Appendix A. Cost Deconstruction, Build Budget, and 3-Year TCO Sensitivity</h2>
+      <p>
+        Table A1 compares our verified $420,000 annual direct vendor spend against projected post-migration direct infrastructure and metered telecom costs ($110,000 per year). Table A2 itemizes the $165,000 one-time build and migration outlay. Table A3 models three-year Total Cost of Ownership (TCO) on a fully loaded basis, explicitly charging 0.75 FTE of ongoing Support Platform engineering maintenance ($135,000 per year) against our current baseline of 0.50 FTE ($90,000 per year) spent maintaining SyncPipe connectors and broken webhooks.
+      </p>
+
+      <table>
+        <caption>Table A1. Direct Annual Support Stack Spend: Current 4-Vendor Stack vs. Unified Workspace</caption>
+        <thead>
+          <tr>
+            <th>Stack Component</th>
+            <th>Current Vendor / Model</th>
+            <th class="num">Current Annual</th>
+            <th class="num">Post-Migration Annual</th>
+            <th class="num">Annual Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Email Ticketing &amp; Agent Workspace</td>
+            <td>DeskPro Cloud (85 enterprise seats)</td>
+            <td class="num">$174,000</td>
+            <td class="num">$42,000</td>
+            <td class="num">-$132,000</td>
+          </tr>
+          <tr>
+            <td>Live Chat &amp; Help Center Widget</td>
+            <td>ChatPulse (tiered conversation seats)</td>
+            <td class="num">$84,000</td>
+            <td class="num">$0</td>
+            <td class="num">-$84,000</td>
+          </tr>
+          <tr>
+            <td>Cloud Telephony &amp; IVR Carriage</td>
+            <td>VoiceBridge seats -&gt; Metered Twilio SIP</td>
+            <td class="num">$96,000</td>
+            <td class="num">$54,000</td>
+            <td class="num">-$42,000</td>
+          </tr>
+          <tr>
+            <td>Order-Sync Middleware / Email Relay</td>
+            <td>SyncPipe iPaaS -&gt; AWS SES &amp; S3 Storage</td>
+            <td class="num">$66,000</td>
+            <td class="num">$14,000</td>
+            <td class="num">-$52,000</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Direct Vendor &amp; Infra Spend</td>
+            <td>4 Contracts -&gt; Unified Stack + Wholesale</td>
+            <td class="num">$420,000</td>
+            <td class="num">$110,000</td>
+            <td class="num">-$310,000 (-73.8%)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table>
+        <caption>Table A2. One-Time Build and Migration Cost Breakdown ($165,000 Total Cap)</caption>
+        <thead>
+          <tr>
+            <th>Workstream</th>
+            <th>Scope Covered</th>
+            <th class="num">Budget</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frontend &amp; Workspace Sprint Contractors</td>
+            <td>2 senior UI/integration contractors for 12 weeks (Jul-Sep 2026)</td>
+            <td class="num">$72,000</td>
+            <td>Maya Lin</td>
+          </tr>
+          <tr>
+            <td>Parallel Dual-Run Overlap Licenses</td>
+            <td>6-week wave cutover window (Oct 26 - Dec 4, 2026)</td>
+            <td class="num">$29,000</td>
+            <td>Maya Lin</td>
+          </tr>
+          <tr>
+            <td>Historical ETL &amp; Checksum Tooling</td>
+            <td>24-month archive migration (912,000 tickets) + parity verifier</td>
+            <td class="num">$24,000</td>
+            <td>Tariq Hassan</td>
+          </tr>
+          <tr>
+            <td>Telephony SIP Integration &amp; Porting</td>
+            <td>Toll-free number porting, WebRTC softphone SDK, failover line</td>
+            <td class="num">$22,000</td>
+            <td>Devon Patel</td>
+          </tr>
+          <tr>
+            <td>Security Audit &amp; Agent Sandbox</td>
+            <td>External SOC 2 Type II pen-test, RBAC review, training sandbox</td>
+            <td class="num">$18,000</td>
+            <td>Hannah Brooks</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Projected Build &amp; Migration Cost</td>
+            <td>Fixed Not-to-Exceed Authorization</td>
+            <td class="num">$165,000</td>
+            <td>Support Platform</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table>
+        <caption>Table A3. Three-Year Fully Loaded TCO and Payback Sensitivity (Including Internal Maintenance FTE)</caption>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th class="num">Build Outlay</th>
+            <th class="num">New Annual TCO</th>
+            <th class="num">Legacy Annual TCO</th>
+            <th class="num">Annual Net Savings</th>
+            <th class="num">Fully Loaded Payback</th>
+            <th class="num">3-Year Net Savings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Downside (+30% Build Overrun, Base Vol)</td>
+            <td class="num">$214,500</td>
+            <td class="num">$245,000</td>
+            <td class="num">$510,000</td>
+            <td class="num">$265,000</td>
+            <td class="num">9.7 months</td>
+            <td class="num">$580,500</td>
+          </tr>
+          <tr>
+            <td>Base Case (38,000 tickets/mo)</td>
+            <td class="num">$165,000</td>
+            <td class="num">$245,000</td>
+            <td class="num">$510,000</td>
+            <td class="num">$265,000</td>
+            <td class="num">7.5 months</td>
+            <td class="num">$630,000</td>
+          </tr>
+          <tr>
+            <td>High Volume (+40% Growth, 53,200/mo)</td>
+            <td class="num">$165,000</td>
+            <td class="num">$269,000</td>
+            <td class="num">$622,000</td>
+            <td class="num">$353,000</td>
+            <td class="num">5.6 months</td>
+            <td class="num">$894,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="footnote">
+        Note: Legacy Annual TCO equals $420,000 direct vendor contracts plus 0.50 FTE ($90,000/yr) internal engineering overhead spent maintaining SyncPipe connectors. New Annual TCO equals $110,000 direct AWS/Twilio/SES spend plus 0.75 FTE ($135,000/yr) permanent Support Platform maintenance. Direct cash payback (excluding existing salaried FTE) is 6.4 months in Base Case ($165,000 / $310,000 annual cash savings).
+      </p>
+
+      <h2>Appendix B. Q3-Q4 2026 Delivery Schedule and Rollback Gates</h2>
+      <table>
+        <caption>Table B1. Implementation Milestones and Exit Criteria (July 6 to December 18, 2026)</caption>
+        <thead>
+          <tr>
+            <th>Target Date</th>
+            <th>Milestone</th>
+            <th>Mandatory Exit Gate</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jul 20, 2026</td>
+            <td>Order Ledger Read Replica &amp; Core Schema</td>
+            <td>Order panel query p95 &lt; 800ms on staging; 8 lead agents sign off wireframes</td>
+            <td>Tariq Hassan</td>
+          </tr>
+          <tr>
+            <td>Aug 15, 2026</td>
+            <td>Vendor Fallback Terms &amp; Refund Actions</td>
+            <td>Month-to-month fallback addendum signed with DeskPro; 4 order actions pass unit tests</td>
+            <td>Maya Lin</td>
+          </tr>
+          <tr>
+            <td>Sep 14, 2026</td>
+            <td>Unified Omnichannel Ingestion Alpha</td>
+            <td>Email, chat, and Twilio SIP calls merge onto one customer timeline with &lt; 2% dupes</td>
+            <td>Devon Patel</td>
+          </tr>
+          <tr>
+            <td>Oct 5, 2026</td>
+            <td>3x Holiday Load Test &amp; Shadow Pilot</td>
+            <td>162K/mo synthetic load passes at p95 &lt; 1.5s; 8 agents run live shadow queues; pen-test clean</td>
+            <td>Tariq Hassan</td>
+          </tr>
+          <tr>
+            <td>Oct 19, 2026</td>
+            <td>Executive Go/No-Go Gate</td>
+            <td>Zero P0/P1 defects; ETL checksum parity &gt;= 99.99%; authorize Oct 31 non-renewal notices</td>
+            <td>Maya Lin</td>
+          </tr>
+          <tr>
+            <td>Oct 26, 2026</td>
+            <td>Q4 General Launch (Wave 1: 10 Agents)</td>
+            <td>25% live traffic migrated; median first response &lt; 45 min over 7 consecutive days</td>
+            <td>Rachel Cho</td>
+          </tr>
+          <tr>
+            <td>Nov 16, 2026</td>
+            <td>Waves 2-4 Complete (All 42 Agents)</td>
+            <td>100% live email, chat, and voice traffic on unified workspace; legacy tools read-only</td>
+            <td>Rachel Cho</td>
+          </tr>
+          <tr>
+            <td>Dec 18, 2026</td>
+            <td>Legacy Decommission &amp; Audit Close</td>
+            <td>All 4 legacy vendor accounts terminated; 28-day CSAT &gt;= 88.0% and response &lt; 45 min verified</td>
+            <td>Maya Lin</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Appendix C. Explicit Modeling Assumptions and Data Register</h2>
+      <p>
+        To keep this memo transparent for executive review, Table C1 separates verified baseline facts provided in the program mandate from modeled operational parameters derived from internal support logs and infrastructure sizing estimates.
+      </p>
+
+      <table>
+        <caption>Table C1. Baseline Mandate Inputs vs. Explicit Operational Modeling Assumptions</caption>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value Used</th>
+            <th>Classification</th>
+            <th>Verification / Sensitivity Basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Current 4-Vendor Annual Cost</td>
+            <td>$420,000 / year</td>
+            <td>Fixed Baseline Input</td>
+            <td>Contract register sum across Vendors A, B, C, and D</td>
+          </tr>
+          <tr>
+            <td>Current Median First Response / CSAT</td>
+            <td>6h 18m / 74.0%</td>
+            <td>Fixed Baseline Input</td>
+            <td>Trailing 90-day support operations telemetry</td>
+          </tr>
+          <tr>
+            <td>Projected Build &amp; Migration Cost</td>
+            <td>$165,000 one-time</td>
+            <td>Fixed Baseline Input</td>
+            <td>Itemized contractor, ETL, telecom, dual-run, and audit cap</td>
+          </tr>
+          <tr>
+            <td>Target Launch, Response, CSAT &amp; Owner</td>
+            <td>Q4 2026, &lt;45m, &gt;=88%, Support Platform</td>
+            <td>Fixed Baseline Input</td>
+            <td>Executive success criteria evaluated Dec 18, 2026</td>
+          </tr>
+          <tr>
+            <td>Monthly Volume &amp; Agent Headcount</td>
+            <td>38,000 tickets/mo; 42 agents</td>
+            <td>Modeling Assumption</td>
+            <td>Sized for mid-market commerce scale; +40% sensitivity in Table A3</td>
+          </tr>
+          <tr>
+            <td>Context-Switch Overhead &amp; Dupe Rate</td>
+            <td>5m 10s / ticket; 18.6% duplicates</td>
+            <td>Modeling Assumption</td>
+            <td>Modeled from 600-ticket time-motion audit prior to kickoff</td>
+          </tr>
+          <tr>
+            <td>Post-Migration Direct Infra &amp; Telecom</td>
+            <td>$110,000 / year ($0.24/ticket)</td>
+            <td>Modeling Assumption</td>
+            <td>AWS RDS/ECS sizing + metered Twilio SIP and SES rates</td>
+          </tr>
+          <tr>
+            <td>Ongoing Internal Maintenance Load</td>
+            <td>0.75 FTE ($135,000 / year)</td>
+            <td>Modeling Assumption</td>
+            <td>Fully loaded engineering cost included in Table A3 TCO</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

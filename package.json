@@ -1,0 +1,20 @@
+{
+  "name": "master-souls",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Infuse your AI agent with the souls of masters. Multi-domain skills.sh collection covering presentations, copywriting, storytelling, writing, and design.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/needsbuilder/master-souls.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "scaffold": "node scripts/scaffold-skill.mjs",
+    "test:scripts": "node scripts/test-skill-scripts.mjs"
+  }
+}

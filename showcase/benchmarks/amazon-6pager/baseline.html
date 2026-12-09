@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Decision Memo: Unified Ticket-and-Order Support Workspace</title>
+  <style>
+    :root {
+      --ink: #141414;
+      --ink-secondary: #4a4a4a;
+      --ink-muted: #6e6e6e;
+      --line: #d8d8d8;
+      --line-strong: #141414;
+      --surface: #ffffff;
+      --surface-subtle: #f7f7f7;
+      --accent: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #efefef;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .document {
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 56px 64px;
+      background: var(--surface);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header & Metadata */
+    .doc-header {
+      border-bottom: 2px solid var(--line-strong);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .doc-type {
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 6px 0;
+    }
+
+    h1 {
+      font-size: 20pt;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 11pt;
+      color: var(--ink-secondary);
+      margin: 0 0 18px 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 9pt;
+    }
+
+    .meta-item dt {
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin: 0 0 2px 0;
+    }
+
+    .meta-item dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Decision Summary Box */
+    .decision-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      margin: 0 0 28px 0;
+    }
+
+    .decision-box .box-label {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px 0;
+    }
+
+    .decision-box p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0 28px 0;
+    }
+
+    .kpi-card {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0 12px 0;
+    }
+
+    .kpi-label {
+      font-size: 8.5pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .kpi-detail {
+      font-size: 8.5pt;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    /* Typography */
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      margin: 30px 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 18px 0 6px 0;
+      color: var(--ink);
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 11px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 12px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--ink);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px 0;
+      font-size: 9.2pt;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 1.5px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 8px 8px;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tbody tr.total-row td {
+      font-weight: 700;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1.5px solid var(--line-strong);
+      background: var(--surface-subtle);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* PR/FAQ Styling */
+    .pr-block {
+      border: 1px solid var(--line);
+      padding: 20px 24px;
+      margin: 14px 0 20px 0;
+      background: var(--surface-subtle);
+    }
+
+    .pr-dateline {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .pr-headline {
+      font-size: 13.5pt;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 6px 0;
+      color: var(--ink);
+    }
+
+    .pr-subhead {
+      font-size: 10pt;
+      font-style: italic;
+      color: var(--ink-secondary);
+      margin: 0 0 14px 0;
+    }
+
+    .pr-quote {
+      margin: 12px 0;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .pr-quote cite {
+      display: block;
+      margin-top: 4px;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 9pt;
+      color: var(--ink);
+    }
+
+    .faq-item {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px 0;
+    }
+
+    .faq-a {
+      margin: 0;
+      color: var(--ink-secondary);
+    }
+
+    /* Two-column layout for compact lists */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 10px 0 18px 0;
+    }
+
+    .col-box {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 10px;
+    }
+
+    .col-box h3 {
+      margin-top: 0;
+    }
+
+    /* Sign-off table */
+    .signoff {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: var(--ink-muted);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    tr, .decision-box, .pr-block, .kpi-grid, .col-box {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.65in 0.7in;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        font-size: 9.8pt;
+      }
+
+      .document {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <!-- Document Header -->
+    <header class="doc-header">
+      <p class="doc-type">Internal Executive Decision Memo &amp; PR/FAQ</p>
+      <h1>Consolidating Customer Support into a Unified Ticket-and-Order Workspace</h1>
+      <p class="subtitle">Replacing our fragmented 4-vendor support stack ($420K/year) with a single agent workspace by Q4 2026</p>
+      <dl class="meta-grid">
+        <div class="meta-item">
+          <dt>Decision Owner</dt>
+          <dd>Support Platform Team</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Reviewers</dt>
+          <dd>Executive Leadership, Finance, CX Ops</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Target Delivery</dt>
+          <dd>Q4 2026 (Full Cutover)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Budget Request</dt>
+          <dd>$165K One-Time Build &amp; Migration</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- Executive Decision Ask -->
+    <section class="decision-box">
+      <p class="box-label">Decision Requested</p>
+      <p>
+        Approve <strong>$165K in one-time build and migration funding</strong> for the <strong>Support Platform team</strong> to replace our four separate customer support vendors ($420K/year) with a unified ticket-and-order workspace by <strong>Q4 2026</strong>. This investment targets a reduction in median first response time from <strong>6 hours 18 minutes to under 45 minutes</strong>, an increase in CSAT from <strong>74% to &gt;= 88%</strong>, and net annual software run-rate savings of <strong>$280K/year</strong> (7.1-month payback post-cutover).
+      </p>
+    </section>
+
+    <!-- Top-Line Metrics Strip -->
+    <section class="kpi-grid" aria-label="Headline impact summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Annual Stack Cost</div>
+        <div class="kpi-value">$420K &rarr; $140K</div>
+        <div class="kpi-detail">$280K/yr ongoing savings after 4-vendor decommission</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">One-Time Investment</div>
+        <div class="kpi-value">$165K</div>
+        <div class="kpi-detail">Build, migration, training, and QA; 7.1-mo payback</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Median First Response</div>
+        <div class="kpi-value">6h 18m &rarr; &lt; 45m</div>
+        <div class="kpi-detail">&gt;= 88% latency reduction via live order context</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Customer Satisfaction</div>
+        <div class="kpi-value">74% &rarr; &gt;= 88%</div>
+        <div class="kpi-detail">+14 pp CSAT lift via first-contact resolution</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Context & Problem Statement -->
+    <h2>1. Context and Problem Statement</h2>
+    <p>
+      Over the past three years, our customer support tooling grew reactively across four disconnected SaaS vendors: an email ticketing helpdesk, a live chat and messaging inbox, a third-party middleware connector for order lookup, and a separate CSAT survey and QA reporting suite. While each contract solved an immediate tactical need, the combined stack now costs <strong>$420K per year</strong> and actively degrades customer experience.
+    </p>
+    <p>
+      Today, our median first response time is <strong>6 hours 18 minutes</strong> and customer satisfaction (CSAT) sits at <strong>74%</strong>, well below our 88% benchmark for retention-healthy e-commerce operations. Operational audits of 1,200 recent tickets reveal that the bottleneck is not agent effort, but structural fragmentation across systems:
+    </p>
+    <ul>
+      <li><strong>Context switching and manual order reconstruction:</strong> Agents alternate across four browser tabs and copy order IDs between the ticketing tool, chat inbox, and Order Management System (OMS) portal. Roughly 38% of average handle time is spent verifying customer identity, shipment state, and refund eligibility before typing a single word.</li>
+      <li><strong>Broken cross-channel threading:</strong> Customers who open a live chat and later follow up by email create duplicate tickets with no shared history. Agents frequently ask customers to repeat order numbers and issue details, which is the single most cited complaint in negative CSAT comments.</li>
+      <li><strong>Delayed routing and brittle sync pipelines:</strong> Our $85K/year middleware layer syncs order state on a 15-minute polling schedule and drops webhooks during peak promotional traffic. High-priority cases (damaged items, missed delivery windows, stuck refunds) sit in generic FIFO queues instead of routing immediately by order value and SLA risk.</li>
+      <li><strong>Disjointed reporting and slow coaching loops:</strong> Survey responses live in a fourth vendor that only reconciles with ticket records overnight, making it impossible for team leads to spot carrier outages or broken promo codes in real time.</li>
+    </ul>
+
+    <!-- Section 2: Proposed Solution -->
+    <h2>2. Proposed Solution: Unified Ticket-and-Order Workspace</h2>
+    <p>
+      The <strong>Support Platform team</strong> proposes consolidating all four vendor functions into a single, event-driven <strong>Unified Ticket-and-Order Workspace</strong> owned internally on top of a streamlined core messaging/ticketing engine and direct OMS API integration. Every inbound interaction (email, web chat, and in-app help center forms) resolves to a single customer and order timeline on screen.
+    </p>
+
+    <div class="two-col">
+      <div class="col-box">
+        <h3>Core Capabilities</h3>
+        <ul>
+          <li><strong>Single-pane agent workspace:</strong> Live ticket thread on the left; real-time OMS order details, carrier tracking, payment state, and refund/reship controls on the right.</li>
+          <li><strong>Order-aware routing:</strong> Event-driven ingestion tags tickets automatically with order status, delivery delay, and customer tier to prioritize urgent issues under a strict 45-minute SLA.</li>
+          <li><strong>One-click guarded actions:</strong> Pre-authorized refund, replacement, address-edit, and store-credit actions with policy guardrails and automatic audit logging directly inside the workspace.</li>
+          <li><strong>Native CSAT and live telemetry:</strong> Embedded post-resolution CSAT triggers tied directly to ticket ID, agent queue, and root-cause tags in real time.</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h3>Operational Mechanics</h3>
+        <ul>
+          <li><strong>Zero polling lag:</strong> Direct read/write integration with internal OMS and carrier webhook streams replaces the fragile third-party middleware sync.</li>
+          <li><strong>Unified customer identity:</strong> Automatic merging of email and chat threads by verified account ID or order number eliminates duplicate queues.</li>
+          <li><strong>Role-based permissions:</strong> Tier-1 agents execute standard refunds within dollar caps; escalations route to Tier-2 with full transcript and order state intact.</li>
+          <li><strong>Clean vendor exit:</strong> Retiring all four legacy contracts before Q1 2027 renewals locks in $280K in annual software savings.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 3: Financial Case & Cost Breakdown -->
+    <h2>3. Financial Case and Investment Breakdown</h2>
+    <p>
+      Replacing the four-vendor stack requires <strong>$165K in one-time build and migration spend</strong> during 2026 and lowers steady-state annual tooling costs from <strong>$420K to $140K</strong> (core platform licensing and cloud infrastructure). Even before counting agent productivity gains, the initiative reaches full cash payback in <strong>7.1 months</strong> post-cutover and delivers <strong>$675K in net 3-year savings</strong>.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Current 4-Vendor Stack (Decommissioned)</th>
+          <th>Function</th>
+          <th class="num">Current Annual Cost</th>
+          <th class="num">Post-Cutover Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vendor A (Legacy Helpdesk)</td>
+          <td>Email ticketing &amp; SLA queues</td>
+          <td class="num">$165,000</td>
+          <td class="num">$0</td>
+        </tr>
+        <tr>
+          <td>Vendor B (Chat &amp; Messaging)</td>
+          <td>Web live chat &amp; messaging inbox</td>
+          <td class="num">$110,000</td>
+          <td class="num">$0</td>
+        </tr>
+        <tr>
+          <td>Vendor C (Middleware Connector)</td>
+          <td>Order-lookup polling &amp; sync bridge</td>
+          <td class="num">$85,000</td>
+          <td class="num">$0</td>
+        </tr>
+        <tr>
+          <td>Vendor D (CSAT &amp; QA Suite)</td>
+          <td>Post-ticket surveys &amp; reporting</td>
+          <td class="num">$60,000</td>
+          <td class="num">$0</td>
+        </tr>
+        <tr>
+          <td>Unified Workspace Run-Rate</td>
+          <td>Consolidated core engine + cloud hosting &amp; telemetry</td>
+          <td class="num">$0</td>
+          <td class="num">$140,000</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">Total Annual Recurring Cost (Net Savings: $280,000 / year)</td>
+          <td class="num">$420,000</td>
+          <td class="num">$140,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th>One-Time Build &amp; Migration Budget Component</th>
+          <th>Scope</th>
+          <th class="num">Projected Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Engineering &amp; OMS Integration</td>
+          <td>Workspace UI, OMS read/write APIs, routing rules, RBAC, audit logs</td>
+          <td class="num">$95,000</td>
+        </tr>
+        <tr>
+          <td>Data Migration &amp; Dual-Run Infrastructure</td>
+          <td>24-month historical ticket export, identity deduplication, parallel run</td>
+          <td class="num">$35,000</td>
+        </tr>
+        <tr>
+          <td>Training &amp; Change Management</td>
+          <td>Agent onboarding playbooks, supervisor workshops, pilot shadowing</td>
+          <td class="num">$20,000</td>
+        </tr>
+        <tr>
+          <td>Security, Load Testing &amp; Contingency</td>
+          <td>Penetration test, peak-traffic simulation, 10% risk reserve</td>
+          <td class="num">$15,000</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">Total One-Time Build &amp; Migration Investment</td>
+          <td class="num">$165,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 4: Key Metrics & Guardrails -->
+    <h2>4. Key Metrics and Measurement Framework</h2>
+    <p>
+      Success is governed by primary customer-facing outcomes, operational efficiency indicators, and non-negotiable launch guardrails. All metrics will be instrumented directly from the unified event log and reviewed weekly by the Support Platform team and CX Leadership during rollout.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Current Baseline</th>
+          <th>Q4 2026 Target</th>
+          <th>Measurement &amp; Cadence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Median First Response Time</strong></td>
+          <td>6 hours 18 minutes</td>
+          <td><strong>&lt; 45 minutes</strong></td>
+          <td>Timestamp delta from ticket creation to first human agent reply (daily)</td>
+        </tr>
+        <tr>
+          <td><strong>Customer Satisfaction (CSAT)</strong></td>
+          <td>74%</td>
+          <td><strong>&gt;= 88%</strong></td>
+          <td>Post-resolution 1-5 survey (% rating 4 or 5), min. 1,500 monthly responses</td>
+        </tr>
+        <tr>
+          <td><strong>Annual Support Tooling Cost</strong></td>
+          <td>$420K / year</td>
+          <td><strong>$140K / year</strong></td>
+          <td>Finance GL ledger post-contract termination (quarterly audit)</td>
+        </tr>
+        <tr>
+          <td><strong>First-Contact Resolution (FCR)</strong></td>
+          <td>58%</td>
+          <td><strong>&gt;= 78%</strong></td>
+          <td>Tickets resolved without reopen or channel switch within 7 days</td>
+        </tr>
+        <tr>
+          <td><strong>Average Handle Time (AHT)</strong></td>
+          <td>11 min 40 sec</td>
+          <td><strong>&lt;= 7 min 30 sec</strong></td>
+          <td>Active workspace session time per resolved case</td>
+        </tr>
+        <tr>
+          <td><strong>Guardrail: Refund Error Rate</strong></td>
+          <td>0.6%</td>
+          <td><strong>&lt;= 0.4%</strong></td>
+          <td>Weekly QA audit of one-click OMS refund/reship actions</td>
+        </tr>
+        <tr>
+          <td><strong>Guardrail: Workspace Uptime</strong></td>
+          <td>99.2% (composite)</td>
+          <td><strong>&gt;= 99.9%</strong></td>
+          <td>Synthetic monitoring across ticket intake and OMS action endpoints</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 5: Explicit Non-Goals -->
+    <h2>5. Explicit Non-Goals</h2>
+    <p>
+      To protect the Q4 2026 delivery date and stay within the $165K budget, the Support Platform team is explicitly excluding the following items from this project scope. Any request to add these capabilities requires a separate RFC after Q4 2026 stabilization.
+    </p>
+    <ul>
+      <li><strong>No autonomous AI resolution or unsupervised customer-facing chatbots:</strong> This initiative focuses on giving human agents instant order context and fast execution. Generative AI reply drafting or autonomous refund bots are out of scope for 2026.</li>
+      <li><strong>No phone/IVR or voice-telephony migration:</strong> Inbound phone support represents less than 6% of total volume and remains on its existing carrier circuit for now; voice consolidation is deferred to H1 2027.</li>
+      <li><strong>No core OMS re-architecture:</strong> We will consume existing OMS APIs and add lightweight wrapper endpoints where needed. Rewriting inventory allocation, billing ledgers, or warehouse management workflows is explicitly excluded.</li>
+      <li><strong>No migration of archived tickets older than 24 months:</strong> Active customer context and 24 months of searchable ticket history will be migrated into the unified workspace. Older records will be exported to cold object storage (S3/Parquet) for legal and compliance retention only.</li>
+      <li><strong>No custom workforce management (WFM) or shift-scheduling tool:</strong> Agent shift scheduling and payroll exports stay in our current HR/WFM process rather than being rebuilt inside the workspace.</li>
+    </ul>
+
+    <!-- Section 6: Risks & Mitigations -->
+    <h2>6. Risks, Mitigations, and Contingencies</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Risk</th>
+          <th>Likelihood / Impact</th>
+          <th>Preventive Mitigation</th>
+          <th>Trigger &amp; Contingency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vendor auto-renewal lock-in</strong><br />Missing 60-90 day notice windows on legacy contracts delays $280K savings.</td>
+          <td>Medium / High</td>
+          <td>Legal and Procurement issue non-renewal notices 120 days ahead; negotiate short-term month-to-month bridge riders if needed.</td>
+          <td>If Q3 pilot slips &gt; 3 weeks, activate pre-negotiated 60-day extension on Vendor A only.</td>
+        </tr>
+        <tr>
+          <td><strong>Temporary productivity dip during cutover</strong><br />Agents slow down while learning new workspace shortcuts, causing backlog spike.</td>
+          <td>High / Medium</td>
+          <td>Run 4-week cohort rollout (10% &rarr; 35% &rarr; 100% of volume) with sandbox certification and floor-walking leads before full cutover.</td>
+          <td>If median response exceeds 90 minutes for 48 hours, pause cohort expansion and route overflow back to stable queue.</td>
+        </tr>
+        <tr>
+          <td><strong>OMS API latency or write-permission bugs</strong><br />Direct refund/reship actions fail or allow unauthorized credits.</td>
+          <td>Medium / High</td>
+          <td>Enforce server-side dollar caps, idempotency keys, dual-approval above $250, and synthetic load tests at 3x peak holiday volume.</td>
+          <td>Feature flag immediately disables write actions and falls back to read-only OMS panel + manual OMS portal.</td>
+        </tr>
+        <tr>
+          <td><strong>Historical data loss or broken thread identity</strong><br />Customers lose open case history during migration.</td>
+          <td>Low / High</td>
+          <td>Dry-run migrations on production snapshots with automated row-count and checksum reconciliation; maintain 14-day read-only access to legacy tools.</td>
+          <td>Freeze cutover if reconciliation mismatch exceeds 0.1% of open tickets.</td>
+        </tr>
+        <tr>
+          <td><strong>Scope creep from adjacent teams</strong><br />Marketing, Fraud, or Merchandising request custom dashboards before launch.</td>
+          <td>High / Medium</td>
+          <td>Enforce Section 5 Non-Goals via Support Platform PM sign-off and bi-weekly steering committee gate reviews.</td>
+          <td>Log all net-new requests into the Q1 2027 backlog; escalate contested items to VP Engineering.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 7: Implementation Roadmap -->
+    <h2>7. Delivery Roadmap and Ownership</h2>
+    <p>
+      The <strong>Support Platform team</strong> (1 Tech Lead, 3 Full-Stack/Backend Engineers, 1 Product Manager, partnered with 1 CX Operations Lead) owns end-to-end delivery, security sign-off, and legacy vendor decommissioning.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Target Window</th>
+          <th>Key Deliverables &amp; Exit Gate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 1: Architecture &amp; Contract Alignment</strong></td>
+          <td>Q1 2026</td>
+          <td>Finalize OMS API contracts, RBAC policy matrix, data schema, and vendor non-renewal notice calendar. Gate: Security &amp; Architecture review sign-off.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2: Core Workspace Build</strong></td>
+          <td>Q2 2026</td>
+          <td>Ship unified ticket/chat ingestion, live OMS order panel, guarded refund/reship actions, and native CSAT instrumentation in staging. Gate: 3x peak load test passed.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3: Migration &amp; Cohort Pilot</strong></td>
+          <td>Q3 2026</td>
+          <td>Migrate 24-month ticket history; launch shadow mode then 10% and 35% live traffic cohorts with Tier-1 and Tier-2 pods. Gate: Pilot median response &lt; 45m and CSAT &gt;= 86%.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4: Full Cutover &amp; Decommission</strong></td>
+          <td>Q4 2026</td>
+          <td>100% support volume on unified workspace prior to peak holiday freeze; archive legacy data and terminate all 4 vendor contracts. Gate: Sustained &lt; 45m response, &gt;= 88% CSAT.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 8: PR/FAQ Summary (starts cleanly on next page when printed) -->
+    <div class="page-break"></div>
+    <h2>8. PR/FAQ Summary</h2>
+
+    <div class="pr-block">
+      <p class="pr-dateline">Internal Press Release Summary - Target Launch: Q4 2026</p>
+      <h3 class="pr-headline">Support Platform Launches Unified Ticket-and-Order Workspace, Cutting Customer Wait Times Below 45 Minutes</h3>
+      <p class="pr-subhead">Customers get faster, one-touch order resolution while support teams retire four fragmented legacy tools and save $280K per year.</p>
+      <p>
+        <strong>Today, our Support Platform team launched the Unified Ticket-and-Order Workspace across all customer care teams.</strong> For the first time, support specialists handle email, live chat, order verification, refunds, replacements, and satisfaction tracking inside a single real-time screen, replacing four separate third-party tools that previously cost $420K per year.
+      </p>
+      <p>
+        Previously, customers waited a median of 6 hours and 18 minutes for a first reply and often had to repeat order numbers across disconnected chat and email threads, dragging CSAT down to 74%. Behind the scenes, agents lost more than a third of every interaction toggling between tabs and waiting on brittle 15-minute order-sync pipelines.
+      </p>
+      <p>
+        With the new Unified Workspace, every inbound customer message arrives pre-linked to live order, payment, and carrier tracking data. Order-aware routing automatically elevates urgent shipping and billing issues, while built-in policy guardrails let trained specialists issue refunds or reships in one click. As a result, customers now receive their first human response in under 45 minutes and resolve most order issues on the very first contact, lifting CSAT to 88% and above.
+      </p>
+      <div class="pr-quote">
+        "Our customers do not care how many software tools sit behind our help desk; they just want their order fixed quickly without repeating themselves. Putting the conversation and the order side by side cut wait times by nearly 90% and made our specialists' jobs dramatically easier."
+        <cite>VP of Customer Experience</cite>
+      </div>
+      <div class="pr-quote">
+        "Before the unified workspace, checking a delayed package and issuing a replacement meant four tabs and twelve clicks. Now the order timeline loads the moment I open the ticket, and I can resolve the issue before the customer even closes the chat window."
+        <cite>Senior Support Specialist, Tier-1 Care Team</cite>
+      </div>
+    </div>
+
+    <h3>Frequently Asked Questions (Customer &amp; Agent)</h3>
+
+    <div class="faq-item">
+      <p class="faq-q">Q1. What changes for customers on launch day?</p>
+      <p class="faq-a">Customers continue using the same support email addresses, help center forms, and web chat widget, so there is no learning curve. The visible difference is speed and continuity: replies arrive in under 45 minutes (median), follow-up emails stay attached to prior chats, and agents already know the live status of their order.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Q2. How will agents be trained without disrupting live support queues?</p>
+      <p class="faq-a">The Support Platform team and CX Operations will run structured 2-hour sandbox labs during Q3 2026, followed by phased cohort onboarding (10%, 35%, then 100% of volume). Agents complete certification on real historical scenarios before handling live customer tickets in the new workspace.</p>
+    </div>
+
+    <h3>Frequently Asked Questions (Executive &amp; Technical)</h3>
+
+    <div class="faq-item">
+      <p class="faq-q">Q3. Why build a unified workspace around a streamlined core instead of buying an all-in-one enterprise suite?</p>
+      <p class="faq-a">We evaluated two enterprise all-in-one suites. Both quoted $310K to $380K annually at our seat volume and still required custom middleware to execute live write actions against our proprietary OMS. Building a focused workspace owned by the Support Platform team costs $165K once, lowers ongoing run-rate to $140K/year, and gives us native control over order actions and routing latency.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Q4. Is the &lt; 45-minute median first response target realistic without adding support headcount?</p>
+      <p class="faq-a">Yes. Time-motion studies show 38% of current handle time is wasted on tab-switching, duplicate-ticket cleanup, and manual OMS lookups. Eliminating that overhead reduces average handle time from 11m 40s to &lt;= 7m 30s, effectively expanding agent capacity by roughly 35% with existing headcount, while order-aware triage prevents urgent tickets from stalling behind low-priority inquiries.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Q5. What happens if a legacy vendor refuses an early exit or our migration slips toward Q4 holiday peak?</p>
+      <p class="faq-a">All four contracts renew between late Q4 2026 and Q1 2027, giving us clean non-renewal windows if notice is sent in Q2/Q3. To protect peak holiday operations, full cutover is scheduled for early Q4 2026 (at least four weeks before Black Friday code freeze). If Q3 pilot exit gates are missed, we will trigger a pre-negotiated 60-day extension on Vendor A and complete cutover in January 2027 rather than risking holiday stability.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Q6. How do we prevent unauthorized or erroneous refunds once write actions live inside the workspace?</p>
+      <p class="faq-a">Every write action calls a server-side policy engine enforcing role-based dollar thresholds (e.g., Tier-1 up to $100, Tier-2 up to $250, supervisor approval above $250), strict idempotency keys to prevent double refunds, and immutable audit logs streamed to Finance daily.</p>
+    </div>
+
+    <!-- Decision Sign-Off -->
+    <section class="signoff">
+      <h2>9. Approval Sign-Off</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Stakeholder</th>
+            <th>Role</th>
+            <th>Decision</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Executive Sponsor</td>
+            <td>Chief Operating Officer / VP CX</td>
+            <td>[ &nbsp; ] Approved &nbsp;&nbsp; [ &nbsp; ] Revise</td>
+            <td>____ / ____ / 2026</td>
+          </tr>
+          <tr>
+            <td>Finance Partner</td>
+            <td>VP Finance (FP&amp;A)</td>
+            <td>[ &nbsp; ] Approved &nbsp;&nbsp; [ &nbsp; ] Revise</td>
+            <td>____ / ____ / 2026</td>
+          </tr>
+          <tr>
+            <td>Engineering Owner</td>
+            <td>Head of Support Platform</td>
+            <td>[ &nbsp; ] Approved &nbsp;&nbsp; [ &nbsp; ] Revise</td>
+            <td>____ / ____ / 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Internal Executive Decision Memo - Confidential</span>
+      <span>Owner: Support Platform Team - Target: Q4 2026</span>
+    </footer>
+  </main>
+</body>
+</html>

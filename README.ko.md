@@ -1,0 +1,125 @@
+# Master Souls
+
+> **대가의 영혼이 AI 에이전트에 깃든다.**  
+> *"예쁘게·잘 만들어줘"* 같은 추상적 프롬프트 대신, 각 분야 대가들의 검증된 문법으로 일하게 하세요.
+
+[English](README.md) | **한국어**
+
+`master-souls`는 [`skills.sh`](https://skills.sh) / [Agent Skills](https://agentskills.io) 표준을 따르는 오픈소스 멀티 도메인 스킬 컬렉션입니다. 단순한 톤 모방 프롬프트 모음이 아니라, 각 분야 대가들의 핵심 철학·단계별 실행 워크플로·AI 슬롭 금지 목록·100점 셀프 채점 루브릭·실전 주석 레퍼런스, 그리고 시각·문서 분야용 실행 가능 HTML/SVG 템플릿과 자동 검증 스크립트까지 묶어 제공합니다.
+
+---
+
+## 빠른 설치
+
+`skills` CLI로 전체 10개 스킬을 한 번에 설치할 수 있습니다(Claude Code, Cursor, Codex, Windsurf, Gemini CLI 등 Agent Skills 호환 도구 지원).
+
+```bash
+npx skills add needsbuilder/master-souls
+```
+
+설치 전 스킬 목록 확인:
+
+```bash
+npx skills add needsbuilder/master-souls --list
+```
+
+원하는 대가 스킬만 골라서 설치:
+
+```bash
+npx skills add needsbuilder/master-souls --skill steve-jobs-keynote
+npx skills add needsbuilder/master-souls --skill amazon-6pager
+npx skills add needsbuilder/master-souls --skill edward-tufte-charts
+```
+
+---
+
+## v1 대가 라인업 (5개 분야 x 2명 = 총 10개 스킬)
+
+| 분야 | 스킬명 | 영감 출처 (비공식) | 핵심 문법 | 추가 포함 에셋 |
+| :--- | :--- | :--- | :--- | :--- |
+| **발표 · 슬라이드** | [`steve-jobs-keynote`](skills/steve-jobs-keynote/SKILL.md) | Steve Jobs & Apple Keynote | 1 Slide 1 Message, 3막 서사, 60:30:10 벤토·시네마틱 시각화 | 16:9 HTML->PDF 템플릿 + 오버플로 검증기 |
+| **발표 · 슬라이드** | [`mckinsey-deck`](skills/mckinsey-deck/SKILL.md) | McKinsey & Company | 피라미드 원칙, Action Title, SCQA, MECE 데이터 차트 | 16:9 HTML->PDF 덱 + 구조 검증기 |
+| **마케팅 · 카피** | [`david-ogilvy-copy`](skills/david-ogilvy-copy/SKILL.md) | David Ogilvy | 리서치 기반 팩트 우선 카피, 헤드라인 80% 법칙, 구체적 증거 | 헤드라인 12공식 + 주석 달린 Before/After 3편 |
+| **마케팅 · 카피** | [`april-dunford-positioning`](skills/april-dunford-positioning/SKILL.md) | April Dunford | 5단계 포지셔닝 캔버스(경쟁 대안 -> 차별 속성 -> 가치 -> 타깃 -> 카테고리) | 포지셔닝 캔버스 + 세일즈 내러티브 가이드 |
+| **영상 · 스토리텔링** | [`mrbeast-retention-script`](skills/mrbeast-retention-script/SKILL.md) | MrBeast (Jimmy Donaldson) | 제목·썸네일 선기획, 첫 5초 클릭-페이오프 계약, 30초 패턴 리셋 | 리텐션 진단표 + 2단 시각/대본 스크립트 |
+| **영상 · 스토리텔링** | [`pixar-story-spine`](skills/pixar-story-spine/SKILL.md) | Pixar & 22원칙 | 8비트 스토리 스파인, "그래서 / 하지만" 인과 전개, 셋업-페이오프 | 22원칙 실전 필터 + 런칭/창업자 비트시트 |
+| **기획 · 글쓰기** | [`amazon-6pager`](skills/amazon-6pager/SKILL.md) | Amazon Working Backwards | 불릿 남발 금지 서사 문장, PR/FAQ, 모호어(Weasel Word) 제거 | 인쇄용 모노크롬 HTML + 서사 밀도 검증기 |
+| **기획 · 글쓰기** | [`paul-graham-essay`](skills/paul-graham-essay/SKILL.md) | Paul Graham | 반직관적 통찰 시작, 군더더기 없는 짧은 문장, 자기 반박형 사고 전개 | 평서문 치환표 + 주석 달린 에세이 예시 |
+| **디자인 · 데이터** | [`dieter-rams-ui`](skills/dieter-rams-ui/SKILL.md) | Dieter Rams (좋은 디자인 10원칙) | 덜어냄의 미학, 정직한 어포던스, 모노크롬 + 단일 기능 포인트 컬러 | 10원칙 UI 감사표 + HTML/CSS 개선 예시 |
+| **디자인 · 데이터** | [`edward-tufte-charts`](skills/edward-tufte-charts/SKILL.md) | Edward Tufte | Data-Ink Ratio 극대화, Chartjunk 제거, 직접 라벨링·스몰 멀티플 | 순수 SVG 차트 키트 + 차트정크 검증기 |
+
+모든 스킬은 사용자가 한국어로 요청하면 한국어 결과물로, 영어로 요청하면 영어 결과물로 자동 대응합니다.
+
+---
+
+## 실전 A/B 벤치마크: 같은 모델 · 같은 프롬프트 Before vs After
+
+10개 스킬 전부를 **독립된 Control(스킬 미적용) vs Treatment(스킬 적용) 세션**에서 동일한 프롬프트로 실행해 비교했습니다. 10종 전체 비교 리포트, 검증 로그, 20개 원본 산출물은 **[`showcase/README.md`](showcase/README.md)** 에서 확인할 수 있습니다.
+
+### 시각 렌더링 비교 (Headless Chrome 실제 캡처)
+
+#### 1. `steve-jobs-keynote` - 슬라이드당 텍스트 **-68% 감축** (미적용 FAIL 91.8단어 -> 적용 PASS 29.4단어)
+| 미적용 (Baseline) | `steve-jobs-keynote` 적용 |
+| :---: | :---: |
+| ![Keynote Baseline](showcase/assets/steve-jobs-keynote-baseline.png) | ![Keynote With Skill](showcase/assets/steve-jobs-keynote-with-skill.png) |
+
+#### 2. `mckinsey-deck` - 슬라이드당 텍스트 **-43% 감축** (미적용 FAIL 6오류 -> 적용 PASS 4장 Dot-Dash Action Title + 출처 각주)
+| 미적용 (Baseline) | `mckinsey-deck` 적용 |
+| :---: | :---: |
+| ![McKinsey Baseline](showcase/assets/mckinsey-deck-baseline.png) | ![McKinsey With Skill](showcase/assets/mckinsey-deck-with-skill.png) |
+
+#### 3. `dieter-rams-ui` - 가짜 사이드바·KPI 카드 4개·알약 배지 제거, 모든 설정과 로그 5건을 단일 평면에 정돈
+| 미적용 (Baseline) | `dieter-rams-ui` 적용 |
+| :---: | :---: |
+| ![Rams UI Baseline](showcase/assets/dieter-rams-ui-baseline.png) | ![Rams UI With Skill](showcase/assets/dieter-rams-ui-with-skill.png) |
+
+### 자동 검증기 & 텍스트 실전 비교 요약
+
+| 스킬 | 미적용 (Baseline) | `master-souls` 적용 (With Skill) |
+| :--- | :--- | :--- |
+| **`amazon-6pager`** | **FAIL** (불릿 비율 `39.5%` / 17개 불릿, 모호어 `"quickly"` 검출) | **PASS** (불릿 `0.0%` / 33개 서사 문단, 모호어 `0`건, 단일 책임자 지표표) |
+| **`edward-tufte-charts`** | **FAIL** (SVG 접근성·출처 누락 등 `6`건 위반) | **PASS** (SVG 7종 `0`건 위반, 단일 강조색, 직접 라벨·`Lie Factor = 1.00`) |
+| **`david-ogilvy-copy`** | 단일 헤드라인 + 추상적 마무리 | 7공식 10안 탐색 후 팩트 집약 헤드라인 선정 + 미확인 근거 `[INSERT VERIFIED]` 격리 |
+| **`paul-graham-essay`** | 전형적 5단 학교 에세이(`First... Second... Third...`) | 구체적 행동 반사로 시작 + 중반 자기 반박 + 평서문 리듬·각주 2개 |
+| **`mrbeast-retention-script`** | 67자 설명형 제목(모바일 잘림) + 일반 30초 인트로 | 44자 고긴장 제목 + 3요소 썸네일 + 0:00~0:15 계약 + 30초 리셋 + 라이브 클라이맥스 |
+
+-> `april-dunford-positioning`, `pixar-story-spine`, `amazon-6pager`, `edward-tufte-charts` PNG 포함 전체 10종 비교는 **[`showcase/README.md`](showcase/README.md)** 참고.
+
+---
+
+## 공통 4단 품질 규격
+
+모든 스킬은 [docs/skill-spec.md](docs/skill-spec.md)의 4단 구조와 자동 린터 기준을 통과해야 합니다.
+
+1. **Core Philosophy** - 추상적 표어가 아닌 검증 가능한 실무 원칙 3~5개
+2. **Step-by-Step Execution Workflow** - 입력 수집부터 레퍼런스 참조, 초안 작성, 검증 스크립트 실행까지의 단계별 절차
+3. **Banned AI Slop Patterns** - LLM이 습관적으로 만드는 저품질 패턴과 대가 기준 대체안 매핑
+4. **Self-Scoring Rubric** - 100점 만점(85점 미만 제출 금지) 자가 채점표
+
+---
+
+## 로컬 검증 및 기여 방법
+
+Node.js 18 이상 환경에서 외부 의존성 없이 바로 검증하고 새 대가 스킬을 스캐폴딩할 수 있습니다.
+
+```bash
+# 전체 스킬 frontmatter·4단 구조·레퍼런스·표기 규칙 검증
+npm run validate
+
+# 시각/문서 스킬 4종의 검증 스크립트를 기본 HTML 템플릿으로 스모크 테스트
+npm run test:scripts
+
+# 새 대가 스킬 스캐폴딩 생성
+npm run scaffold -- <skill-name> <domain> "<Master Name>"
+```
+
+자세한 기여 절차는 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고해 주세요.
+
+---
+
+## 비공식 저작권·브랜딩 안내
+
+**Master Souls**의 모든 스킬은 공개된 원칙·저서·강연·방법론을 바탕으로 커뮤니티가 독자 제작한 **비공식(Unofficial / Inspired by)** 가이드입니다.
+
+- Apple, McKinsey & Company, Ogilvy, April Dunford, MrBeast, Pixar, Amazon, Paul Graham, Braun / Dieter Rams, Edward Tufte 등과 공식 제휴·후원·승인 관계가 없습니다.
+- 유료·저작권 원본 자료나 비공개 문서를 포함하지 않으며, 모든 코드·템플릿·예시는 직접 작성되어 [MIT 라이선스](LICENSE)로 배포됩니다.
